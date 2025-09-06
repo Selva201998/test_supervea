@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "ultracite check",
     "format": "ultracite fix",
+	"prepare": "husky",
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
