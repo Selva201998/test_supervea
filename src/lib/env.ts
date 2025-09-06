@@ -10,4 +10,5 @@ export const env = createEnv({
     experimental__runtimeEnv: {
         NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
     },
+    skipValidation: !!process.env.SKIP_ENV_VALIDATION,
 });
