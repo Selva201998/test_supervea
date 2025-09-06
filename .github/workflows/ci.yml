@@ -23,21 +23,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2. Setup Node.js
+      # 2. Setup Node.js first
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "pnpm"
 
-      # 3. Setup pnpm
+      # 3. Setup pnpm **after Node.js**
       - name: Setup pnpm
         uses: pnpm/action-setup@v3
         with:
           version: latest
 
-      # 4. Cache pnpm store
-      - name: Setup pnpm cache
+      # 4. Cache pnpm store (use pnpm path from $HOME)
+      - name: Cache pnpm store
         uses: actions/cache@v4
         with:
           path: ~/.pnpm-store
@@ -59,7 +58,7 @@ jobs:
 
       # 8. Run format check using Ultracite
       - name: Format
-        run: pnpm run format
+        run: pnpm run format --check
 
       # 9. Build Next.js app
       - name: Build
