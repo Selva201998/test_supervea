@@ -13,6 +13,8 @@
       "!components/ui",
       "!.next",
       "!dist",
+      "!public",
+      "!next.config.ts",
       "!build"
     ]
   },
