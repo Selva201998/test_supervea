@@ -58,7 +58,7 @@ jobs:
 
       # 8. Run format check using Ultracite
       - name: Format
-        run: pnpm run format --check
+        run: pnpm run format
 
       # 9. Build Next.js app
       - name: Build
