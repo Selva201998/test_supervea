@@ -61,7 +61,9 @@ const Banner = ({ message, ctaText, ctaUrl, className, dismissible = true, defau
                     {/* Main content area */}
                     <div className="flex flex-1 items-center justify-center gap-4">
                         {/* Announcement message */}
-                        <p className="text-center font-medium text-white/90 text-xs leading-relaxed">{message}</p>
+                        <p className="line-clamp-1 text-center font-medium text-white/90 text-xs leading-relaxed">
+                            {message}
+                        </p>
 
                         {/* Optional CTA button */}
                         {ctaText && ctaUrl && (

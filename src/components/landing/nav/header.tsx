@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { PropsWithChildren, SVGProps } from "react";
 import { Button } from "@/components/ui/button";
 import { useScroll } from "@/hooks/use-scroll";
+import { COMPANY_LIST, CUSTOMER_LIST, FEATURES_LIST, PLATFORM_LIST } from "@/lib/nav-content";
 import { cn } from "@/lib/utils";
 import CompanyContent from "./content/company-content";
 import CustomersContent from "./content/customers-content";
@@ -12,10 +13,10 @@ import FeaturesContent from "./content/features-content";
 import PlatformContent from "./content/platform-content";
 
 export const navItems = [
-    { name: "Platform", content: PlatformContent, segments: ["/platform/features"] },
-    { name: "Features", content: FeaturesContent, segments: ["/features/features"] },
-    { name: "Customers", content: CustomersContent, segments: ["/customers/customers"] },
-    { name: "Company", content: CompanyContent, segments: ["/company/company"] },
+    { name: "Platform", content: PlatformContent, segments: ["/platform/features"], childItems: PLATFORM_LIST },
+    { name: "Features", content: FeaturesContent, segments: ["/features/features"], childItems: FEATURES_LIST },
+    { name: "Customers", content: CustomersContent, segments: ["/customers/customers"], childItems: CUSTOMER_LIST },
+    { name: "Company", content: CompanyContent, segments: ["/company/company"], childItems: COMPANY_LIST },
     { name: "Pricing", href: "/pricing", segments: ["/pricing"] },
 ];
 

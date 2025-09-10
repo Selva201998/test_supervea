@@ -1,33 +1,7 @@
-import { ArrowTrendingUp } from "@/components/icons/arrow-trending-up";
-import { Globe } from "@/components/icons/globe";
-import { ShieldCheck } from "@/components/icons/shield-check";
 import { UserGroup } from "@/components/icons/user-group";
+import { CUSTOMER_LIST } from "@/lib/nav-content";
 import { cn } from "@/lib/utils";
 import { ContentLinkCard, contentTitleClassName } from "./shared";
-
-const ITEMS = [
-    {
-        icon: ArrowTrendingUp,
-        title: "Scale-ups",
-        description: "Supervea for Scale-ups",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        href: "/",
-    },
-    {
-        icon: Globe,
-        title: "Mid Market",
-        description: "Supervea for Mid Market",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        href: "/",
-    },
-    {
-        icon: ShieldCheck,
-        title: "Enterprise",
-        description: "Supervea for Enterprise",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        href: "/",
-    },
-];
 
 const CustomersContent = () => {
     return (
@@ -57,7 +31,7 @@ const CustomersContent = () => {
                     For every company size
                 </p>
                 <div className="grid grid-cols-1 gap-2">
-                    {ITEMS.map(({ icon: Icon, title, href, description }) => (
+                    {CUSTOMER_LIST.map(({ icon: Icon, title, href, description }) => (
                         <ContentLinkCard
                             description={description}
                             href={href}

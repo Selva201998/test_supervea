@@ -1,38 +1,12 @@
-import { Briefcase } from "@/components/icons/briefcase";
-import { BuildingOffice } from "@/components/icons/building-office";
-import { ChatBubble } from "@/components/icons/chat-bubble";
+import { COMPANY_LIST } from "@/lib/nav-content";
 import { cn } from "@/lib/utils";
 import { ContentLinkCard } from "./shared";
-
-const ITEMS = [
-    {
-        icon: BuildingOffice,
-        title: "About",
-        href: "/company/about",
-        description: "Everything you need to know about Supervea.",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-    },
-    {
-        icon: Briefcase,
-        title: "Careers",
-        href: "/company/careers",
-        description: "Overview of our open positions.",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-    },
-    {
-        icon: ChatBubble,
-        title: "Contact",
-        href: "/company/contact",
-        description: "Get in touch with our team.",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-    },
-];
 
 const CompanyContent = () => {
     return (
         <div className="flex w-[350px] flex-col">
             <div className="grid grid-cols-3 gap-3 p-4">
-                {ITEMS.map(({ icon: Icon, iconClassName, title, href, description }) => (
+                {COMPANY_LIST.map(({ icon: Icon, iconClassName, title, href, description }) => (
                     <ContentLinkCard
                         className="col-span-3 p-2"
                         description={description}

@@ -1,47 +1,10 @@
 import { Link as NavigationMenuLink } from "@radix-ui/react-navigation-menu";
 import Link from "next/link";
-import { Briefcase } from "@/components/icons/briefcase";
-import { Calendar } from "@/components/icons/calender";
-import { Clock } from "@/components/icons/clock";
-import { InboxStack } from "@/components/icons/inbox-stack";
 import { PlatformIcon } from "@/components/icons/platform";
 import { Grid } from "@/components/ui/grid";
+import { PLATFORM_LIST } from "@/lib/nav-content";
 import { cn } from "@/lib/utils";
 import { ContentLinkCard, contentHeadingClassName } from "./shared";
-
-export const ITEMS = [
-    {
-        icon: Calendar,
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        title: "For Executive Assistants",
-        description: "Streamline everything with a single platform.",
-        href: "",
-    },
-    {
-        icon: Briefcase,
-        iconClassName:
-            "py-0.5 [&_.snake]:transition-colors group-hover:[&_.snake1]:text-[#3776ab] group-hover:[&_.snake2]:text-[#ffd343]",
-        title: "For Fractional Executives",
-        description: "Drive strategy and results without the full-time overhead.",
-        href: "",
-    },
-    {
-        icon: Clock,
-        iconClassName:
-            "py-[3px] grayscale brightness-150 transition-[filter] group-hover:grayscale-0 group-hover:brightness-100",
-        title: "For Busy Professionals",
-        description: "Save time, stay organized, and focus on what matters most.",
-        href: "",
-    },
-    {
-        icon: InboxStack,
-        iconClassName:
-            "py-[3px] grayscale brightness-150 transition-[filter] group-hover:grayscale-0 group-hover:brightness-100",
-        title: "For Consultants",
-        description: "Deliver insights faster and collaborate seamlessly with clients.",
-        href: "",
-    },
-];
 
 const MAGIC_NUMBER = -14;
 
@@ -90,7 +53,7 @@ const PlatformContent = () => {
             <div className="col-span-2 px-6 py-4">
                 <p className={cn(contentHeadingClassName, "mb-2")}>By Team Size</p>
                 <div className="flex flex-col gap-2">
-                    {ITEMS.map(({ icon: Icon, iconClassName, title, description }) => (
+                    {PLATFORM_LIST.map(({ icon: Icon, iconClassName, title, description }) => (
                         <ContentLinkCard
                             className="-mx-2"
                             description={description}
