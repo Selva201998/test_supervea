@@ -1,11 +1,10 @@
 "use client";
 import { Item, List, Content as NavigationMenuContent, Root, Trigger, Viewport } from "@radix-ui/react-navigation-menu";
-import { X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type PropsWithChildren, type SVGProps, useEffect, useState } from "react";
-import { Icons } from "@/components/common/icons";
+import type { PropsWithChildren, SVGProps } from "react";
 import { Button } from "@/components/ui/button";
+import { useScroll } from "@/hooks/use-scroll";
 import { cn } from "@/lib/utils";
 import CompanyContent from "./content/company-content";
 import CustomersContent from "./content/customers-content";
@@ -30,70 +29,28 @@ const navItemClassName = cn(
     "group-has-[:hover]:data-[active=true]:[&:not(:hover)]:bg-transparent"
 );
 
-// Animation constants
-const ANIMATION_DELAY_PER_ITEM = 100; // ms
-const BUTTON_ANIMATION_DELAY_OFFSET = 200; // ms
+const HEADER_HEIGHT = 40;
 
 export const Header = () => {
-    const [menuState, setMenuState] = useState(false);
     const pathname = usePathname();
-
-    // Prevent body scrolling when menu is open
-    useEffect(() => {
-        if (menuState) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "unset";
-        }
-
-        // Cleanup function to reset overflow when component unmounts
-        return () => {
-            document.body.style.overflow = "unset";
-        };
-    }, [menuState]);
+    const scrolled = useScroll(HEADER_HEIGHT);
 
     return (
         <div className="sticky top-0 z-10">
-            {menuState && (
-                <div
-                    aria-hidden="true"
-                    className="fixed inset-0 z-10 bg-black/20 backdrop-blur-sm lg:hidden"
-                    onClick={() => setMenuState(false)}
-                />
-            )}
-            <header className="relative z-20 bg-background/95 before:absolute before:inset-0 before:z-[-1] before:backdrop-blur-md dark:bg-primary-background">
-                <div className={cn("container transition-all duration-500 ease-out", menuState && "h-screen")}>
-                    <nav className="" data-state={menuState ? "active" : "inactive"}>
+            <header
+                className={cn(
+                    "relative z-20 bg-background/95 before:absolute before:inset-0 before:z-[-1] before:backdrop-blur-md dark:bg-primary-background",
+                    scrolled && "border-border border-b backdrop-blur-lg"
+                )}
+            >
+                <div className={cn("container transition-all duration-500 ease-out")}>
+                    <nav className="" data-state={"active"}>
                         <div className="transition-all duration-300">
                             <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
                                 <div className="flex w-full justify-between lg:w-auto">
                                     <Link aria-label="home" className="flex items-center space-x-2" href="/">
                                         <h1 className="font-bold text-xl md:text-2xl">Supervea</h1>
                                     </Link>
-
-                                    <Button
-                                        aria-label={menuState === true ? "Close Menu" : "Open Menu"}
-                                        className="relative z-20 block cursor-pointer p-2.5 lg:hidden"
-                                        onClick={() => setMenuState(!menuState)}
-                                        variant={"ghost"}
-                                    >
-                                        <Icons.Menu
-                                            className={cn(
-                                                "size-6 transition-all duration-300 ease-in-out",
-                                                menuState
-                                                    ? "rotate-90 scale-0 opacity-0"
-                                                    : "rotate-0 scale-100 opacity-100"
-                                            )}
-                                        />
-                                        <X
-                                            className={cn(
-                                                "absolute inset-0 m-auto size-6 transition-all duration-300 ease-in-out",
-                                                menuState
-                                                    ? "rotate-0 scale-100 opacity-100"
-                                                    : "rotate-180 scale-0 opacity-0"
-                                            )}
-                                        />
-                                    </Button>
                                 </div>
 
                                 <Root className="relative hidden lg:block" delayDuration={0}>
@@ -148,59 +105,21 @@ export const Header = () => {
                                 <div
                                     className={cn(
                                         "mb-6 w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border bg-background p-6 shadow-2xl shadow-zinc-300/20 transition-all duration-500 ease-out md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent",
-                                        menuState
-                                            ? "block translate-y-0 scale-100 opacity-100"
-                                            : "hidden translate-y-8 scale-95 opacity-0 lg:flex lg:translate-y-0 lg:scale-100 lg:opacity-100"
+                                        "hidden translate-y-8 scale-95 opacity-0 lg:flex lg:translate-y-0 lg:scale-100 lg:opacity-100"
                                     )}
                                 >
-                                    {/* <div className="lg:hidden">
-                                        <ul className="space-y-2 text-base">
-                                            {menuItems.map((item, index) => (
-                                                <li
-                                                    className={cn(
-                                                        "transition-all duration-500 ease-out",
-                                                        menuState
-                                                            ? "translate-x-0 opacity-100"
-                                                            : "translate-x-8 opacity-0"
-                                                    )}
-                                                    key={`${item.name}-${index}`}
-                                                    style={{
-                                                        transitionDelay: menuState
-                                                            ? `${index * ANIMATION_DELAY_PER_ITEM}ms`
-                                                            : "0ms",
-                                                    }}
-                                                >
-                                                    <Link
-                                                        className="block rounded-md px-3 py-3 text-muted-foreground transition-all duration-300 ease-in-out hover:translate-x-1 hover:bg-secondary/80 hover:text-foreground hover:shadow-md"
-                                                        href={item.href}
-                                                        onClick={() => setMenuState(false)}
-                                                    >
-                                                        <span className="relative">
-                                                            {item.name}
-                                                            <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary transition-all duration-300 ease-out group-hover:w-full" />
-                                                        </span>
-                                                    </Link>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div> */}
                                     <div
                                         className={cn(
                                             "flex w-full flex-col space-y-3 transition-all duration-500 ease-out sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit"
                                         )}
-                                        style={{
-                                            transitionDelay: menuState
-                                                ? `${navItems.length * ANIMATION_DELAY_PER_ITEM + BUTTON_ANIMATION_DELAY_OFFSET}ms`
-                                                : "0ms",
-                                        }}
                                     >
                                         <Button asChild size="sm" variant="outline">
-                                            <Link href="#" onClick={() => setMenuState(false)}>
+                                            <Link href="#">
                                                 <span>Login</span>
                                             </Link>
                                         </Button>
                                         <Button asChild size="sm">
-                                            <Link href="#" onClick={() => setMenuState(false)}>
+                                            <Link href="#">
                                                 <span>Sign Up</span>
                                             </Link>
                                         </Button>
