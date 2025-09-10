@@ -89,7 +89,7 @@ const PlatformContent = () => {
             </div>
             <div className="col-span-2 px-6 py-4">
                 <p className={cn(contentHeadingClassName, "mb-2")}>By Team Size</p>
-                <div className="flex flex-col gap-0.5">
+                <div className="flex flex-col gap-2">
                     {ITEMS.map(({ icon: Icon, iconClassName, title, description }) => (
                         <ContentLinkCard
                             className="-mx-2"
