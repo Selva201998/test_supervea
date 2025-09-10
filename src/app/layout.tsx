@@ -1,6 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import "../styles/globals.css";
+import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
+import { cn } from "@/lib/utils";
+
+const InterFont = Inter({
+    subsets: ["latin"],
+    weight: ["300", "400", "500", "600", "700", "800"],
+    display: "swap",
+    preload: true,
+});
 
 export const metadata: Metadata = {
     title: {
@@ -68,7 +77,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    maximumScale: 1, // Disable auto-zoom on mobile Safari, credit to https://github.com/ai-ng
+    width: "device-width",
+    initialScale: 1.0,
+    maximumScale: 1.0,
+    userScalable: false,
+    viewportFit: "cover",
+    colorScheme: "light dark",
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "white" },
+        { media: "(prefers-color-scheme: dark)", color: "black" },
+    ],
 };
 
 export default function RootLayout({
@@ -87,7 +105,7 @@ export default function RootLayout({
                 <link href="/favicon/site.webmanifest" rel="manifest" />
                 <meta content="#ffffff" name="theme-color" />
             </head>
-            <body className={"antialiased"}>
+            <body className={cn("antialiased", InterFont.className)}>
                 <main>
                     {children}
                     <Toaster

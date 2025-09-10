@@ -1,3 +1,4 @@
+import { env } from "@/lib/env";
 import { DEFAULT_PORT, EMAIL_REGEX } from "./constant";
 
 // Format date utilities
@@ -9,6 +10,10 @@ export function formatDate(date: Date | string, options?: Intl.DateTimeFormatOpt
         day: "numeric",
         ...options,
     }).format(dateObj);
+}
+
+export function absoluteUrl(path: string) {
+    return `${env.NEXT_PUBLIC_BASE_URL}${path}`;
 }
 
 // String utilities
