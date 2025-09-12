@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Footer from "@/components/landing/footer/footer";
 import { Header } from "@/components/landing/nav/header";
 import HeaderMobile from "@/components/landing/nav/header-mobile";
 
@@ -13,6 +14,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
             <HeaderMobile />
             <Header />
             {children}
+            <Footer />
         </>
     );
 };
