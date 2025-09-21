@@ -36,3 +36,35 @@ export const PAGINATION = {
     DEFAULT_LIMIT: 10,
     MAX_LIMIT: 100,
 } as const;
+
+export type FAQItem = {
+    question: string;
+    answer: string;
+};
+
+export const FAQS: FAQItem[] = [
+    {
+        question: "What problem does this platform solve for small businesses?",
+        answer: "Running a small business often means juggling too many manual, time-consuming tasks. Our platform automates trade operations—so you save time, reduce errors, and focus on growing your business.",
+    },
+    {
+        question: "Do I need technical expertise to use it?",
+        answer: "Not at all. The system is built for simplicity. If you can send an email or use a messaging app, you’ll find it intuitive. No coding or technical training required.",
+    },
+    {
+        question: "How does this make trade faster and easier?",
+        answer: "We replace outdated manual methods with smart digital workflows—streamlining orders, payments, scheduling, and follow-ups. This cuts delays, avoids duplication, and keeps everything in one place.",
+    },
+    {
+        question: "Is my data secure?",
+        answer: "Yes. Your business data is encrypted end-to-end and stored securely. We follow industry-standard compliance practices to ensure your trade operations remain private and protected.",
+    },
+    {
+        question: "Can I integrate this with tools I already use?",
+        answer: "Absolutely. Our platform connects with common tools like email, calendars, and payment gateways. You can plug it into your current setup instead of starting from scratch.",
+    },
+    {
+        question: "What does it cost to get started?",
+        answer: "We offer a free plan with core features so you can try it risk-free. Paid plans unlock advanced capabilities for growing businesses, but you can scale at your own pace.",
+    },
+];
