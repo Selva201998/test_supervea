@@ -9,7 +9,12 @@ const nextConfig: NextConfig = {
     },
     productionBrowserSourceMaps: false, // disable source maps in production
     images: {
-        remotePatterns: [],
+        remotePatterns: [
+			{
+				protocol: "https",
+				hostname: "randomuser.me",
+			}
+		],
         minimumCacheTTL: 86_400,
         deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
         imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
