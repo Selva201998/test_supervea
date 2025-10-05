@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "../styles/globals.css";
+import "./globals.css";
 import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";

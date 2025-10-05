@@ -13,6 +13,14 @@ const nextConfig: NextConfig = {
 			{
 				protocol: "https",
 				hostname: "randomuser.me",
+			},
+			{
+				protocol: "https",
+				hostname: "ik.imagekit.io",
+			},
+			{
+				protocol: "https",
+				hostname: "html.tailus.io",
 			}
 		],
         minimumCacheTTL: 86_400,
