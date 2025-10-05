@@ -219,7 +219,14 @@ const PricingSwitch = ({ onSwitch }: { onSwitch: (value: string) => void }) => {
                             transition={{ type: "spring", stiffness: 500, damping: 30 }}
                         />
                     )}
-                    <span className="relative flex items-center gap-2">Yearly</span>
+                    <span className="relative flex items-center gap-2">
+                        Yearly
+                        <span
+                            className={`rounded-full ${selected !== "1" ? "bg-blue-50" : "bg-primary/10"} px-2 py-0.5 font-medium text-black text-xs`}
+                        >
+                            Save 20%
+                        </span>
+                    </span>
                 </button>
             </div>
         </div>
