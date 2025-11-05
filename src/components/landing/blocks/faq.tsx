@@ -40,8 +40,8 @@ const FAQ = () => {
                                     <AccordionTrigger className="cursor-pointer py-4 text-left font-normal text-primary text-sm hover:no-underline md:text-base">
                                         {item.question}
                                     </AccordionTrigger>
-                                    <AccordionContent className="text-left text-primary/70 transition-all duration-300 ease-in-out">
-                                        {item.answer}
+                                    <AccordionContent className="pb-6 text-left text-primary/70 transition-all duration-300 ease-in-out">
+                                        <div style={{ whiteSpace: "pre-wrap" }}>{item.answer}</div>
                                     </AccordionContent>
                                 </AccordionItem>
                             </Container>
