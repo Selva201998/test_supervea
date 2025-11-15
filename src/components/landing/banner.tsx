@@ -69,7 +69,7 @@ const Banner = ({ message, ctaText, ctaUrl, className, dismissible = true, defau
                         {ctaText && ctaUrl && (
                             <Button
                                 asChild
-                                className="border-white/20 bg-transparent text-white text-xs hover:bg-white/10 hover:text-white focus-visible:ring-white/20"
+                                className="border-white/20 bg-transparent text-black text-xs hover:bg-white/10 hover:text-white focus-visible:ring-white/20"
                                 size="sm"
                                 variant="outline"
                             >

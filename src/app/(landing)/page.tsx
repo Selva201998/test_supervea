@@ -14,8 +14,8 @@ export default function Home() {
             <LogoCloud />
             <Integrations />
             <Pricing />
-            <FAQ />
             <Testimonials />
+            <FAQ />
             <CTA />
             <WaitlistSignup />
         </main>

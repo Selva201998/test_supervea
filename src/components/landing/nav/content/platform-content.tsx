@@ -1,10 +1,11 @@
 import { Link as NavigationMenuLink } from "@radix-ui/react-navigation-menu";
 import Link from "next/link";
+import { ExpandingArrow } from "@/components/icons/expanding-arrow";
 import { PlatformIcon } from "@/components/icons/platform";
 import { Grid } from "@/components/ui/grid";
 import { PLATFORM_LIST } from "@/lib/nav-content";
 import { cn } from "@/lib/utils";
-import { ContentLinkCard, contentHeadingClassName } from "./shared";
+import { contentHeadingClassName } from "./shared";
 
 const MAGIC_NUMBER = -14;
 
@@ -20,7 +21,7 @@ const PlatformContent = () => {
                                 "group relative isolate z-0 flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-100 bg-neutral-50 px-5 py-4 transition-colors duration-75",
                                 "dark:border-white/20 dark:bg-neutral-900"
                             )}
-                            href={"/"}
+                            href={"/platform"}
                             key={"platform"}
                         >
                             <div className="absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
@@ -53,26 +54,41 @@ const PlatformContent = () => {
             <div className="col-span-2 px-6 py-4">
                 <p className={cn(contentHeadingClassName, "mb-2")}>By Team Size</p>
                 <div className="flex flex-col gap-2">
-                    {PLATFORM_LIST.map(({ icon: Icon, iconClassName, title, description }) => (
-                        <ContentLinkCard
-                            className="-mx-2"
-                            description={description}
-                            href={"/"}
-                            icon={
-                                <div className="shrink-0 rounded-[10px] border border-neutral-200 bg-white/50 p-1 dark:border-white/20 dark:bg-white/10">
-                                    <Icon
-                                        className={cn(
-                                            "size-5 text-neutral-600 transition-colors dark:text-white/60",
-                                            iconClassName
-                                        )}
-                                    />
-                                </div>
-                            }
-                            key={title}
-                            showArrow
-                            title={title}
-                        />
-                    ))}
+                    {PLATFORM_LIST.map((item) => {
+                        const { icon: Icon, iconClassName, title, description, href } = item;
+                        return (
+                            <NavigationMenuLink asChild key={`${title}-${href}`}>
+                                <Link
+                                    className={cn(
+                                        "-mx-2 group rounded-[8px] p-2 transition-colors hover:bg-neutral-100/70 active:bg-neutral-100 dark:active:bg-white/20 dark:hover:bg-white/[0.15]"
+                                    )}
+                                    href={href}
+                                >
+                                    <div className="flex items-center justify-between gap-4">
+                                        <div className="shrink-0 rounded-[10px] border border-neutral-200 bg-white/50 p-1 dark:border-white/20 dark:bg-white/10">
+                                            <Icon
+                                                className={cn(
+                                                    "size-5 text-neutral-600 transition-colors dark:text-white/60",
+                                                    iconClassName
+                                                )}
+                                            />
+                                        </div>
+                                        <div className="flex-1">
+                                            <p className="font-medium text-neutral-700 text-sm dark:text-white">
+                                                {title}
+                                            </p>
+                                            {description && (
+                                                <p className="whitespace-normal break-words text-neutral-500 text-xs dark:text-white/60">
+                                                    {description}
+                                                </p>
+                                            )}
+                                        </div>
+                                        <ExpandingArrow className="-ml-6 invisible h-4 w-4 text-neutral-700 group-aria-selected:visible sm:group-hover:visible dark:text-white/80" />
+                                    </div>
+                                </Link>
+                            </NavigationMenuLink>
+                        );
+                    })}
                 </div>
             </div>
         </div>

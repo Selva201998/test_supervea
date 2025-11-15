@@ -17,7 +17,7 @@ export const PLATFORM_LIST = [
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
         title: "For Executive Assistants",
         description: "Simplify how you handle schedules, messages, and tasks.",
-        href: "",
+        href: "/executive-assistants",
     },
     {
         icon: Briefcase,
@@ -25,7 +25,7 @@ export const PLATFORM_LIST = [
             "py-0.5 [&_.snake]:transition-colors group-hover:[&_.snake1]:text-[#3776ab] group-hover:[&_.snake2]:text-[#ffd343]",
         title: "For Fractional Executives",
         description: "Drive strategy and results without the full-time overhead.",
-        href: "",
+        href: "/entrepreneurs",
     },
     {
         icon: Clock,
@@ -33,7 +33,7 @@ export const PLATFORM_LIST = [
             "py-[3px] grayscale brightness-150 transition-[filter] group-hover:grayscale-0 group-hover:brightness-100",
         title: "For Busy Professionals",
         description: "Save time, stay organized, and focus on what matters most.",
-        href: "",
+        href: "/professionals",
     },
     {
         icon: InboxStack,
@@ -41,7 +41,7 @@ export const PLATFORM_LIST = [
             "py-[3px] grayscale brightness-150 transition-[filter] group-hover:grayscale-0 group-hover:brightness-100",
         title: "For Consultants",
         description: "Deliver insights faster and collaborate seamlessly with clients.",
-        href: "",
+        href: "/consultants",
     },
 ];
 
