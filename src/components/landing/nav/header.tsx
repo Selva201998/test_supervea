@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { PropsWithChildren, SVGProps } from "react";
 import { Button } from "@/components/ui/button";
+import { useLoginModal } from "@/context/login-modal-context";
 import { useScroll } from "@/hooks/use-scroll";
 import { COMPANY_LIST, CUSTOMER_LIST, FEATURES_LIST, PLATFORM_LIST } from "@/lib/nav-content";
 import { cn } from "@/lib/utils";
@@ -13,10 +14,30 @@ import FeaturesContent from "./content/features-content";
 import PlatformContent from "./content/platform-content";
 
 export const navItems = [
-    { name: "Platform", content: PlatformContent, segments: ["/platform/features"], childItems: PLATFORM_LIST },
-    { name: "Features", content: FeaturesContent, segments: ["/features/features"], childItems: FEATURES_LIST },
-    { name: "Customers", content: CustomersContent, segments: ["/customers/customers"], childItems: CUSTOMER_LIST },
-    { name: "Company", content: CompanyContent, segments: ["/company/company"], childItems: COMPANY_LIST },
+    {
+        name: "Platform",
+        content: PlatformContent,
+        segments: ["/platform/features"],
+        childItems: PLATFORM_LIST,
+    },
+    {
+        name: "Features",
+        content: FeaturesContent,
+        segments: ["/features/features"],
+        childItems: FEATURES_LIST,
+    },
+    {
+        name: "Customers",
+        content: CustomersContent,
+        segments: ["/customers/customers"],
+        childItems: CUSTOMER_LIST,
+    },
+    {
+        name: "Company",
+        content: CompanyContent,
+        segments: ["/company/company"],
+        childItems: COMPANY_LIST,
+    },
     { name: "Pricing", href: "/pricing", segments: ["/pricing"] },
 ];
 
@@ -35,6 +56,8 @@ const HEADER_HEIGHT = 40;
 export const Header = () => {
     const pathname = usePathname();
     const scrolled = useScroll(HEADER_HEIGHT);
+    const { openLogin } = useLoginModal();
+    const { openSignup } = useLoginModal();
 
     return (
         <div className="sticky top-0 z-10">
@@ -114,12 +137,12 @@ export const Header = () => {
                                             "flex w-full flex-col space-y-3 transition-all duration-500 ease-out sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit"
                                         )}
                                     >
-                                        <Button asChild size="sm" variant="outline">
+                                        <Button asChild onClick={openLogin} size="sm" variant="outline">
                                             <Link href="#">
                                                 <span>Login</span>
                                             </Link>
                                         </Button>
-                                        <Button asChild size="sm">
+                                        <Button asChild onClick={openSignup} size="sm">
                                             <Link href="#">
                                                 <span>Sign Up</span>
                                             </Link>
