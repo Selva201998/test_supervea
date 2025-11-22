@@ -43,6 +43,14 @@ export const PLATFORM_LIST = [
         description: "Deliver insights faster and collaborate seamlessly with clients.",
         href: "/consultants",
     },
+    {
+        icon: Globe,
+        iconClassName:
+            "py-[3px] grayscale brightness-150 transition-[filter] group-hover:grayscale-0 group-hover:brightness-100",
+        title: "For Chief of Staff",
+        description: "Reclaim your strategic focus.",
+        href: "/chief-of-staff",
+    },
 ];
 
 export const CUSTOMER_LIST = [

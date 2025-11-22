@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -67,21 +68,16 @@ const Banner = ({ message, ctaText, ctaUrl, className, dismissible = true, defau
 
                         {/* Optional CTA button */}
                         {ctaText && ctaUrl && (
-                            <Button
-                                asChild
-                                className="border-white/20 bg-transparent text-black text-xs hover:bg-white/10 hover:text-white focus-visible:ring-white/20"
-                                size="sm"
-                                variant="outline"
+                            <Link
+                                className="line-clamp-1 text-center font-medium text-white/90 text-xs leading-relaxed"
+                                href={ctaUrl}
+                                rel="noopener noreferrer"
+                                target="_blank"
                             >
-                                <a
-                                    className="whitespace-nowrap"
-                                    href={ctaUrl}
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
+                                <p className="line-clamp-1 border-b text-center font-medium text-white/90 text-xs leading-relaxed">
                                     {ctaText}
-                                </a>
-                            </Button>
+                                </p>
+                            </Link>
                         )}
                     </div>
 

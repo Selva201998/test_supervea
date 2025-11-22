@@ -9,16 +9,22 @@ type BENEFIT = {
 };
 
 import {
+    Activity,
     BarChart3,
     BellOff,
+    Bot,
     Brain,
+    BrainCircuit,
+    Expand,
     Gauge,
+    GitBranch,
     Globe,
     Layers,
     Lightbulb,
     ListChecks,
     MoveRight,
     MoveUpRight,
+    Network,
     PiggyBank,
     ShieldCheck,
     Sparkles,
@@ -47,6 +53,12 @@ export const ICON_MAP: Record<string, React.ComponentType<React.SVGProps<SVGSVGE
     Sparkles,
     ShieldCheck,
     WalletMinimal,
+    Network,
+    Activity,
+    Bot,
+    Expand,
+    GitBranch,
+    BrainCircuit,
 };
 
 const transitionVariants = {
