@@ -1,5 +1,6 @@
 import FAQ from "@/components/landing/blocks/faq";
 import Hero from "@/components/landing/blocks/hero";
+import {Features} from "@/components/landing/blocks/feature";
 import { Integrations } from "@/components/landing/blocks/integrations";
 import LogoCloud from "@/components/landing/blocks/logo-cloud";
 import Login from "@/components/landing/login/login";
@@ -15,6 +16,7 @@ export default function Home() {
       <Login />
       <Hero />
       <LogoCloud />
+      <Features />
       <Integrations />
       <Signup />
       <Pricing />
