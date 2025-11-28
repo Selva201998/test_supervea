@@ -5,12 +5,15 @@ import Link from "next/link";
 import type { ComponentProps, ElementType } from "react";
 import { useEffect, useState } from "react";
 import { type ButtonVariant, buttonVariants } from "@/components/ui/button";
+import { useLoginModal } from "@/context/login-modal-context";
 import { cn } from "@/lib/utils";
 import { AnimatedSizeContainer } from "../animated-size-container";
 import { navItems } from "./header";
 
 const HeaderMobile = () => {
     const [open, setOpen] = useState(false);
+    const { openLogin } = useLoginModal();
+    const { openSignup } = useLoginModal();
     // prevent body scroll when modal is open
     useEffect(() => {
         if (open) {
@@ -22,11 +25,11 @@ const HeaderMobile = () => {
     return (
         <div className={cn("fixed top-0 right-0 z-40 flex items-center gap-4 p-2.5 lg:hidden")}>
             <div className="flex gap-2 max-[280px]:hidden">
-                <AuthButton className="h-8 px-3" href={"/login"} variant="secondary">
+                <AuthButton className="h-8 px-3" href={""} onClick={openLogin} variant="secondary">
                     Log in
                 </AuthButton>
 
-                <AuthButton className="h-8 px-3" href={"/register"} variant="default">
+                <AuthButton className="h-8 px-3" href={""} onClick={openSignup} variant="default">
                     Sign Up
                 </AuthButton>
             </div>
@@ -62,13 +65,13 @@ const HeaderMobile = () => {
                     ))}
 
                     <li className="py-3 min-[281px]:hidden">
-                        <Link className="flex w-full font-semibold capitalize" href={"/login"}>
+                        <Link className="flex w-full font-semibold capitalize" href={"/login"} onClick={openLogin}>
                             Log in
                         </Link>
                     </li>
 
                     <li className="py-3 min-[281px]:hidden">
-                        <Link className="flex w-full font-semibold capitalize" href={"/register"}>
+                        <Link className="flex w-full font-semibold capitalize" href={"/register"} onClick={openSignup}>
                             Sign Up
                         </Link>
                     </li>

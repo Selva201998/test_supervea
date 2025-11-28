@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useLoginModal } from "@/context/login-modal-context";
 import { EMAIL_REGEX } from "@/utils/constant";
 
-type BasicDetails = {
+type signUpDetails = {
     name: string;
     email: string;
     password: string;
@@ -19,14 +19,14 @@ const MIN_PASSWORD_LENGTH = 8;
 
 const SignupForm: React.FC = () => {
     const { open, mode, closeModal } = useLoginModal();
-    const [basic, setBasic] = useState<BasicDetails>({
+    const [signup, setSignup] = useState<signUpDetails>({
         name: "",
         email: "",
         password: "",
         confirmPassword: "",
     });
 
-    const [errors, setErrors] = useState<Partial<BasicDetails>>({});
+    const [errors, setErrors] = useState<Partial<signUpDetails>>({});
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -36,26 +36,26 @@ const SignupForm: React.FC = () => {
         return EMAIL_REGEX.test(email);
     };
 
-    const validateStep1 = (): boolean => {
-        const newErrors: Partial<BasicDetails> = {};
+    const validateSignup = (): boolean => {
+        const newErrors: Partial<signUpDetails> = {};
 
-        if (!basic.name.trim()) {
+        if (!signup.name.trim()) {
             newErrors.name = "Name is required";
         }
-        if (!basic.email.trim()) {
+        if (!signup.email.trim()) {
             newErrors.email = "Email is required";
-        } else if (!validateEmail(basic.email)) {
+        } else if (!validateEmail(signup.email)) {
             newErrors.email = "Enter a valid email";
         }
-        if (!basic.password.trim()) {
+        if (!signup.password.trim()) {
             newErrors.password = "Password is required";
-        } else if (basic.password.length < MIN_PASSWORD_LENGTH) {
+        } else if (signup.password.length < MIN_PASSWORD_LENGTH) {
             newErrors.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
         }
 
-        if (!basic.confirmPassword.trim()) {
+        if (!signup.confirmPassword.trim()) {
             newErrors.confirmPassword = "Please confirm your password";
-        } else if (basic.password !== basic.confirmPassword) {
+        } else if (signup.password !== signup.confirmPassword) {
             newErrors.confirmPassword = "Passwords do not match";
         }
         setErrors(newErrors);
@@ -67,10 +67,44 @@ const SignupForm: React.FC = () => {
     }
 
     const handleNext = (e: React.FormEvent) => {
+        //add async later here
         e.preventDefault();
-        if (validateStep1()) {
-            setIsSubmitting(true);
-            setSuccessMessage("Login successful!");
+        if (validateSignup()) {
+            /* const payload = {
+                name: signup.name,
+                email: signup.email,
+                password: signup.password,
+            }; */
+            /*  try { */
+            /* const res = await fetch("/api/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          const err = await res.json();
+          alert(err.message || "Signup failed");
+          return;
+        }
+
+        const data = await res.json();
+        console.log("Signup Success:", data); */
+
+            // Reset fields
+            setSignup({
+                name: "",
+                email: "",
+                password: "",
+                confirmPassword: "",
+            });
+            window.location.href = `/signup/step-1/?name=${encodeURIComponent(signup.name)}`;
+            setIsSubmitting(false);
+            setSuccessMessage("");
+            closeModal();
+            /*  } catch (error) {
+                console.error(error);
+            } */
         }
     };
 
@@ -91,10 +125,10 @@ const SignupForm: React.FC = () => {
                         <div className="relative">
                             <input
                                 className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-                                onChange={(e) => setBasic({ ...basic, name: e.target.value })}
+                                onChange={(e) => setSignup({ ...signup, name: e.target.value })}
                                 placeholder="Name"
                                 type="text"
-                                value={basic.name}
+                                value={signup.name}
                             />
                             {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
                         </div>
@@ -104,20 +138,20 @@ const SignupForm: React.FC = () => {
                             </span>
                             <input
                                 className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 pl-10 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-                                onChange={(e) => setBasic({ ...basic, email: e.target.value })}
+                                onChange={(e) => setSignup({ ...signup, email: e.target.value })}
                                 placeholder="Email"
                                 type="email"
-                                value={basic.email}
+                                value={signup.email}
                             />
                             {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
                         </div>
                         <div className="relative">
                             <input
                                 className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-                                onChange={(e) => setBasic({ ...basic, password: e.target.value })}
+                                onChange={(e) => setSignup({ ...signup, password: e.target.value })}
                                 placeholder="password"
                                 type={showPassword ? "text" : "password"}
-                                value={basic.password}
+                                value={signup.password}
                             />
                             <button
                                 aria-label="Toggle password visibility"
@@ -132,10 +166,10 @@ const SignupForm: React.FC = () => {
                         <div className="relative">
                             <input
                                 className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-                                onChange={(e) => setBasic({ ...basic, confirmPassword: e.target.value })}
+                                onChange={(e) => setSignup({ ...signup, confirmPassword: e.target.value })}
                                 placeholder="Confirm password"
                                 type={showConfirmPassword ? "text" : "password"}
-                                value={basic.confirmPassword}
+                                value={signup.confirmPassword}
                             />
                             <button
                                 aria-label="Toggle password visibility"
@@ -153,7 +187,7 @@ const SignupForm: React.FC = () => {
                             onClick={handleNext}
                             type="submit"
                         >
-                            {isSubmitting ? "Logging in..." : "Login"}
+                            {isSubmitting ? "Siggning in..." : "Sign up"}
                         </Button>
                     </div>
                 </div>
