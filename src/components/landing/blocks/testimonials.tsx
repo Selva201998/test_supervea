@@ -1,12 +1,10 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
+import Container from "@/components/common/container";
+import { Card, CardContent } from "@/components/ui/card";
 import SectionBadge from "./section-badge";
-import { TestimonialsColumn } from "./testimonials-columns";
-
-const FIRST_COLUMN_TESTIMONIALS = 3;
-const SECOND_COLUMN_TESTIMONIALS = 6;
-const THIRD_COLUMN_TESTIMONIALS = 9;
 
 const ANIMATION_DURATION = 0.16;
 const ANIMATION_DELAY = 0.3;
@@ -68,10 +66,6 @@ const testimonials = [
     },
 ];
 
-const firstColumn = testimonials.slice(0, FIRST_COLUMN_TESTIMONIALS);
-const secondColumn = testimonials.slice(FIRST_COLUMN_TESTIMONIALS, SECOND_COLUMN_TESTIMONIALS);
-const thirdColumn = testimonials.slice(SECOND_COLUMN_TESTIMONIALS, THIRD_COLUMN_TESTIMONIALS);
-
 const Testimonials = () => {
     return (
         <section className="relative my-20 bg-background">
@@ -93,10 +87,19 @@ const Testimonials = () => {
                     <p className="mt-5 text-center opacity-75">See what our customers have to say about us.</p>
                 </motion.div>
 
-                <div className="mt-10 flex max-h-[740px] justify-center gap-6 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]">
-                    <TestimonialsColumn duration={15} testimonials={firstColumn} />
-                    <TestimonialsColumn className="hidden md:block" duration={19} testimonials={secondColumn} />
-                    <TestimonialsColumn className="hidden lg:block" duration={17} testimonials={thirdColumn} />
+                <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 items-start gap-2 md:grid-cols-2 lg:grid-cols-2">
+                    <Container animation="fadeUp" className="" delay={1}>
+                        <TestimonialCard {...testimonials[0]} />
+                    </Container>
+                    <Container animation="fadeUp" className="" delay={1.4}>
+                        <TestimonialCard {...testimonials[1]} />
+                    </Container>
+                    <Container animation="fadeUp" className="" delay={1.8}>
+                        <TestimonialCard {...testimonials[2]} />
+                    </Container>
+                    <Container animation="fadeUp" delay={2.2}>
+                        <TestimonialCard {...testimonials[3]} />
+                    </Container>
                 </div>
             </div>
         </section>
@@ -104,3 +107,32 @@ const Testimonials = () => {
 };
 
 export default Testimonials;
+
+const TestimonialCard = ({
+    text,
+    image,
+    name,
+    role,
+    className,
+}: {
+    text: string;
+    image: string;
+    name: string;
+    role: string;
+    className?: string;
+}) => (
+    <Card className="mx-2">
+        <CardContent>
+            <div className={`min-h-16 ${className}`}>
+                <p className="mb-4 text-muted-foreground leading-relaxed">"{text}"</p>
+                <div className="flex items-center gap-3">
+                    <Image alt={name} className="h-10 w-10 rounded-full" height={40} src={image} width={40} />
+                    <div>
+                        <h4 className="font-medium text-sm">{name}</h4>
+                        <p className="text-muted-foreground text-xs">{role}</p>
+                    </div>
+                </div>
+            </div>
+        </CardContent>
+    </Card>
+);

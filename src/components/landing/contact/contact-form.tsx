@@ -1,15 +1,16 @@
+import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 const ContactForm = () => {
     return (
-        <form action="" className="border px-4 py-12 lg:px-0 lg:py-24">
-            <Card className="relative mx-auto max-w-lg overflow-hidden p-8 sm:p-16">
+        <form action="" className="relative mx-auto max-w-4xl overflow-hidden border-r border-l">
+            <div className="relative z-1 mx-auto max-w-lg overflow-hidden border-r border-l bg-white p-8 sm:p-16">
                 <h3 className="font-semibold text-xl">Let's get you to the right place</h3>
                 <p className="text-muted-foreground text-sm">
                     Reach out to our sales team! We're eager to learn more about how you plan to use our application.
@@ -58,7 +59,18 @@ const ContactForm = () => {
                     <Button>Submit</Button>
                 </div>
                 <BorderBeam duration={8} size={100} />
-            </Card>
+            </div>
+            <div className="absolute inset-0 z-0" style={{ backgroundColor: "#f4f4f4f2" }}>
+                <AnimatedGridPattern
+                    className={cn(
+                        "[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]",
+                        "inset-x-0 inset-y-0"
+                    )}
+                    height={70}
+                    maxOpacity={0.1}
+                    width={70}
+                />
+            </div>
         </form>
     );
 };

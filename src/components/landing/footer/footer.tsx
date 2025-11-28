@@ -19,34 +19,34 @@ const socials = [
 
 const footerSections = [
     {
-        title: "Compliance",
+        title: "Resources",
         links: [
-            { name: "Overview", href: "/compliance" },
-            { name: "ESIGN Act", href: "/esign-act" },
-            { name: "UETA", href: "/ueta" },
-            { name: "21 CFR Part 11", href: "/21-cfr-part-11" },
-            { name: "SOC2", href: "/soc2" },
+            { name: "FAQ", href: "/" },
+            { name: "Integration", href: "/integration" },
+            { name: "Pricing", href: "/pricing" },
+            { name: "Get Started", href: "/get-started" },
         ],
     },
     {
         title: "Features",
         links: [
-            { name: "Signing", href: "/features/signing" },
-            { name: "Templates", href: "/features/templates" },
-            { name: "Direct Link", href: "/features/direct-link" },
-            { name: "Teams", href: "/features/teams" },
-            { name: "White-label", href: "/features/white-label" },
-            { name: "Public Profile", href: "/features/public-profile" },
+            { name: "AI Assistant", href: "/features/chat" },
+            { name: "Smart task Management", href: "/features/workflows" },
+            { name: "Strategic Insights", href: "/features/api" },
+            { name: "Travel Planning", href: "/features/security" },
+            { name: "Goal Tracking", href: "/features/collaboration" },
+            { name: "Reminder System", href: "/features/documents" },
+            { name: "Scheduling Management", href: "/features/calendar" },
         ],
     },
     {
         title: "Company",
         links: [
-            { name: "Careers", href: "/careers" },
-            { name: "About", href: "/about" },
-            { name: "Contact", href: "/contact" },
-            { name: "Status", href: "/status" },
-            { name: "Cookies", href: "/cookies" },
+            { name: "About", href: "/company/about" },
+            { name: "Careers", href: "/company/careers" },
+            { name: "Contact", href: "/company/contact" },
+            { name: "Status", href: "/company/status" },
+            { name: "Cookies", href: "/company/cookies" },
         ],
     },
 ];

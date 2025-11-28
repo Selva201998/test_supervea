@@ -6,7 +6,7 @@ const HeroSection = () => {
     return (
         <section className="border-b pt-8">
             <div className="mx-auto max-w-4xl border-r border-l px-4 lg:px-0">
-                <h1 className="my-8 text-center text-4xl lg:text-5xl">Careers At Supervea</h1>
+                <h1 className="mt-8 text-center font-bold text-3xl lg:text-4xl">Careers At Supervea</h1>
                 <p className="text-center text-md text-muted-foreground leading-relaxed">
                     Globally situated team, making wonders happen.
                 </p>

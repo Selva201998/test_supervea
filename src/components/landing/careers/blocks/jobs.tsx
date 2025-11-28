@@ -46,7 +46,7 @@ const JobsSection = () => {
     return (
         <section className="border-b">
             <div className="mx-auto max-w-4xl border-r border-l">
-                <h1 className="py-4 text-center text-4xl leading-relaxed lg:text-5xl">Open Roles</h1>
+                <h1 className="py-4 text-center text-4xl leading-relaxed lg:text-4xl">Open Roles</h1>
                 <div className="">
                     {Object.entries(jobs).map(([category, openJobs]) => (
                         <div key={category}>

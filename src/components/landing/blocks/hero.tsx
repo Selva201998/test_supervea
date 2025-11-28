@@ -106,7 +106,7 @@ export default function HeroSection() {
                                 >
                                     <Button asChild className="rounded-xl px-5 text-base" size="lg">
                                         <Link href="#link">
-                                            <span className="text-nowrap">Start Building</span>
+                                            <span className="text-nowrap">Get Started</span>
                                         </Link>
                                     </Button>
                                 </div>

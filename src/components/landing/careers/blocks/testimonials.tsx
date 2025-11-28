@@ -1,9 +1,3 @@
-import { TestimonialsColumn } from "../../blocks/testimonials-columns";
-
-const FIRST_COLUMN_TESTIMONIALS = 3;
-const SECOND_COLUMN_TESTIMONIALS = 6;
-const THIRD_COLUMN_TESTIMONIALS = 9;
-
 const testimonials = [
     {
         text: "The culture here is incredibly collaborative. Everyone—from leadership to engineers—works with a sense of ownership and respect.",
@@ -30,7 +24,7 @@ const testimonials = [
         role: "CEO",
     },
     {
-        text: "Innovation is celebrated here. You’re encouraged to experiment, break things, learn fast, and push boundaries every day.",
+        text: "Innovation is celebrated here. You're encouraged to experiment, break things, learn fast, and push boundaries every day.",
         image: "https://randomuser.me/api/portraits/women/5.jpg",
         name: "Meera Choudhary",
         role: "AI Engineer",
@@ -61,23 +55,52 @@ const testimonials = [
     },
 ];
 
-const firstColumn = testimonials.slice(0, FIRST_COLUMN_TESTIMONIALS);
-const secondColumn = testimonials.slice(FIRST_COLUMN_TESTIMONIALS, SECOND_COLUMN_TESTIMONIALS);
-const thirdColumn = testimonials.slice(SECOND_COLUMN_TESTIMONIALS, THIRD_COLUMN_TESTIMONIALS);
+import Image from "next/image";
+import Container from "@/components/common/container";
 
 const TestimonialsSection = () => {
     return (
-        <section className="border-b bg-background">
-            {/* <section className="relative my-20 bg-background"> */}
-            <div className="container z-10 mx-auto max-w-4xl border-r border-l">
-                <div className="flex max-h-[600px] justify-center gap-6 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]">
-                    <TestimonialsColumn className="text-xs" duration={15} testimonials={firstColumn} />
-                    <TestimonialsColumn className="hidden text-xs md:block" duration={19} testimonials={secondColumn} />
-                    <TestimonialsColumn className="hidden text-xs lg:block" duration={17} testimonials={thirdColumn} />
+        <section className="overflow-hidden border-b bg-background">
+            <div className="mx-auto max-w-4xl border-r border-l">
+                <div className="grid grid-cols-1 items-start md:grid-cols-2 lg:grid-cols-2">
+                    <Container animation="fadeUp" delay={1.8}>
+                        <TestimonialCard
+                            {...testimonials[0]}
+                            className="border-b sm:border-b md:border-r md:border-b-0"
+                        />
+                    </Container>
+                    <Container animation="fadeUp" delay={2.2}>
+                        <TestimonialCard {...testimonials[1]} className="" />
+                    </Container>
                 </div>
             </div>
         </section>
     );
 };
+
+const TestimonialCard = ({
+    text,
+    image,
+    name,
+    role,
+    className,
+}: {
+    text: string;
+    image: string;
+    name: string;
+    role: string;
+    className?: string;
+}) => (
+    <div className={`p-10 ${className}`}>
+        <p className="mb-4 text-muted-foreground leading-relaxed">"{text}"</p>
+        <div className="flex items-center gap-3">
+            <Image alt={name} className="h-10 w-10 rounded-full" height={40} src={image} width={40} />
+            <div>
+                <h4 className="font-medium text-sm">{name}</h4>
+                <p className="text-muted-foreground text-xs">{role}</p>
+            </div>
+        </div>
+    </div>
+);
 
 export default TestimonialsSection;
