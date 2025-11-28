@@ -11,16 +11,13 @@ type CircularMotionProps = {
 
 const DEFAULT_RADIUS = 320;
 const DEFAULT_SPEED = 0.05;
-
 const FULL_CIRCLE = 2 * Math.PI;
 const CONTAINER_PADDING = 200;
-const TIME_NORMALIZATION = 100;
 
-const CHILD_INITIAL_SCALE = 0.6;
-const CHILD_INITIAL_OPACITY = 0;
-
-const CHILD_ANIMATION_DELAY = 0.1;
-const CHILD_ANIMATION_DURATION = 0.5;
+// extracted timing constants
+const TIME_SCALE = 100;
+const TRANSITION_DELAY_STEP = 0.1;
+const TRANSITION_DURATION = 0.5;
 
 export default function CircularMotion({
     radius = DEFAULT_RADIUS,
@@ -37,7 +34,7 @@ export default function CircularMotion({
         }
 
         const nodes = container.children;
-        const timeOffset = (t * speed) / TIME_NORMALIZATION;
+        const timeOffset = (t * speed) / TIME_SCALE;
 
         for (let i = 0; i < nodes.length; i++) {
             const angle = timeOffset + (i * FULL_CIRCLE) / count;
@@ -51,12 +48,13 @@ export default function CircularMotion({
 
     return (
         <div
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            className="pointer-events-none absolute top-1/2 left-1/2 flex items-center justify-center"
             ref={containerRef}
             style={{
+                // center the container by translating -50%,-50% so its center matches parent center
+                transform: "translate(-50%, -50%)",
                 width: radius * 2 + CONTAINER_PADDING,
                 height: radius * 2 + CONTAINER_PADDING,
-                margin: "auto",
             }}
         >
             {React.Children.toArray(children).map((child, index) => {
@@ -66,15 +64,9 @@ export default function CircularMotion({
                     <motion.div
                         animate={{ opacity: 1, scale: 1 }}
                         className="-translate-x-1/2 -translate-y-1/2 pointer-events-auto absolute top-1/2 left-1/2"
-                        initial={{
-                            opacity: CHILD_INITIAL_OPACITY,
-                            scale: CHILD_INITIAL_SCALE,
-                        }}
+                        initial={{ opacity: 0, scale: 0.6 }}
                         key={childKey}
-                        transition={{
-                            delay: index * CHILD_ANIMATION_DELAY,
-                            duration: CHILD_ANIMATION_DURATION,
-                        }}
+                        transition={{ delay: index * TRANSITION_DELAY_STEP, duration: TRANSITION_DURATION }}
                     >
                         {child}
                     </motion.div>

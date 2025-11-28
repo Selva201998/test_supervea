@@ -169,13 +169,7 @@ const INTEGRATIONS: IntegrationGroup[] = [
 export default function IntegrationDetailsPage() {
     const router = useRouter();
 
-    // Handlers extracted (avoiding inline JSX functions)
-    const handleBack = () => router.back();
-    const handleCardKey = (id: string) => (e: React.KeyboardEvent) => {
-        if (e.key === "Enter" || e.key === " ") {
-            debug(`open ${id}`);
-        }
-    };
+    const _handleBack = () => router.back();
 
     const handleCardClick = (id: string) => () => {
         debug(`open integration ${id}`);
@@ -200,14 +194,6 @@ export default function IntegrationDetailsPage() {
                         >
                             Back to Home
                         </Link>
-
-                        <button
-                            className="rounded-md bg-primary px-3 py-2 text-sm text-white shadow-sm hover:opacity-95"
-                            onClick={handleBack}
-                            type="button"
-                        >
-                            Go Back
-                        </button>
                     </div>
                 </div>
 
@@ -226,7 +212,6 @@ export default function IntegrationDetailsPage() {
                                         initial={{ opacity: INITIAL_OPACITY, y: INITIAL_Y }}
                                         key={it.id}
                                         onClick={handleCardClick(it.id)}
-                                        onKeyDown={handleCardKey(it.id)}
                                         role="button"
                                         tabIndex={0}
                                         transition={{ duration: FADE_DURATION }}
