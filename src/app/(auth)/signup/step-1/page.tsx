@@ -73,7 +73,7 @@ export default function Step1Page() {
         </div>
 
         <div className="mb-8 w-64">
-          <label className="block text-lg font-medium mb-3">Name</label>
+          <label className="block text-lg font-medium mb-3">Full Name</label>
           <input
             value={name}
             onChange={(e) => setField("name", e.target.value)}
@@ -86,10 +86,14 @@ export default function Step1Page() {
         </div>
 
         <div className="mb-10">
-          <label className="block text-lg font-medium mb-3">
+          <label className="block text-lg font-medium mb-1">
             Primary Goals{" "}
             <span className="text-gray-400 text-xs"> (choose one or more)</span>
           </label>
+          <p className="text-gray-400 text-sm mb-3">
+            What is your main productivity objective and the time you would like
+            to reclaim each week?
+          </p>
           <div className="grid gap-2">
             {GOALS.map((g) => (
               <div className="flex items-center" key={g}>
@@ -110,7 +114,10 @@ export default function Step1Page() {
         </div>
 
         <div className="mb-6 w-64">
-          <label className="block text-lg font-medium mb-3">Work Focus </label>
+          <label className="block text-lg font-medium mb-1">Work Focus </label>
+          <p className="text-gray-400 text-sm mb-4">
+            Which area best describes your role?
+          </p>
           <Select
             value={workFocus}
             onValueChange={(value) => setField("workFocus", value)}
@@ -154,7 +161,7 @@ export default function Step1Page() {
               variant="outline"
               onClick={() => {
                 // allow skipping personalization now
-                router.push("/signup/step-2");
+                router.push("/dashboard");
               }}
             >
               Personalise Later

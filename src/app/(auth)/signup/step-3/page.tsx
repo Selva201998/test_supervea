@@ -24,6 +24,9 @@ export default function Step3Page() {
   const workFocus = useSignupStore((s) => s.workFocus);
   const tone = useSignupStore((s) => s.tone);
   const connectedTools = useSignupStore((s) => s.connectedTools);
+  const connectedOptionalTools = useSignupStore(
+    (s) => s.connectedOptionalTools
+  );
   const workingHours = useSignupStore((s) => s.workingHours);
   const briefingTime = useSignupStore((s) => s.briefingTime);
   const setField = useSignupStore((s) => s.setField);
@@ -37,7 +40,7 @@ export default function Step3Page() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/signup", {
+      /* const res = await fetch("/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -46,15 +49,16 @@ export default function Step3Page() {
           workFocus,
           tone,
           connectedTools,
+          connectedOptionalTools
           workingHours,
           briefingTime,
         }),
       });
 
-      if (!res.ok) throw new Error("Signup failed");
+      if (!res.ok) throw new Error("Signup failed"); */
 
-      reset();
       router.push("/signup/success");
+      reset();
     } catch (err: any) {
       setError(err?.message || "Something went wrong");
     } finally {
@@ -74,9 +78,13 @@ export default function Step3Page() {
 
         <div className="mb-8">
           <h3 className="text-lg font-medium mb-1">Configuration Summary</h3>
+          <p className="text-gray-400 text-sm mb-3">
+            Supervea is now configured to support your professional goals. You
+            are moments away from reclaiming valuable time each week.
+          </p>
           <ul className="text-base mt-2 space-y-1">
             <li>
-              <strong>Name:</strong> {name || "—"}
+              <strong>Full Name:</strong> {name || "—"}
             </li>
             <li>
               <strong>Primary Goals:</strong>{" "}
@@ -92,11 +100,20 @@ export default function Step3Page() {
               <strong>Connected Tools:</strong>{" "}
               {connectedTools.length ? connectedTools.join(", ") : "None"}
             </li>
+            <li>
+              <strong>Connected Optional Tools:</strong>{" "}
+              {connectedOptionalTools && connectedOptionalTools.length
+                ? connectedOptionalTools.join(", ")
+                : "None Configured"}
+            </li>
           </ul>
         </div>
 
-        <div className="w-sm mb-4">
+        <div className="w-md mb-4">
           <h3 className="font-medium">Final Setup (optional)</h3>
+          <p className="text-gray-400 text-sm mb-3">
+            Define your standard working hours for optimized scheduling.
+          </p>
           <div className="grid grid-cols-2 gap-2 mt-2 mb-5">
             <input
               type="time"
@@ -126,6 +143,9 @@ export default function Step3Page() {
             <label className="block-inline flex text-base mb-1">
               Daily Briefing
             </label>
+            <p className="text-gray-400 text-sm mb-3">
+              When would you like to receive your daily summary?
+            </p>
             <div>
               <Select
                 value={briefingTime}

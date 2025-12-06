@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { MultiSelect } from "@/components/multi-select";
 
 const TOOLS = [
   "Google Calendar",
@@ -29,13 +30,55 @@ const TONES = [
   "Supportive and Collaborative",
 ];
 
+const groupedOptions = [
+  {
+    heading: "Communication and Collaboration",
+    options: [
+      { value: "Slack", label: "Slack" },
+      { value: "Microsoft Teams", label: "Microsoft Teams" },
+      { value: "ClickUp", label: "ClickUp" },
+      { value: "Jira", label: "Jira" },
+    ],
+  },
+  {
+    heading: "CRM",
+    options: [
+      { value: "Pipedrive", label: "Pipedrive" },
+      { value: "HubSpot", label: "HubSpot" },
+      { value: "Salesforce", label: "Salesforce" },
+      { value: "Attio", label: "Attio" },
+    ],
+  },
+  {
+    heading: "E-Commerce",
+    options: [{ value: "Shopify", label: "Shopify" }],
+  },
+  {
+    heading: "Accounting and BI",
+    options: [
+      { value: "QuickBooks", label: "QuickBooks" },
+      { value: "Xero", label: "Xero" },
+      { value: "PowerBI", label: "PowerBI" },
+      { value: "Tableau", label: "Tableau" },
+    ],
+  },
+  {
+    heading: "ERP and Workforce",
+    options: [
+      { value: "Workday", label: "Workday" },
+      { value: "Ramp", label: "Ramp" },
+    ],
+  },
+];
+
 export default function Step2Page() {
   const router = useRouter();
   const tone = useSignupStore((s) => s.tone);
   const connectedTools = useSignupStore((s) => s.connectedTools);
   const setField = useSignupStore((s) => s.setField);
   const toggleTool = useSignupStore((s) => s.toggleTool);
-
+  const value = useSignupStore((s) => s.connectedOptionalTools);
+  const setValue = useSignupStore((s) => s.setConnectedOptionalTools);
   const [errors, setErrors] = useState<{ tone?: string }>({});
 
   const validateAndContinue = () => {
@@ -64,7 +107,7 @@ export default function Step2Page() {
             value={tone}
             onValueChange={(value) => setField("tone", value)}
           >
-            <SelectTrigger className="w-[280px]">
+            <SelectTrigger className="w-[330px]">
               <SelectValue placeholder="Select a focus" />
             </SelectTrigger>
             <SelectContent>
@@ -85,6 +128,11 @@ export default function Step2Page() {
           <label className="block text-lg font-medium mb-1">
             Connect Tools (optional)
           </label>
+          <p className="text-gray-400 text-sm mb-3">
+            Define how you prefer to interact with your executive assistant. You
+            can connect essential tools now or complete these configurations
+            later in your dashboard.
+          </p>
           <div className="grid gap-2">
             {TOOLS.map((tool) => (
               <div className="flex items-center" key={tool}>
@@ -99,8 +147,22 @@ export default function Step2Page() {
               </div>
             ))}
           </div>
+
           <div className="text-sm text-gray-500 mt-2">
             You can connect or update these later from your dashboard.
+          </div>
+
+          <div className="space-y-6 w-[374] mt-5">
+            <div>
+              <label className="block text-lg font-medium mb-1">
+                Additional Tools (optional)
+              </label>
+              <MultiSelect
+                groups={groupedOptions}
+                value={value}
+                onChange={setValue}
+              />
+            </div>
           </div>
         </div>
 

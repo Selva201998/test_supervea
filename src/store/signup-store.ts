@@ -8,6 +8,7 @@ type SignupData = {
   workFocus: string;
   tone: string;
   connectedTools: string[];
+  connectedOptionalTools: string[];
   workingHours: { start: string; end: string };
   briefingTime: string;
 };
@@ -20,6 +21,7 @@ export interface SignupState extends SignupData {
   addGoal: (goal: string) => void;
   removeGoal: (goal: string) => void;
   toggleTool: (tool: string) => void;
+  setConnectedOptionalTools: (tools: string[]) => void;
   reset: () => void;
 }
 
@@ -29,6 +31,7 @@ const initialState: SignupData = {
   workFocus: "",
   tone: "",
   connectedTools: [],
+  connectedOptionalTools: [],
   workingHours: { start: "09:00", end: "18:00" },
   briefingTime: "08:00",
 };
@@ -53,6 +56,9 @@ const useSignupStoreRaw = create<SignupState>()(
 
     removeGoal: (goal) =>
       set((state) => ({ goals: state.goals.filter((g) => g !== goal) })),
+
+    setConnectedOptionalTools: (tools) =>
+      set(() => ({ connectedOptionalTools: tools })),
 
     toggleTool: (tool) =>
       set((state) => ({
