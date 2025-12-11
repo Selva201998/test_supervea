@@ -1,30 +1,39 @@
+import { AutumnProvider } from "autumn-js/react";
 import type { ReactNode } from "react";
+import Banner from "@/components/landing/banner";
 import Footer from "@/components/landing/footer/footer";
+import Login from "@/components/landing/login/login";
 import { Header } from "@/components/landing/nav/header";
 import HeaderMobile from "@/components/landing/nav/header-mobile";
-import Banner from "@/components/landing/banner";
-import { LoginModalProvider } from "@/context/login-modal-context";
-import Login from "@/components/landing/login/login";
 import Signup from "@/components/landing/signup/signup";
+import { LoginModalProvider } from "@/context/login-modal-context";
 
 const Layout = ({ children }: { children: ReactNode }) => {
-  return (
-    <>
-      <Banner
-        ctaText="Learn More"
-        ctaUrl="https://supervea.com/features"
-        message="🎉 Welcome to Supervea! Get started with our platform today."
-      />
-      <LoginModalProvider>
-        <HeaderMobile />
-        <Header />
-        <Login />
-        <Signup />
-        {children}
-        <Footer />
-      </LoginModalProvider>
-    </>
-  );
+    let content = (
+        <LoginModalProvider>
+            <HeaderMobile />
+            <Header />
+            <Login />
+            <Signup />
+            {children}
+            <Footer />
+        </LoginModalProvider>
+    );
+
+    if (process.env.AUTUMN_SECRET_KEY) {
+        content = <AutumnProvider>{content}</AutumnProvider>;
+    }
+
+    return (
+        <>
+            <Banner
+                ctaText="Learn More"
+                ctaUrl="https://supervea.com/features"
+                message="🎉 Welcome to Supervea! Get started with our platform today."
+            />
+            {content}
+        </>
+    );
 };
 
 export default Layout;

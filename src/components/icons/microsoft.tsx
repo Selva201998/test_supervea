@@ -3,9 +3,9 @@ export function Microsoft({ className }: { className?: string }) {
         <svg
             className={className}
             fill="none"
-            height="20"
+            // height="24"
             viewBox="0 0 88 88"
-            width="20"
+            // width="24"
             xmlns="http://www.w3.org/2000/svg"
         >
             <title>Microsoft</title>

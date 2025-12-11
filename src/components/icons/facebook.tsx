@@ -1,12 +1,6 @@
 export function Facebook({ className, fill = "#1977f3" }: { className?: string; fill?: string }) {
     return (
-        <svg
-            className={className}
-            height="1365.12"
-            viewBox="0 0 14222 14222"
-            width="1365.12"
-            xmlns="http://www.w3.org/2000/svg"
-        >
+        <svg className={className} viewBox="0 0 14222 14222" xmlns="http://www.w3.org/2000/svg">
             <title>Facebook</title>
             <circle cx="7111" cy="7112" fill={fill} r="7111" />
             <path

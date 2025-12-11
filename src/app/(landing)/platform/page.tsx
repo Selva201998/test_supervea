@@ -139,7 +139,7 @@ export default function PlatformPage() {
                                         Keep yourself organised and in control. Save time on repetitive tasks, expedite
                                         decision making and reduce your workload.
                                     </p>
-                                    <Link href="/prefessionals">
+                                    <Link href="/professionals">
                                         <Button className="mt-4" variant={"outline"}>
                                             Learn More
                                         </Button>

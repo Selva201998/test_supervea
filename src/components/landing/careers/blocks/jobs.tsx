@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import type React from "react";
 import Container from "@/components/common/container";
 
 const jobs = {
@@ -42,11 +43,11 @@ const jobs = {
     ],
 };
 
-const JobsSection = () => {
+const JobsSection = ({ ref }: { ref: React.RefObject<HTMLElement | null> }) => {
     return (
-        <section className="border-b">
+        <section className="border-b" ref={ref}>
             <div className="mx-auto max-w-4xl border-r border-l">
-                <h1 className="py-4 text-center text-4xl leading-relaxed lg:text-4xl">Open Roles</h1>
+                <h1 className="py-4 text-center text-3xl leading-relaxed lg:text-4xl">Open Roles</h1>
                 <div className="">
                     {Object.entries(jobs).map(([category, openJobs]) => (
                         <div key={category}>
