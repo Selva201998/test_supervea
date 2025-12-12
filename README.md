@@ -21,7 +21,7 @@ Meet **Supervea** - Your trusted AI-powered virtual executive assistant that sma
 ### 🚀 Features
 
 - **Smart Task Management**: Intelligently prioritizes and organizes your daily tasks
-- **Strategic Insights**: Provides data-driven recommendations for better productivity
+- **Strategic Insights**: Provides smart, data-driven guidance efficiently
 - **Travel Planning**: Seamlessly coordinates travel arrangements and itineraries
 - **Meal Coordination**: Manages meal planning and dietary preferences
 - **Email Management**: Streamlines email workflows and responses

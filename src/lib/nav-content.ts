@@ -10,6 +10,9 @@ import { Magic } from "@/components/icons/magic";
 import { Rocket } from "@/components/icons/rocket";
 import { ShieldCheck } from "@/components/icons/shield-check";
 import { UserGroup } from "@/components/icons/user-group";
+import { Mail,
+  UtensilsCrossed,
+} from "lucide-react";
 
 export const PLATFORM_LIST = [
     {
@@ -106,7 +109,7 @@ export const FEATURES_LIST = [
         icon: ChatBubble,
         title: "AI Chat Assistant",
         description: "Intelligent daily support for everyone on your team.",
-        href: "/features/chat",
+        href: "/features",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
         size: "large" as const,
         isHero: true,
@@ -115,15 +118,15 @@ export const FEATURES_LIST = [
         icon: Magic,
         title: "Smart Task Management",
         description: "Intelligently prioritizes and organizes your daily tasks.",
-        href: "/features/workflows",
+        href: "/features",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
         size: "medium" as const,
     },
     {
         icon: Rocket,
         title: "Strategic Insights",
-        description: "Provides data-driven recommendations for better productivity.",
-        href: "/features/api",
+        description: "Provides smart, data-driven guidance efficiently.",
+        href: "/features",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
         size: "medium" as const,
     },
@@ -131,7 +134,7 @@ export const FEATURES_LIST = [
         icon: ShieldCheck,
         title: "Travel Planning",
         description: "Seamlessly coordinates travel arrangements and itineraries.",
-        href: "/features/security",
+        href: "/features",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
         size: "medium" as const,
     },
@@ -139,7 +142,7 @@ export const FEATURES_LIST = [
         icon: UserGroup,
         title: "Goal Tracking",
         description: "Monitors progress towards weekly and monthly objectives.",
-        href: "/features/collaboration",
+        href: "/features",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
         size: "small" as const,
     },
@@ -147,7 +150,7 @@ export const FEATURES_LIST = [
         icon: InboxStack,
         title: "Reminder System",
         description: "Proactive notifications for important deadlines.",
-        href: "/features/documents",
+        href: "/features",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
         size: "small" as const,
     },
@@ -155,8 +158,24 @@ export const FEATURES_LIST = [
         icon: Calendar,
         title: "Scheduling Management",
         description: "Optimizes meeting schedules and time blocks.",
-        href: "/features/calendar",
+        href: "/features",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
         size: "small" as const,
     },
+    {
+        icon: UtensilsCrossed,
+        title: "Meal Coordination",
+        description: "Manages meal planning and dietary preferences.",
+        href: "/features",
+        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+        size: "small" as const,
+    },
+    {
+        icon: Mail,
+        title: "Email Management",
+        description: "Streamlines email workflows and responses.",
+        href: "/features",
+        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+        size: "small" as const,
+    }
 ];

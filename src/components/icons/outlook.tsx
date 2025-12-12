@@ -1,25 +1,15 @@
-export default function Outlook() {
+export default function Outlook({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-            <title>Microsoft Outlook</title>
-            <g fill="none" fillRule="evenodd">
-                {/* White Background */}
-                <rect fill="#FFFFFF" height="512" rx="90" width="512" />
+        <svg aria-hidden="true" className={className} viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            {/* Background Blue Envelope Shape */}
+            <rect fill="#0078D4" height="24" rx="2" width="32" x="8" y="12" />
 
-                {/* Outlook Envelope Icon */}
-                {/* Main envelope body - Blue */}
-                <rect fill="#0078D4" height="200" rx="8" width="280" x="116" y="156" />
+            {/* Envelope Flap */}
+            <path d="M8 12l16 12L40 12" fill="#fff" />
 
-                {/* Envelope flap - Dark Blue */}
-                <path d="M 116 156 L 256 256 L 396 156 Z" fill="#005A9E" />
-
-                {/* White envelope front lines */}
-                <line stroke="#FFFFFF" strokeLinecap="round" strokeWidth="12" x1="140" x2="256" y1="190" y2="270" />
-                <line stroke="#FFFFFF" strokeLinecap="round" strokeWidth="12" x1="372" x2="256" y1="190" y2="270" />
-
-                {/* Light accent dot (Outlook glyph marker) */}
-                <circle cx="140" cy="140" fill="#0078D4" r="16" />
-            </g>
+            {/* Outlook O Panel */}
+            <rect fill="#005A9E" height="14" rx="2" width="14" x="26" y="17" />
+            <circle cx="33" cy="24" fill="#fff" r="5" />
         </svg>
     );
 }
