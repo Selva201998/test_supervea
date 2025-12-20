@@ -4,9 +4,7 @@ import { useRef } from "react";
 
 import Container from "@/components/common/container";
 import HeroSection from "@/components/landing/careers/blocks/hero";
-import JobsSection from "@/components/landing/careers/blocks/jobs";
 import ProductNucleusSection from "@/components/landing/careers/blocks/product-nucleus";
-import ProductsSection from "@/components/landing/careers/blocks/products";
 import QuoteSection from "@/components/landing/careers/blocks/quote";
 import TestimonialsSection from "@/components/landing/careers/blocks/testimonials";
 import WhyJoinUsSection from "@/components/landing/careers/blocks/why-join-us";
@@ -43,13 +41,13 @@ const CareersPage = () => {
             <Container animation="fadeUp" delay={1}>
                 <ProductNucleusSection />
             </Container>
-            <Container animation="fadeUp" delay={1}>
+            {/* <Container animation="fadeUp" delay={1}>
                 <ProductsSection />
-            </Container>
+            </Container> */}
             <Container animation="fadeUp" delay={1.2}>
                 <WhyJoinUsSection />
             </Container>
-            <JobsSection ref={openRolesSectionRef} />
+            {/* <JobsSection ref={openRolesSectionRef} /> */}
         </main>
     );
 };

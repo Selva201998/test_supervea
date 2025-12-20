@@ -6,7 +6,7 @@ const HeroSection = () => {
     return (
         <section className="border-b pt-8">
             <div className="mx-auto max-w-4xl border-r border-l px-4 lg:px-0">
-                <h1 className="mt-8 text-center font-bold text-3xl lg:text-4xl">Careers At Supervea</h1>
+                <h1 className="mt-8 text-center font-bold text-3xl lg:text-4xl">Careers</h1>
                 <p className="text-center text-md text-muted-foreground leading-relaxed">
                     Globally situated team, making wonders happen.
                 </p>
@@ -17,7 +17,7 @@ const HeroSection = () => {
                                 className="group mx-auto flex w-fit items-center gap-4 rounded-full border bg-muted-foreground/5 p-1 pl-4 shadow-md shadow-zinc-950/5 transition-colors duration-300 hover:bg-background dark:border-t-white/5 dark:shadow-zinc-950 dark:hover:border-t-border"
                                 href="/company/about"
                             >
-                                <span className="text-foreground text-sm">About Supervea And Team</span>
+                                <span className="text-foreground text-sm">About Supervea</span>
                                 <span className="block h-4 w-0.5 border-l bg-white dark:border-background dark:bg-zinc-700" />
 
                                 <div className="size-6 overflow-hidden rounded-full bg-background duration-500 group-hover:bg-muted-foreground/10">

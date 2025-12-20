@@ -11,7 +11,13 @@ import { useLoginModal } from "@/context/login-modal-context";
 import { getPricingTableContent } from "@/lib/autumn/pricing-table-content";
 import { cn } from "@/lib/utils";
 
-export default function PricingTable({ productDetails }: { productDetails?: ProductDetails[] }) {
+export default function PricingTable({
+    productDetails,
+    className,
+}: {
+    productDetails?: ProductDetails[];
+    className?: string;
+}) {
     const { customer, checkout } = useCustomer({ errorOnNotFound: false });
     const { openSignup } = useLoginModal();
 
@@ -50,7 +56,7 @@ export default function PricingTable({ productDetails }: { productDetails?: Prod
     };
 
     return (
-        <div className={cn("root")}>
+        <div className={cn("root", className)}>
             {products && (
                 <PricingTableContainer
                     isAnnualToggle={isAnnual}

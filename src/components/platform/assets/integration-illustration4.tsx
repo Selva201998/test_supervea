@@ -1,12 +1,12 @@
 "use client";
 
-import Gmail from "@/components/icons/gmail";
-import { Google } from "@/components/icons/google";
-import JIRA from "@/components/icons/jira";
-import Notion from "@/components/icons/notion";
+import Anthropic from "@/components/icons/anthropic";
+import DeepSeek from "@/components/icons/deep-seek";
+import { Gemini } from "@/components/icons/gemini";
+import Grok from "@/components/icons/grok";
+import Ollama from "@/components/icons/ollama";
 import { OpenAI } from "@/components/icons/openai";
-import Salesforce from "@/components/icons/salesforce";
-import Slack from "@/components/icons/slack";
+import Supervea from "@/components/icons/supervea";
 import { cn } from "@/lib/utils";
 
 export default function IntegrationIllustration4() {
@@ -17,13 +17,13 @@ export default function IntegrationIllustration4() {
                     <div className="relative mx-auto flex max-w-sm items-center justify-between">
                         <div className="space-y-6">
                             <IntegrationCard position="left-top">
-                                <Gmail />
+                                <Gemini />
                             </IntegrationCard>
                             <IntegrationCard position="left-middle">
                                 <OpenAI />
                             </IntegrationCard>
                             <IntegrationCard position="left-bottom">
-                                <Notion />
+                                <Anthropic />
                             </IntegrationCard>
                         </div>
                         <div className="mx-auto my-2 flex w-fit justify-center gap-2">
@@ -32,7 +32,7 @@ export default function IntegrationIllustration4() {
                                     className="size-16 border-black/25 shadow-black-950/10 shadow-xl dark:border-white/25 dark:bg-background dark:shadow-white/10"
                                     isCenter={true}
                                 >
-                                    <Google />
+                                    <Supervea />
                                 </IntegrationCard>
                             </div>
                         </div>
@@ -43,13 +43,13 @@ export default function IntegrationIllustration4() {
 
                         <div className="space-y-6">
                             <IntegrationCard position="right-top">
-                                <Slack />
+                                <Grok />
                             </IntegrationCard>
                             <IntegrationCard position="right-middle">
-                                <JIRA />
+                                <Ollama />
                             </IntegrationCard>
                             <IntegrationCard position="right-bottom">
-                                <Salesforce />
+                                <DeepSeek />
                             </IntegrationCard>
                         </div>
                     </div>

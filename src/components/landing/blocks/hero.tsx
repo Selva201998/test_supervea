@@ -1,3 +1,4 @@
+"use client";
 import { ArrowRight } from "lucide-react";
 import type { Variants } from "motion/react";
 import Image from "next/image";
@@ -5,6 +6,7 @@ import Link from "next/link";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { Button } from "@/components/ui/button";
 import { TextEffect } from "@/components/ui/text-effect";
+import { useLoginModal } from "@/context/login-modal-context";
 
 const transitionVariants = {
     item: {
@@ -26,7 +28,8 @@ const transitionVariants = {
     },
 };
 
-export default function HeroSection() {
+export default function HeroSection({scrollToWaitlistAction}:{scrollToWaitlistAction: ()=>void}) {
+    const { openSignup } = useLoginModal();
     return (
         <main className="overflow-hidden">
             <div aria-hidden className="absolute inset-0 isolate hidden opacity-65 contain-strict lg:block">
@@ -104,7 +107,7 @@ export default function HeroSection() {
                                     className="rounded-[calc(var(--radius-xl)+0.125rem)] border bg-foreground/10 p-0.5"
                                     key={1}
                                 >
-                                    <Button asChild className="rounded-xl px-5 text-base" size="lg">
+                                    <Button asChild className="rounded-xl px-5 text-base" size="lg" onClick={openSignup}>
                                         <Link href="#link">
                                             <span className="text-nowrap">Get Started</span>
                                         </Link>
@@ -116,10 +119,11 @@ export default function HeroSection() {
                                     key={2}
                                     size="lg"
                                     variant="ghost"
+                                    onClick={scrollToWaitlistAction}
                                 >
-                                    <Link href="#link">
+                                    {/* <Link href="#link"> */}
                                         <span className="text-nowrap">Join the Waitlist</span>
-                                    </Link>
+                                    {/* </Link> */}
                                 </Button>
                             </AnimatedGroup>
                         </div>

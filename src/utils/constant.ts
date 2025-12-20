@@ -104,3 +104,9 @@ You can even say commands like “Plan my team’s lunch on Friday near the offi
         answer: "If you ever decide to pause or cancel your plan, your data remains safe and easily exportable. You can resume your account anytime without losing your preferences, settings, or AI learning history. There are no penalties or hidden fees for stopping your subscription. Even after cancellation, your encrypted data remains protected under our security framework. You’re always in full control of your information.",
     },
 ];
+
+export type BrandLogoProps = {
+    className?: string;
+    height?: string;
+    width?: string;
+};

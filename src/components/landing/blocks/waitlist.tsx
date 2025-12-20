@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle, Mail, X } from "lucide-react";
-import { useState } from "react";
+import { type RefObject, useState } from "react";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import { Button } from "@/components/ui/button";
 import { EMAIL_REGEX } from "@/utils/constant";
@@ -14,7 +14,7 @@ type WaitlistFormData = {
 
 const TIMEOUT = 5000;
 
-const WaitlistSignup = () => {
+const WaitlistSignup = ({ ref }: { ref: RefObject<HTMLDivElement | null> }) => {
     const [formData, setFormData] = useState<WaitlistFormData>({
         email: "",
         name: "",
@@ -91,7 +91,10 @@ const WaitlistSignup = () => {
                 </div>
             )}
 
-            <div className="flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-gradient-to-b from-muted/50 to-background p-8 shadow-xl">
+            <div
+                className="flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-gradient-to-b from-muted/50 to-background p-8 shadow-xl"
+                ref={ref}
+            >
                 {isSubmitted ? (
                     <>
                         <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
@@ -182,7 +185,7 @@ const WaitlistSignup = () => {
                             className="mb-4 w-full rounded-xl bg-primary py-3 font-medium text-primary-foreground shadow-lg transition-all duration-200 hover:bg-primary/90 hover:shadow-xl active:scale-95"
                             onClick={handleSubmit}
                         >
-                            Join Waitlist
+                            Submit
                         </Button>
 
                         <p className="text-center text-muted-foreground text-xs">

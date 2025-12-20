@@ -167,7 +167,13 @@ export default function PlatformPage() {
                                     </Link>
                                 </div>
                             </div>
-                            <div className="row-start-1 flex items-center justify-center sm:col-span-2 sm:row-start-auto">
+                            <div
+                                className="row-start-1 flex items-center justify-center sm:col-span-2 sm:row-start-auto"
+                                style={{
+                                    maskImage: "radial-gradient(circle at center, #F8F8F8 30%, transparent 45%)",
+                                    width: "100%",
+                                }}
+                            >
                                 <IntegrationIllustration3 />
                             </div>
                         </div>

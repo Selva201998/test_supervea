@@ -1,12 +1,12 @@
 "use client";
 
+import Calendly from "@/components/icons/calendly";
 import Gmail from "@/components/icons/gmail";
-import { Google } from "@/components/icons/google";
 import GoogleCalendar from "@/components/icons/google-calendar";
+import HubSpot from "@/components/icons/hubspot";
 import JIRA from "@/components/icons/jira";
-import { OpenAI } from "@/components/icons/openai";
 import Salesforce from "@/components/icons/salesforce";
-import Slack from "@/components/icons/slack";
+import Supervea from "@/components/icons/supervea";
 import { cn } from "@/lib/utils";
 
 export default function IntegrationIllustration3() {
@@ -21,7 +21,7 @@ export default function IntegrationIllustration3() {
                         />
                         <div className="mx-auto mb-2 flex w-fit justify-center gap-2">
                             <IntegrationCard>
-                                <Google />
+                                <HubSpot />
                             </IntegrationCard>
                             <IntegrationCard>
                                 <Gmail />
@@ -35,7 +35,7 @@ export default function IntegrationIllustration3() {
                                 borderClassName="shadow-black-950/10 shadow-xl border-black/25 dark:border-white/25"
                                 className="dark:bg-white/10"
                             >
-                                <Slack />
+                                <Supervea />
                             </IntegrationCard>
                             <IntegrationCard>
                                 <Salesforce />
@@ -48,7 +48,7 @@ export default function IntegrationIllustration3() {
                             </IntegrationCard>
 
                             <IntegrationCard>
-                                <OpenAI />
+                                <Calendly />
                             </IntegrationCard>
                         </div>
                     </div>

@@ -5,7 +5,7 @@ import KeyBenifits from "@/components/platform/blocks/key-benifits";
 const BENEFITS = [
     {
         icon: "Layers",
-        title: "Effortlessly Multi-Project",
+        title: "Multi-Project Management",
         description: "Supports multiple projects at once without confusion or overlap.",
     },
     {

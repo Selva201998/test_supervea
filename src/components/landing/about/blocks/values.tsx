@@ -45,7 +45,8 @@ const VALUES = [
     },
 ];
 
-const gridItemClass = "p-12 space-y-2 border-b border-r border-border transition-all duration-300";
+const gridItemClass =
+    "bg-white p-12 space-y-2 rounded-md shadow-sm border transition-all duration-300 hover:shadow-md hover:-translate-y-1 hover:scale-[1.02]";
 
 function getIconComponent(iconName: string): LucideIcon | null {
     const IconComponent = ICON_MAP[iconName] as LucideIcon | undefined;
@@ -84,8 +85,8 @@ const Values = () => {
     return (
         <section className="border-b">
             <div className="relative mx-auto max-w-4xl border-r border-l px-8 py-8">
-                <h2 className="mb-8 font-bold text-3xl md:mb-8 lg:text-4xl">What we value.</h2>
-                <div className="grid grid-cols-1 border-t border-l sm:grid-cols-1 lg:grid-cols-3">
+                <h2 className="mb-8 font-bold text-3xl md:mb-8 lg:text-4xl">What we Value.</h2>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-1 lg:grid-cols-3">
                     {VALUES.map((benefit) => {
                         const IconComponent = getIconComponent(benefit.icon);
                         return (

@@ -30,7 +30,7 @@ const WhyJoinUsSection = () => {
                         for our users
                     </p>
                 </div>
-                <div className="p-8 sm:border-b md:border-r md:border-b-0">
+                <div className="border-b p-8 md:border-r md:border-b-0">
                     <h2 className="flex items-center gap-2">
                         <Compass size={15} />
                         <span>Mission and Purpose Aligned</span>

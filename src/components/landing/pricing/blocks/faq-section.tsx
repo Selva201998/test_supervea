@@ -7,7 +7,7 @@ const FAQs = [
     },
     {
         question: "Do you offer a free trial?",
-        answer: "Yes, every new user gets a free trial so you can explore the platform and see how it fits your workflow before committing.",
+        answer: "We offer a free-forever plan. Every new user is defaulted to the free plan so you can explore the platform and see how it fits your workflow and have an option to upgrade.",
     },
     {
         question: "What happens if I upgrade or downgrade my plan?",

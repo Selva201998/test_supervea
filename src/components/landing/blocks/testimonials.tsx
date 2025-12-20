@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import Image from "next/image";
 import Container from "@/components/common/container";
+import PageTitle from "@/components/common/page-title";
 import { Card, CardContent } from "@/components/ui/card";
 import SectionBadge from "./section-badge";
 
@@ -77,14 +78,12 @@ const Testimonials = () => {
                     viewport={{ once: true }}
                     whileInView={{ opacity: 1, y: 0 }}
                 >
-                    <div className="flex justify-center">
+                    <Container animation="fadeDown" className="mb-4" delay={0.3}>
                         <SectionBadge title="Testimonials" />
-                    </div>
+                    </Container>
 
-                    <h2 className="mt-5 font-bold text-xl tracking-tighter sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
-                        What our users say
-                    </h2>
-                    <p className="mt-5 text-center opacity-75">See what our customers have to say about us.</p>
+                    <PageTitle title="What Our Users Say" />
+                    <p className="mt-4 text-center opacity-75">See what our customers have to say about us.</p>
                 </motion.div>
 
                 <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 items-start gap-2 md:grid-cols-2 lg:grid-cols-2">

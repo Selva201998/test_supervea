@@ -16,8 +16,8 @@ const ToggleVisionMission = () => {
     };
 
     return (
-        <section className="border-t border-b bg-secondary py-8 md:py-8">
-            <div className="mx-auto max-w-3xl px-8 lg:px-0">
+        <section className="border-t border-b">
+            <div className="mx-auto max-w-4xl border-r border-l p-8">
                 <div className={cn("relative z-1 flex w-fit border-b bg-transparent")}>
                     {/* Vision */}
                     <button

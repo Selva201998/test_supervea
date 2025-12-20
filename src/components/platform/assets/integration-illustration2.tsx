@@ -1,11 +1,12 @@
 "use client";
 
-import Gmail from "@/components/icons/gmail";
-import { Google } from "@/components/icons/google";
-import GoogleCalendar from "@/components/icons/google-calendar";
 import JIRA from "@/components/icons/jira";
+import Notion from "@/components/icons/notion";
 import { OpenAI } from "@/components/icons/openai";
+import Ramp from "@/components/icons/ramp";
 import Slack from "@/components/icons/slack";
+import Supervea from "@/components/icons/supervea";
+import Workday from "@/components/icons/workday";
 import { cn } from "@/lib/utils";
 
 export default function IntegrationIllustration2() {
@@ -74,10 +75,10 @@ export default function IntegrationIllustration2() {
                             }}
                         >
                             <IntegrationCard className="-translate-x-1/6 -translate-y-1/4 absolute top-1/4 left-0">
-                                <Google />
+                                <Workday />
                             </IntegrationCard>
                             <IntegrationCard className="-translate-y-1/2 absolute top-0">
-                                <GoogleCalendar />
+                                <Notion />
                             </IntegrationCard>
                             <IntegrationCard className="-translate-y-1/4 absolute top-1/4 right-0 translate-x-1/6">
                                 <JIRA />
@@ -100,7 +101,7 @@ export default function IntegrationIllustration2() {
                             }}
                         >
                             <IntegrationCard className="-translate-y-1/2 absolute top-0">
-                                <Gmail />
+                                <Ramp />
                             </IntegrationCard>
                             <IntegrationCard className="-translate-x-1/4 -translate-y-1/4 absolute top-1/4 left-0">
                                 <Slack />
@@ -138,7 +139,7 @@ export default function IntegrationIllustration2() {
                                     className="size-16 border-black/20 shadow-black-950/10 shadow-xl dark:border-white/25 dark:bg-background dark:shadow-white/15"
                                     isCenter={true}
                                 >
-                                    <Google />
+                                    <Supervea />
                                 </IntegrationCard>
                             </div>
                         </div>

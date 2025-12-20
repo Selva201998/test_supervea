@@ -2,11 +2,11 @@ import Image from "next/image";
 
 const Hero = () => {
     return (
-        <section className="">
-            <div className="mx-auto max-w-4xl border-r border-l px-8">
+        <section>
+            <div className="mx-auto max-w-4xl border-r border-l p-8">
                 <div>
-                    <h2 className="my-8 font-bold text-3xl lg:text-4xl">We Believe Your Time Should Be Yours.</h2>
-                    <p className="mb-8 text-muted-foreground">
+                    <h2 className="font-bold text-3xl lg:text-4xl">We Believe Your Time Should Be Yours.</h2>
+                    <p className="mt-4 mb-8 text-muted-foreground">
                         Designed from lived experience, Supervea helps humans reclaim their time to lead with clarity.
                         It proactively resolves calendar conflicts, drafts key communications, handles travel logistics
                         and anticipates the next move, like a bar-raising assistant, minus the overhead. No noise. No

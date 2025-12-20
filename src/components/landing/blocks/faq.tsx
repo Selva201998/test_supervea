@@ -1,5 +1,6 @@
 import Container from "@/components/common/container";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
+import PageTitle from "@/components/common/page-title";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FAQS } from "@/utils/constant";
 import SectionBadge from "./section-badge";
@@ -17,9 +18,7 @@ const FAQ = () => {
                     </Container>
 
                     <Container animation="fadeUp" delay={0.3}>
-                        <h2 className="!leading-tight bg-gradient-to-b from-gray-900 to-gray-600 bg-clip-text font-medium text-transparent text-xl md:text-3xl lg:text-4xl">
-                            Answers to All Your Questions
-                        </h2>
+                        <PageTitle title="Answers to All Your Questions" />
                     </Container>
 
                     <Container animation="fadeUp" delay={0.4}>

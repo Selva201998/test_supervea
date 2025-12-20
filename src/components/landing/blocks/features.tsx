@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
 import Container from "@/components/common/container";
+import PageTitle from "@/components/common/page-title";
 import { Card } from "@/components/ui/card";
 import SectionBadge from "./section-badge";
 
@@ -204,7 +205,7 @@ export function Features() {
                         <SectionBadge title="Feature Benefits" />
                     </Container>
                     <div className="mx-auto max-w-2xl space-y-2">
-                        <h1 className="font-semibold text-4xl lg:text-5xl">Feature Benefits</h1>
+                        <PageTitle title="Feature Benefits" />
                         <p className="text-base text-muted-foreground">
                             Smarter tools, sharper decisions — your essential AI-powered features.
                         </p>
