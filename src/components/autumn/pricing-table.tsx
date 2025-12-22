@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/correctness/useHookAtTopLevel: Avoids Autumn setup and configuration */
 "use client";
 import type { Product, ProductItem } from "autumn-js";
 
@@ -18,81 +19,87 @@ export default function PricingTable({
     productDetails?: ProductDetails[];
     className?: string;
 }) {
-    const { customer, checkout } = useCustomer({ errorOnNotFound: false });
-    const { openSignup } = useLoginModal();
+    try {
+        const { customer, checkout } = useCustomer({ errorOnNotFound: false });
+        const { openSignup } = useLoginModal();
 
-    const [isAnnual, setIsAnnual] = useState(false);
-    const { products, isLoading, error } = usePricingTable({ productDetails });
+        const [isAnnual, setIsAnnual] = useState(false);
+        const { products, isLoading, error } = usePricingTable({
+            productDetails,
+        });
 
-    if (isLoading) {
+        if (isLoading) {
+            return (
+                <div className="flex h-full min-h-[300px] w-full items-center justify-center">
+                    <Loader2 className="h-6 w-6 animate-spin text-zinc-400" />
+                </div>
+            );
+        }
+
+        if (error) {
+            return <div className="mt-8 text-center text-muted-foreground"> Something went wrong...</div>;
+        }
+
+        const intervals = Array.from(new Set(products?.map((p) => p.properties?.interval_group).filter((i) => !!i)));
+
+        const multiInterval = intervals.length > 1;
+
+        const intervalFilter = (product: Product) => {
+            if (!product.properties?.interval_group) {
+                return true;
+            }
+
+            if (multiInterval) {
+                if (isAnnual) {
+                    return product.properties?.interval_group === "year";
+                }
+                return product.properties?.interval_group === "month";
+            }
+
+            return true;
+        };
+
         return (
-            <div className="flex h-full min-h-[300px] w-full items-center justify-center">
-                <Loader2 className="h-6 w-6 animate-spin text-zinc-400" />
+            <div className={cn("root", className)}>
+                {products && (
+                    <PricingTableContainer
+                        isAnnualToggle={isAnnual}
+                        multiInterval={multiInterval}
+                        products={products}
+                        setIsAnnualToggle={setIsAnnual}
+                    >
+                        {products.filter(intervalFilter).map((product) => (
+                            <PricingCard
+                                buttonProps={{
+                                    disabled:
+                                        (product.scenario === "active" && !product.properties.updateable) ||
+                                        product.scenario === "scheduled",
+
+                                    onClick: async () => {
+                                        if (product.id && customer) {
+                                            await checkout({
+                                                productId: product.id,
+                                                dialog: CheckoutDialog,
+                                            });
+                                        } else if (product.display?.button_url) {
+                                            window.open(product.display?.button_url, "_blank");
+                                        } else {
+                                            openSignup();
+                                        }
+                                    },
+                                }}
+                                className="bg-white"
+                                key={product.id}
+                                productId={product.id}
+                            />
+                        ))}
+                    </PricingTableContainer>
+                )}
             </div>
         );
+    } catch {
+        return <div className="mt-8 text-center text-muted-foreground"> Autumn: Something went wrong...</div>;
     }
-
-    if (error) {
-        return <div> Something went wrong...</div>;
-    }
-
-    const intervals = Array.from(new Set(products?.map((p) => p.properties?.interval_group).filter((i) => !!i)));
-
-    const multiInterval = intervals.length > 1;
-
-    const intervalFilter = (product: Product) => {
-        if (!product.properties?.interval_group) {
-            return true;
-        }
-
-        if (multiInterval) {
-            if (isAnnual) {
-                return product.properties?.interval_group === "year";
-            }
-            return product.properties?.interval_group === "month";
-        }
-
-        return true;
-    };
-
-    return (
-        <div className={cn("root", className)}>
-            {products && (
-                <PricingTableContainer
-                    isAnnualToggle={isAnnual}
-                    multiInterval={multiInterval}
-                    products={products}
-                    setIsAnnualToggle={setIsAnnual}
-                >
-                    {products.filter(intervalFilter).map((product) => (
-                        <PricingCard
-                            buttonProps={{
-                                disabled:
-                                    (product.scenario === "active" && !product.properties.updateable) ||
-                                    product.scenario === "scheduled",
-
-                                onClick: async () => {
-                                    if (product.id && customer) {
-                                        await checkout({
-                                            productId: product.id,
-                                            dialog: CheckoutDialog,
-                                        });
-                                    } else if (product.display?.button_url) {
-                                        window.open(product.display?.button_url, "_blank");
-                                    } else {
-                                        openSignup();
-                                    }
-                                },
-                            }}
-                            className="bg-white"
-                            key={product.id}
-                            productId={product.id}
-                        />
-                    ))}
-                </PricingTableContainer>
-            )}
-        </div>
-    );
 }
 
 const PricingTableContext = createContext<{
@@ -146,7 +153,14 @@ export const PricingTableContainer = ({
 
     const hasRecommended = products?.some((p) => p.display?.recommend_text);
     return (
-        <PricingTableContext.Provider value={{ isAnnualToggle, setIsAnnualToggle, products, showFeatures }}>
+        <PricingTableContext.Provider
+            value={{
+                isAnnualToggle,
+                setIsAnnualToggle,
+                products,
+                showFeatures,
+            }}
+        >
             <div className={cn("flex flex-col items-center", hasRecommended && "!py-10")}>
                 {multiInterval && (
                     <div className={cn(products.some((p) => p.display?.recommend_text) && "mb-8")}>
