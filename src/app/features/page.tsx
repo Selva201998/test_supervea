@@ -13,13 +13,16 @@ import {
 import { motion } from "motion/react";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
-import Container from "@/components/common/container";
 import { Card } from "@/components/ui/card";
-import SectionBadge from "../../components/landing/blocks/section-badge";
+import Container from "@/components/common/container";
+import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
+import SectionBadge from "@/components/landing/blocks/section-badge";
+import { ExpandingArrow } from "@/components/icons/expanding-arrow";
 
-const ICON_SIZE = "h-12 w-12";
+const ICON_SIZE = "h-8 w-8";
 const CARD_TRANSITION_DURATION = 0.3;
-const SECTION_PADDING = "py-6 lg:py-12";
+const DELAY_ONE = 0.5;
+const DELAY_TWO = 0.1;
 
 type FeatureItem = {
   id: number;
@@ -44,7 +47,7 @@ const features: FeatureItem[] = [
   {
     id: 3,
     title: "Travel Planning",
-    description: "Coordinates travel arrangements and itineraries.",
+    description: "Seamlessly coordinates travel arrangements and itineraries.",
     icon: Plane,
   },
   {
@@ -193,42 +196,48 @@ const renderDetail = (f: FeatureItem) => {
 function FeatureCard({
   feature,
   onLearnMore,
+  delay,
 }: {
   feature: FeatureItem;
   onLearnMore: (f: FeatureItem) => void;
+  delay: number;
 }) {
   const Icon = feature.icon;
 
   return (
-    <motion.div
-      animate={{ opacity: 1, scale: 1 }}
-      initial={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: CARD_TRANSITION_DURATION }}
-      whileHover={{ scale: 1.03 }}
-    >
-      <Card className="group relative h-full overflow-hidden border border-border/30 bg-card/40 p-4 shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:border-primary/50 hover:bg-card/60 hover:shadow-xl">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        <div className="relative z-10 flex items-center gap-2">
-          <Icon
-            className={`${ICON_SIZE} transition-transform duration-300 group-hover:scale-110`}
-            strokeWidth={1.2}
-          />
-          <h3 className="font-semibold text-base text-foreground">
-            {feature.title}
-          </h3>
-        </div>
-        <p className="relative z-10 mt-1 line-clamp-2 text-muted-foreground text-sm">
-          {feature.description}{" "}
+    <Container animation="fadeUp" delay={delay}>
+      <motion.div
+        animate={{ opacity: 1, scale: 1 }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        transition={{ duration: CARD_TRANSITION_DURATION }}
+        whileHover={{ scale: 1.03 }}
+      >
+        <Card className="group relative h-full overflow-hidden border border-border/30 bg-card/40 p-4 shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:border-primary/50 hover:bg-card/60 hover:shadow-xl">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="relative z-10 flex items-center gap-2">
+            <Icon
+              className={`${ICON_SIZE} transition-transform duration-300 group-hover:scale-110`}
+              strokeWidth={1.2}
+            />
+            <h3 className="font-semibold text-sm text-foreground whitespace-pre-wrap">
+              {feature.title}
+            </h3>
+          </div>
+          <p className="relative z-10 mt-1 line-clamp-2 text-muted-foreground text-xs">
+            {feature.description}
+          </p>
           <button
-            className="m-0 p-0 align-baseline text-primary hover:underline"
-            onClick={() => onLearnMore(feature)}
             type="button"
+            onClick={() => onLearnMore(feature)}
+            className="m-0 p-0 flex items-center gap-1 text-primary text-xs align-baseline cursor-pointer transition-transform duration-200 hover:scale-110 focus:outline-none"
+            aria-label={`View details for ${feature.title}`}
           >
-            Learn more…
+            Learn More
+            <ExpandingArrow className="-ml-1 h-4 w-4 text-neutral-700 invisible group-aria-selected:visible sm:group-hover:visible dark:text-white/80" />
           </button>
-        </p>
-      </Card>
-    </motion.div>
+        </Card>
+      </motion.div>
+    </Container>
   );
 }
 
@@ -238,33 +247,37 @@ export default function Features() {
   );
 
   return (
-    <section className={`relative w-full overflow-hidden ${SECTION_PADDING}`}>
-      <div className="container relative px-4 md:px-6">
-        <div className="mb-6 flex flex-col items-center gap-3 text-center">
-          <Container animation="fadeDown" delay={0.3}>
+    <section id="features">
+      <MaxWidthWrapper className="py-6 lg:py-16">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <Container animation="fadeDown" className="mb-2" delay={0.3}>
             <SectionBadge title="Feature Benefits" />
           </Container>
-          <div className="mx-auto max-w-2xl space-y-2">
-            <h1 className="font-semibold text-4xl lg:text-5xl">
-              Feature Benefits
-            </h1>
-            <p className="text-base text-muted-foreground">
-              Smarter tools, sharper decisions — your essential AI-powered
-              features.
+
+          <Container animation="fadeUp" delay={0.3}>
+            <h2 className="!leading-tight bg-gradient-to-b from-gray-900 to-gray-600 bg-clip-text font-medium text-transparent text-xl md:text-2xl lg:text-3xl">
+              Smarter tools, sharper decisions
+            </h2>
+          </Container>
+
+          <Container animation="fadeUp" delay={0.4}>
+            <p className="mx-auto max-w-2xl text-gray-600 text-sm md:text-base">
+              Your essential AI-powered features for enhanced productivity.
             </p>
-          </div>
+          </Container>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => (
+        <div className="grid grid-cols-2 gap-4 pt-10 md:grid-cols-3 lg:grid-cols-4">
+          {features.map((feature, index) => (
             <FeatureCard
+              delay={DELAY_ONE + index * DELAY_TWO}
               feature={feature}
               key={feature.id}
               onLearnMore={setSelectedFeature}
             />
           ))}
         </div>
-      </div>
+      </MaxWidthWrapper>
 
       {selectedFeature && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">

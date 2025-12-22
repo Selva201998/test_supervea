@@ -10,7 +10,7 @@ type CircularMotionProps = {
 };
 
 const DEFAULT_RADIUS = 320;
-const DEFAULT_SPEED = 0.05;
+const DEFAULT_SPEED = 0.01;
 const FULL_CIRCLE = 2 * Math.PI;
 const CONTAINER_PADDING = 200;
 
@@ -26,6 +26,8 @@ export default function CircularMotion({
 }: CircularMotionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const count = children.length;
+   const rotationRef = useRef(0)
+  const lastTimeRef = useRef(0)
 
   //   useAnimationFrame((t) => {
   //     const container = containerRef.current;
@@ -46,24 +48,29 @@ export default function CircularMotion({
   //     }
   //   });
 
-  useAnimationFrame((t) => {
-    const container = containerRef.current;
-    if (!container) return;
+ useAnimationFrame((t) => {
+    const container = containerRef.current
+    if (!container) return
 
-    if (speed === 0) return; // freeze all positions
+    if (lastTimeRef.current !== 0 && speed !== 0) {
+      const delta = t - lastTimeRef.current
+     rotationRef.current += delta * speed * 0.01 
+    }
+    lastTimeRef.current = t
 
-    const nodes = container.children;
-    const timeOffset = (t * speed) / TIME_SCALE;
+    const nodes = container.children
+    const currentRotation = rotationRef.current
 
     for (let i = 0; i < nodes.length; i++) {
-      const angle = timeOffset + (i * FULL_CIRCLE) / count;
-      const x = radius * Math.cos(angle);
-      const y = radius * Math.sin(angle);
+      const angle = currentRotation + (i * FULL_CIRCLE) / count
+      const x = radius * Math.cos(angle)
+      const y = radius * Math.sin(angle)
 
-      const el = nodes[i] as HTMLElement;
-      el.style.transform = `translate(${x}px, ${y}px)`;
+      const el = nodes[i] as HTMLElement
+      el.style.transform = `translate(${x}px, ${y}px)`
     }
-  });
+  })
+
 
   return (
     <div

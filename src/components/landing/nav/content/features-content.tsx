@@ -8,12 +8,12 @@ import { contentHeadingClassName } from "./shared";
 
 const MAGIC_NUMBER = -14;
 const DOT_PATTERN_SIZE = 20;
-const FIRST_ROW_CARDS_COUNT = 4;
-const SECOND_ROW_START_INDEX = 4;
+const FIRST_ROW_CARDS_COUNT = 3;
+const SECOND_ROW_START_INDEX = 3;
 
 const FeaturesContent = () => {
     return (
-        <div className="w-[800px] p-5">
+        <div className="w-[800px] px-4 py-3">
             <div className="mb-4">
                 <p className={cn(contentHeadingClassName, "mb-2")}>Platform Features</p>
                 <p className="text-neutral-600 text-sm dark:text-white/60">
@@ -21,13 +21,13 @@ const FeaturesContent = () => {
                 </p>
             </div>
 
-            <div className="grid grid-cols-6 grid-rows-4 gap-3">
+            <div className="grid grid-cols-6 gap-x-1 gap-y-2">
                 {FEATURES_LIST.filter((f) => f.isHero).map(
                     ({ icon: Icon, title, description, href, iconClassName }) => (
                         <NavigationMenuLink asChild key={title}>
                             <Link
                                 className={cn(
-                                    "group relative isolate z-0 col-span-3 row-span-3 flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200/50 bg-gradient-to-br from-white via-neutral-50/50 to-neutral-100/30 px-6 py-4 transition-all duration-300 hover:shadow-neutral-200/50 hover:shadow-xs",
+                                    "group relative isolate z-0 col-span-3 row-span-2  flex flex-col justify-between overflow-hidden rounded-lg border border-neutral-200/50 bg-gradient-to-br from-white via-neutral-50/50 to-neutral-100/30 px-3 py-2 transition-all duration-300 hover:shadow-neutral-200/50 hover:shadow-xs",
                                     "dark:border-white/10 dark:from-neutral-900 dark:via-neutral-800/50 dark:to-neutral-700/30 dark:hover:shadow-neutral-900/50"
                                 )}
                                 href={href}
@@ -74,10 +74,10 @@ const FeaturesContent = () => {
                                     </div>
                                 </div>
 
-                                <div className="relative flex items-center justify-between">
+                                <div className="relative flex items-center justify-between group">
                                     <div className="flex items-center gap-2 font-medium text-neutral-500 text-xs dark:text-white/60">
                                         <span>Learn more</span>
-                                        <ExpandingArrow className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
+                                        <ExpandingArrow className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-blue-500 dark:group-hover:text-blue-400" />
                                     </div>
                                 </div>
                             </Link>
@@ -91,8 +91,8 @@ const FeaturesContent = () => {
                         <NavigationMenuLink asChild key={title}>
                             <Link
                                 className={cn(
-                                    "group relative isolate z-0 col-span-3 row-span-1 flex items-center gap-2 overflow-hidden rounded-xl border border-neutral-200/50 bg-white/80 px-4 py-2 transition-all duration-300 hover:shadow-neutral-200/30 hover:shadow-xs",
-                                    "dark:border-white/10 dark:bg-neutral-900/80 dark:hover:shadow-neutral-900/30"
+                                    "group relative isolate z-0 col-span-3 row-span-1 flex items-center gap-2 overflow-hidden rounded-lg border border-neutral-200/50 bg-white/70 p-1 transition-all duration-300 hover:scale-[1.02] hover:shadow-md hover:shadow-neutral-200/20",
+                                    "dark:border-white/10 dark:bg-neutral-900/70 dark:hover:shadow-neutral-900/20"
                                 )}
                                 href={href}
                             >
@@ -106,104 +106,68 @@ const FeaturesContent = () => {
                                 <div className="shrink-0 rounded-xl border border-neutral-200/60 bg-white/90 p-2 shadow-sm dark:border-white/20 dark:bg-white/10">
                                     <Icon
                                         className={cn(
-                                            "size-6 text-neutral-600 transition-colors dark:text-white/60",
-                                            iconClassName
+                                            "size-4 text-neutral-600 transition-colors dark:text-white/60",
+                                            iconClassName 
                                         )}
                                     />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <h4 className="truncate font-medium text-neutral-900 text-sm dark:text-white">
-                                        {title}
+                                        {title} 
                                     </h4>
                                     <p className="mt-1 line-clamp-2 whitespace-normal break-words text-neutral-500 text-xs dark:text-white/60">
-                                        {description}
+                                        {description} 
                                     </p>
                                 </div>
+                                <ExpandingArrow className="-ml-6 invisible h-4 w-4 text-blue-500 group-aria-selected:visible sm:group-hover:visible dark:text-white/80" />
                             </Link>
+                            
                         </NavigationMenuLink>
                     )
                 )}
 
-                {FEATURES_LIST.filter((f) => f.size === "small")
-                    .slice(0, FIRST_ROW_CARDS_COUNT)
-                    .map(({ icon: Icon, title, description, href, iconClassName }) => (
-                        <NavigationMenuLink asChild key={title}>
-                            <Link
-                                className={cn(
-                                    "group relative isolate z-0 col-span-2 row-span-1 flex items-center gap-2 overflow-hidden rounded-lg border border-neutral-200/50 bg-white/70 px-3 py-2 transition-all duration-300 hover:shadow-neutral-200/20 hover:shadow-xs",
-                                    "dark:border-white/10 dark:bg-neutral-900/70 dark:hover:shadow-neutral-900/20"
-                                )}
-                                href={href}
-                            >
-                                {/* Dot Pattern Background */}
-                                <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                                    <div className="absolute inset-0 [mask-image:radial-gradient(circle_at_center,black_5%,transparent_30%)]">
-                                        <div
-                                            className={`absolute inset-0 bg-[length:${DOT_PATTERN_SIZE}px_${DOT_PATTERN_SIZE}px] bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.1)_1px,transparent_0)] dark:bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.1)_1px,transparent_0)]`}
-                                        />
-                                    </div>
-                                </div>
+                {FEATURES_LIST.filter((f) => f.size === "small").map(
+  ({ icon: Icon, title, description, href, iconClassName }) => (
+    <NavigationMenuLink asChild key={title}>
+      <Link
+        href={href}
+        className={cn(
+          "group relative isolate z-0 col-span-2 row-span-1 flex items-center gap-2 overflow-hidden rounded-lg border border-neutral-200/50 bg-white/70 px-3 py-2 transition-all duration-300 hover:scale-[1.02] hover:shadow-md hover:shadow-neutral-200/20",
+          "dark:border-white/10 dark:bg-neutral-900/70 dark:hover:shadow-neutral-900/20"
+        )}
+      >
+        {/* Dot Pattern Background */}
+        <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div className="absolute inset-0 [mask-image:radial-gradient(circle_at_center,black_5%,transparent_30%)]">
+            <div
+              className={`absolute inset-0 bg-[length:${DOT_PATTERN_SIZE}px_${DOT_PATTERN_SIZE}px] bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.1)_1px,transparent_0)] dark:bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.1)_1px,transparent_0)]`}
+            />
+          </div>
+        </div>
 
-                                <div className="shrink-0 rounded-lg border border-neutral-200/60 bg-white/90 p-2 shadow-sm dark:border-white/20 dark:bg-white/10">
-                                    <Icon
-                                        className={cn(
-                                            "size-5 text-neutral-600 transition-colors dark:text-white/60",
-                                            iconClassName
-                                        )}
-                                    />
-                                </div>
-                                <div className="min-w-0 flex-1">
-                                    <h4 className="truncate font-medium text-neutral-900 text-sm dark:text-white">
-                                        {title}
-                                    </h4>
-                                    <p className="mt-0.5 line-clamp-2 whitespace-normal break-words text-neutral-500 text-xs dark:text-white/60">
-                                        {description}
-                                    </p>
-                                </div>
-                            </Link>
-                        </NavigationMenuLink>
-                    ))}
+        <div className="shrink-0 rounded-lg border border-neutral-200/60 bg-white/90 p-2 shadow-sm dark:border-white/20 dark:bg-white/10">
+          <Icon
+            className={cn(
+              "size-4 text-neutral-600 transition-colors dark:text-white/60",
+              iconClassName
+            )}
+          />
+        </div>
 
-                {/* Additional Small Cards - Bottom Row */}
-                {FEATURES_LIST.filter((f) => f.size === "small")
-                    .slice(SECOND_ROW_START_INDEX)
-                    .map(({ icon: Icon, title, description, href, iconClassName }) => (
-                        <NavigationMenuLink asChild key={title}>
-                            <Link
-                                className={cn(
-                                    "group relative isolate z-0 col-span-2 row-span-1 flex items-center gap-2 overflow-hidden rounded-lg border border-neutral-200/50 bg-white/70 px-3 py-2 transition-all duration-300 hover:scale-[1.02] hover:shadow-md hover:shadow-neutral-200/20",
-                                    "dark:border-white/10 dark:bg-neutral-900/70 dark:hover:shadow-neutral-900/20"
-                                )}
-                                href={href}
-                            >
-                                {/* Dot Pattern Background */}
-                                <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                                    <div className="absolute inset-0 [mask-image:radial-gradient(circle_at_center,black_5%,transparent_30%)]">
-                                        <div
-                                            className={`absolute inset-0 bg-[length:${DOT_PATTERN_SIZE}px_${DOT_PATTERN_SIZE}px] bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.1)_1px,transparent_0)] dark:bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.1)_1px,transparent_0)]`}
-                                        />
-                                    </div>
-                                </div>
+        <div className="min-w-0 flex-1">
+          <h4 className="truncate font-medium text-neutral-900 text-sm dark:text-white">
+            {title}
+          </h4>
+          <p className="mt-0.5 line-clamp-2 whitespace-normal break-words text-neutral-500 text-xs dark:text-white/60">
+            {description}
+          </p>
+        </div>
+        <ExpandingArrow className="-ml-6 invisible h-4 w-4 text-blue-500 group-aria-selected:visible sm:group-hover:visible dark:text-white/80" />
+      </Link>
+    </NavigationMenuLink>
+  )
+)}
 
-                                <div className="shrink-0 rounded-lg border border-neutral-200/60 bg-white/90 p-2.5 shadow-sm dark:border-white/20 dark:bg-white/10">
-                                    <Icon
-                                        className={cn(
-                                            "size-4 text-neutral-600 transition-colors dark:text-white/60",
-                                            iconClassName
-                                        )}
-                                    />
-                                </div>
-                                <div className="min-w-0 flex-1">
-                                    <h4 className="truncate font-medium text-neutral-900 text-sm dark:text-white">
-                                        {title}
-                                    </h4>
-                                    <p className="mt-0.5 line-clamp-2 whitespace-normal break-words text-neutral-500 text-xs dark:text-white/60">
-                                        {description}
-                                    </p>
-                                </div>
-                            </Link>
-                        </NavigationMenuLink>
-                    ))}
             </div>
         </div>
     );

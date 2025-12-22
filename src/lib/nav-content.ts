@@ -6,11 +6,15 @@ import { ChatBubble } from "@/components/icons/chat-bubble";
 import { Clock } from "@/components/icons/clock";
 import { Globe } from "@/components/icons/globe";
 import { InboxStack } from "@/components/icons/inbox-stack";
-import { Magic } from "@/components/icons/magic";
 import { Rocket } from "@/components/icons/rocket";
 import { ShieldCheck } from "@/components/icons/shield-check";
-import { UserGroup } from "@/components/icons/user-group";
-import { Mail,
+
+import {
+  Bell,
+  CheckSquare,
+  Mail,
+  Plane,
+  Target,
   UtensilsCrossed,
 } from "lucide-react";
 
@@ -105,77 +109,77 @@ export const COMPANY_LIST = [
 ];
 
 export const FEATURES_LIST = [
-    {
-        icon: ChatBubble,
-        title: "AI Chat Assistant",
-        description: "Intelligent daily support for everyone on your team.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "large" as const,
-        isHero: true,
-    },
-    {
-        icon: Magic,
-        title: "Smart Task Management",
-        description: "Intelligently prioritizes and organizes your daily tasks.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "medium" as const,
-    },
-    {
-        icon: Rocket,
-        title: "Strategic Insights",
-        description: "Provides smart, data-driven guidance efficiently.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "medium" as const,
-    },
-    {
-        icon: ShieldCheck,
-        title: "Travel Planning",
-        description: "Seamlessly coordinates travel arrangements and itineraries.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "medium" as const,
-    },
-    {
-        icon: UserGroup,
-        title: "Goal Tracking",
-        description: "Monitors progress towards weekly and monthly objectives.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "small" as const,
-    },
-    {
-        icon: InboxStack,
-        title: "Reminder System",
-        description: "Proactive notifications for important deadlines.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "small" as const,
-    },
-    {
-        icon: Calendar,
-        title: "Scheduling Management",
-        description: "Optimizes meeting schedules and time blocks.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "small" as const,
-    },
-    {
-        icon: UtensilsCrossed,
-        title: "Meal Coordination",
-        description: "Manages meal planning and dietary preferences.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "small" as const,
-    },
-    {
-        icon: Mail,
-        title: "Email Management",
-        description: "Streamlines email workflows and responses.",
-        href: "/features",
-        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        size: "small" as const,
-    }
+  {
+    icon: ChatBubble,
+    title: "AI Chat Assistant",
+    description: "Intelligent daily support for everyone on your team.",
+    href: "#features",
+    iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+    size: "large" as const,
+    isHero: true,
+  },
+ {
+  icon: CheckSquare,
+  title: "Smart Task Management",
+  description: "Intelligently prioritizes and organizes your daily tasks",
+  href: "#features",
+  iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+  size: "medium" as const,
+},
+{
+  icon: Rocket,
+  title: "Strategic Insights",
+  description: "Provides smart, data-driven guidance efficiently",
+  href: "#features",
+  iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+  size: "medium" as const,
+},
+{
+  icon: Plane,
+  title: "Travel Planning",
+  description: "Plans trips and itineraries.",
+  href: "#features",
+  iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+  size: "small" as const,
+},
+{
+  icon: Target,
+  title: "Goal Tracking",
+  description: "Tracks goals and progress.",
+  href: "#features",
+  iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+  size: "small" as const,
+},
+{
+  icon: Bell,
+  title: "Reminder System",
+  description: "Deadline reminders.",
+  href: "#features",
+  iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+  size: "small" as const,
+},
+{
+  icon: Calendar,
+  title: "Scheduling Management",
+  description: "Manages schedules.",
+  href: "#features",
+  iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+  size: "small" as const,
+},
+{
+  icon: UtensilsCrossed,
+  title: "Meal Coordination",
+  description: "Plans meals.",
+  href: "#features",
+  iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+  size: "small" as const,
+},
+{
+  icon: Mail,
+  title: "Email Management",
+  description: "Organizes emails.",
+  href: "#features",
+  iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+  size: "small" as const,
+}
 ];
