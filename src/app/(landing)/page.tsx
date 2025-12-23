@@ -1,8 +1,7 @@
-"use client";
-import { useRef } from "react";
 import Features from "@/app/features/page";
 import FAQ from "@/components/landing/blocks/faq";
 import Hero from "@/components/landing/blocks/hero";
+import HowSuperveaWorks from "@/components/landing/blocks/how-supervea-works";
 import { Integrations } from "@/components/landing/blocks/integrations";
 import LogoCloud from "@/components/landing/blocks/logo-cloud";
 import Pricing from "@/components/landing/blocks/pricing";
@@ -13,22 +12,12 @@ import Signup from "@/components/landing/signup/signup";
 import { CTA } from "@/components/ui/call-to-action";
 
 export default function Home() {
-    const joinWaitListRef = useRef<HTMLDivElement>(null);
-
-    const scrollToWaitlist = () => {
-        if (joinWaitListRef.current) {
-            joinWaitListRef.current.scrollIntoView({
-                behavior: "smooth", // Optional: for smooth scrolling animation
-                block: "start", // Optional: aligns the top of the element to the top of the viewport
-            });
-        }
-    };
-
     return (
         <main className="w-full">
             <Login />
-            <Hero scrollToWaitlistAction={scrollToWaitlist} />
+            <Hero />
             <LogoCloud />
+            <HowSuperveaWorks />
             <Features />
             <Integrations />
             <Signup />
@@ -36,7 +25,7 @@ export default function Home() {
             <Testimonials />
             <FAQ />
             <CTA />
-            <WaitlistSignup ref={joinWaitListRef} />
+            <WaitlistSignup />
         </main>
     );
 }

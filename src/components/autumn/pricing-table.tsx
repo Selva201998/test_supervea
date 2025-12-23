@@ -24,9 +24,7 @@ export default function PricingTable({
         const { openSignup } = useLoginModal();
 
         const [isAnnual, setIsAnnual] = useState(false);
-        const { products, isLoading, error } = usePricingTable({
-            productDetails,
-        });
+        const { products, isLoading, error } = usePricingTable({ productDetails });
 
         if (isLoading) {
             return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle, Mail, X } from "lucide-react";
-import { type RefObject, useState } from "react";
+import { useState } from "react";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import { Button } from "@/components/ui/button";
 import { EMAIL_REGEX } from "@/utils/constant";
@@ -14,7 +14,7 @@ type WaitlistFormData = {
 
 const TIMEOUT = 5000;
 
-const WaitlistSignup = ({ ref }: { ref: RefObject<HTMLDivElement | null> }) => {
+const WaitlistSignup = () => {
     const [formData, setFormData] = useState<WaitlistFormData>({
         email: "",
         name: "",
@@ -93,7 +93,7 @@ const WaitlistSignup = ({ ref }: { ref: RefObject<HTMLDivElement | null> }) => {
 
             <div
                 className="flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-gradient-to-b from-muted/50 to-background p-8 shadow-xl"
-                ref={ref}
+                id="WaitlistSignup"
             >
                 {isSubmitted ? (
                     <>

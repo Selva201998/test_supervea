@@ -3,10 +3,20 @@ import { ArrowRight } from "lucide-react";
 import type { Variants } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import Container from "@/components/common/container";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { Button } from "@/components/ui/button";
 import { TextEffect } from "@/components/ui/text-effect";
+import TextTyping from "@/components/ui/text-typing";
 import { useLoginModal } from "@/context/login-modal-context";
+
+const SUPERVEA_ADVANTAGES = [
+    "Unify your tools. Reclaim 3+ hours of your time.",
+    "Work without switching tabs.",
+    "Control your entire workflow from a single workspace.",
+    "Sync every task, tool and team effortlessly.",
+    "Get instant AI insights for faster, smarter decisions.",
+];
 
 const transitionVariants = {
     item: {
@@ -28,7 +38,13 @@ const transitionVariants = {
     },
 };
 
-export default function HeroSection({scrollToWaitlistAction}:{scrollToWaitlistAction: ()=>void}) {
+export default function HeroSection() {
+    const scrollToWaitlistAction = () => {
+        document.getElementById("WaitlistSignup")?.scrollIntoView({
+            behavior: "smooth",
+        });
+    };
+
     const { openSignup } = useLoginModal();
     return (
         <main className="overflow-hidden">
@@ -68,24 +84,37 @@ export default function HeroSection({scrollToWaitlistAction}:{scrollToWaitlistAc
                             </AnimatedGroup>
 
                             <TextEffect
-                                as="h1"
-                                className="mx-auto mt-8 max-w-4xl text-balance font-medium text-5xl max-md:font-semibold md:text-7xl lg:mt-16 xl:text-[4rem]"
-                                preset="fade-in-blur"
-                                speedSegment={0.3}
-                            >
-                                Automate the Busywork. Amplify Your Impact.
-                            </TextEffect>
-                            <TextEffect
                                 as="p"
-                                className="mx-auto mt-8 max-w-2xl text-balance text-md text-muted-foreground"
+                                className="mx-auto mt-8 max-w-3xl text-balance text-md text-muted-foreground lg:mt-16"
                                 delay={0.5}
                                 per="line"
                                 preset="fade-in-blur"
                                 speedSegment={0.3}
                             >
-                                Your AI executive assistant that organizes your day, manages tasks, and keeps you
-                                focused on what matters. Reclaim your time and achieve more with less effort.
+                                Your AI executive assistant for task management, strategic planning, and intelligent
+                                coordination.
                             </TextEffect>
+
+                            <TextEffect
+                                as="h1"
+                                className="mx-auto mt-4 max-w-4xl text-balance font-medium text-5xl max-md:font-semibold md:text-7xl xl:text-[4rem]"
+                                preset="fade-in-blur"
+                                speedSegment={0.3}
+                            >
+                                Turn Complexity into Clarity.
+                            </TextEffect>
+
+                            <Container animation="blurIn" delay={1}>
+                                <TextTyping
+                                    className="mt-4 font-sans font-stretch-semi-expanded text-muted-foreground"
+                                    cursorCharacter="|"
+                                    cursorClassName="text-gray-500"
+                                    pauseDuration={1500}
+                                    showCursor={true}
+                                    text={SUPERVEA_ADVANTAGES}
+                                    typingSpeed={50}
+                                />
+                            </Container>
 
                             <AnimatedGroup
                                 className="mt-12 flex flex-col items-center justify-center gap-2 md:flex-row"
@@ -107,7 +136,12 @@ export default function HeroSection({scrollToWaitlistAction}:{scrollToWaitlistAc
                                     className="rounded-[calc(var(--radius-xl)+0.125rem)] border bg-foreground/10 p-0.5"
                                     key={1}
                                 >
-                                    <Button asChild className="rounded-xl px-5 text-base" size="lg" onClick={openSignup}>
+                                    <Button
+                                        asChild
+                                        className="rounded-xl px-5 text-base"
+                                        onClick={openSignup}
+                                        size="lg"
+                                    >
                                         <Link href="#link">
                                             <span className="text-nowrap">Get Started</span>
                                         </Link>
@@ -117,12 +151,12 @@ export default function HeroSection({scrollToWaitlistAction}:{scrollToWaitlistAc
                                     asChild
                                     className="h-10.5 rounded-xl px-5 transition-colors duration-300 ease-in-out hover:bg-muted-foreground/10"
                                     key={2}
+                                    onClick={scrollToWaitlistAction}
                                     size="lg"
                                     variant="ghost"
-                                    onClick={scrollToWaitlistAction}
                                 >
                                     {/* <Link href="#link"> */}
-                                        <span className="text-nowrap">Join the Waitlist</span>
+                                    <span className="text-nowrap">Join the Waitlist</span>
                                     {/* </Link> */}
                                 </Button>
                             </AnimatedGroup>
