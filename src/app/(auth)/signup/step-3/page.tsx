@@ -35,6 +35,24 @@ export default function Step3Page() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const RECLAIM_REGEX = /reclaim\s*\d+\s*(?:[\-–]\s*\d+)?\s*hours?\/week/i;
+
+  function highlightReclaim(text: string) {
+    const match = text.match(RECLAIM_REGEX);
+
+    if (!match || match.index === undefined) {
+      return text;
+    }
+
+    return (
+      <>
+        {text.slice(0, match.index)}
+        <span className="text-gray-400">{match[0]}</span>
+        {text.slice(match.index + match[0].length)}
+      </>
+    );
+  }
+
   const handleLaunch = async () => {
     setError(null);
     setLoading(true);
@@ -78,17 +96,28 @@ export default function Step3Page() {
 
         <div className="mb-8">
           <h3 className="text-lg font-medium mb-1">Configuration Summary</h3>
-          <p className="text-gray-400 text-sm mb-3">
+          <p className="text-gray-600 text-sm mb-4">
             Supervea is now configured to support your professional goals. You
             are moments away from reclaiming valuable time each week.
           </p>
-          <ul className="text-base mt-2 space-y-1">
+          <ul className="text-base mt-2 space-y-2">
             <li>
               <strong>Full Name:</strong> {name || "—"}
             </li>
             <li>
               <strong>Primary Goals:</strong>{" "}
-              {goals.length ? goals.join(", ") : "—"}
+              {goals.length ? (
+                <span>
+                  {goals.map((goal, index) => (
+                    <span key={goal}>
+                      {highlightReclaim(goal)}
+                      {index < goals.length - 1 && ", "}
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                "—"
+              )}
             </li>
             <li>
               <strong>Work Focus:</strong> {workFocus || "—"}
@@ -111,7 +140,7 @@ export default function Step3Page() {
 
         <div className="w-md mb-4">
           <h3 className="font-medium">Final Setup (optional)</h3>
-          <p className="text-gray-400 text-sm mb-3">
+          <p className="text-gray-600 text-sm mb-3">
             Define your standard working hours for optimized scheduling.
           </p>
           <div className="grid grid-cols-2 gap-2 mt-2 mb-5">
@@ -143,7 +172,7 @@ export default function Step3Page() {
             <label className="block-inline flex text-base mb-1">
               Daily Briefing
             </label>
-            <p className="text-gray-400 text-sm mb-3">
+            <p className="text-gray-600 text-sm mb-3">
               When would you like to receive your daily summary?
             </p>
             <div>

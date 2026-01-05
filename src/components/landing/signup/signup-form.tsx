@@ -18,6 +18,8 @@ type signUpDetails = {
 };
 
 const MIN_PASSWORD_LENGTH = 8;
+const PASSWORD_REGEX =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 
 const SignupForm: React.FC = () => {
   const { open, mode, closeModal } = useLoginModal();
@@ -53,8 +55,9 @@ const SignupForm: React.FC = () => {
     }
     if (!signup.password.trim()) {
       newErrors.password = "Password is required";
-    } else if (signup.password.length < MIN_PASSWORD_LENGTH) {
-      newErrors.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+    } else if (!PASSWORD_REGEX.test(signup.password)) {
+      newErrors.password =
+        "Password must be at least 8 characters and include uppercase, lowercase, number, and symbol";
     }
 
     if (!signup.confirmPassword.trim()) {
@@ -70,46 +73,57 @@ const SignupForm: React.FC = () => {
     return null;
   }
 
-  const handleNext = (e: React.FormEvent) => {
-    //add async later here
+  const handleNext = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateSignup()) {
-      /* const payload = {
-                name: signup.name,
-                email: signup.email,
-                password: signup.password,
-            }; */
-      /*  try { */
-      /* const res = await fetch("/api/signup", {
+
+    if (!validateSignup()) return;
+
+    try {
+      setIsSubmitting(true);
+
+      /* const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/auth/signup`,
+        {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        if (!res.ok) {
-          const err = await res.json();
-          alert(err.message || "Signup failed");
-          return;
+          body: JSON.stringify({
+            name: signup.name,
+            email: signup.email,
+            password: signup.password,
+          }),
         }
+      );
 
-        const data = await res.json();
-        console.log("Signup Success:", data); */
+      const result = await res.json();
 
-      // Reset fields
+      if (!res.ok) {
+        setErrors({ email: result.message || "Signup failed" });
+        return;
+      } */
+
+      // Store values for next steps
+      setField("name", signup.name);
+      setField("email", signup.email);
+
+      setSuccessMessage(
+        "Account created. Please check your email to verify your account."
+      );
+
       setSignup({
         name: "",
         email: "",
         password: "",
         confirmPassword: "",
       });
-      setField("name", signup.name);
-      setIsSubmitting(false);
-      setSuccessMessage("");
+
       closeModal();
-      /*  } catch (error) {
-                console.error(error);
-            } */
+
       router.push("/signup/step-1");
+    } catch (err) {
+      console.error(err);
+      setErrors({ email: "Something went wrong. Try again." });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -128,7 +142,7 @@ const SignupForm: React.FC = () => {
             </button>
             <h2 className="mb-4 text-center font-semibold text-2xl text-foreground">
               {" "}
-              Sign up
+              Sign Up
             </h2>
             <div className="relative">
               <input
@@ -213,7 +227,7 @@ const SignupForm: React.FC = () => {
               onClick={handleNext}
               type="submit"
             >
-              {isSubmitting ? "Siggning in..." : "Sign up"}
+              {isSubmitting ? "Siggning in..." : "Sign Up"}
             </Button>
           </div>
         </div>

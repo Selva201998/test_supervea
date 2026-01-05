@@ -1,8 +1,9 @@
 "use client";
 
-import { Eye, EyeOff, Mail } from "lucide-react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
+import { Eye, EyeOff, Mail } from "lucide-react";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import { Github } from "@/components/icons/github";
 import { Google } from "@/components/icons/google";
@@ -20,6 +21,7 @@ const MIN_PASSWORD_LENGTH = 8;
 
 const Login = () => {
   const { open, mode, closeModal } = useLoginModal();
+  const router = useRouter();
   const [loginData, setLoginData] = useState<LoginFormData>({
     email: "",
     password: "",
@@ -34,6 +36,10 @@ const Login = () => {
   const validateEmail = (email: string): boolean => {
     return EMAIL_REGEX.test(email);
   };
+
+  if (!open || mode !== "login") {
+    return null;
+  }
 
   const validateForm = (): boolean => {
     const newErrors: Partial<LoginFormData> = {};
@@ -62,18 +68,45 @@ const Login = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateForm()) {
+
+    if (!validateForm()) return;
+
+    try {
       setIsSubmitting(true);
+
+      /* const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include", // IMPORTANT (canonical session cookie)
+        body: JSON.stringify(loginData),
+      });
+
+      const result = await res.json(); */
+
+      /* if (!res.ok) {
+        setErrors({ password: result.message || "Login failed" });
+        return;
+      } */
+
       setSuccessMessage("Login successful!");
       setLoginData({ email: "", password: "" });
+      closeModal();
+      router.push("/dashboard");
+    } catch (err) {
+      console.error(err);
+      setErrors({ password: "Login failed. Please try again." });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  if (!open || mode !== "login") {
-    return null;
-  }
+  const handleOAuthLogin = async (
+    provider: "google" | "github" | "azure" | "linkedin"
+  ) => {
+    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/oauth/${provider}`;
+  };
 
   return (
     <form noValidate onSubmit={handleSubmit}>
@@ -82,17 +115,17 @@ const Login = () => {
           <div className="relative flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-background p-8 shadow-xl">
             <button
               aria-label="Close"
-              className="absolute top-3 right-3 cursor-pointer text-gray-600 hover:text-black"
+              className=" cursor-pointer absolute top-3 right-3 text-gray-600 hover:text-black"
               onClick={closeModal}
               type="button"
             >
               ✖
             </button>
             <h2 className="mb-2 text-center font-semibold text-2xl text-foreground">
-              Login into your account
+              Log in
             </h2>
 
-            <div className="mt-8 mb-6 flex w-full flex-col gap-4">
+            <div className="mt-8 mb-6 flex w-full flex-col">
               <div className="relative">
                 <span className="-translate-y-1/2 absolute top-1/2 left-3 text-muted-foreground">
                   <Mail className="h-4 w-4" />
@@ -104,12 +137,12 @@ const Login = () => {
                   type="email"
                   value={loginData.email}
                 />
-                {errors.email && (
-                  <p className="mt-1 text-red-500 text-sm">{errors.email}</p>
-                )}
               </div>
+              {errors.email && (
+                <p className=" text-red-500 text-sm mt-1">{errors.email}</p>
+              )}
 
-              <div className="relative">
+              <div className="relative mt-8 mb-4">
                 <input
                   className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
                   onChange={(e) =>
@@ -161,6 +194,8 @@ const Login = () => {
                 className="mb-4 flex w-full items-center gap-3 rounded-xl bg-primary px-4 hover:bg-primary/90"
                 size="lg"
                 variant="outline"
+                type="button"
+                onClick={() => handleOAuthLogin("google")}
               >
                 <Google /> Continue with Google
               </Button>
@@ -169,6 +204,8 @@ const Login = () => {
                 className="mb-4 flex w-full items-center gap-3 rounded-xl"
                 size="lg"
                 variant="outline"
+                type="button"
+                onClick={() => handleOAuthLogin("azure")}
               >
                 <Microsoft /> Continue with Microsoft
               </Button>
@@ -177,6 +214,8 @@ const Login = () => {
                 className="mb-4 flex w-full items-center gap-3 rounded-xl"
                 size="lg"
                 variant="outline"
+                type="button"
+                onClick={() => handleOAuthLogin("github")}
               >
                 <Github />
                 Continue with GitHub
@@ -185,6 +224,8 @@ const Login = () => {
                 className="mb-4 flex w-full items-center gap-3 rounded-xl"
                 size="lg"
                 variant="outline"
+                type="button"
+                onClick={() => handleOAuthLogin("linkedin")}
               >
                 <LinkedIn /> Continue with LinkedIn
               </Button>

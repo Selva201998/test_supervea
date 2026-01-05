@@ -4,6 +4,8 @@ import { subscribeWithSelector } from "zustand/middleware";
 
 type SignupData = {
   name: string;
+  email: string;
+  userId?: string;
   goals: string[];
   workFocus: string;
   tone: string;
@@ -27,6 +29,8 @@ export interface SignupState extends SignupData {
 
 const initialState: SignupData = {
   name: "",
+  email: "",
+  userId: undefined,
   goals: [],
   workFocus: "",
   tone: "",

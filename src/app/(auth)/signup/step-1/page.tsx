@@ -45,6 +45,21 @@ export default function Step1Page() {
     else addGoal(g);
   };
 
+  const highlightReclaimText = (text: string) => {
+    const reclaim = /reclaim\s*1[\-–]3\s*hours?\/week/i;
+    const match = text.match(reclaim);
+
+    if (!match) return text;
+
+    return (
+      <>
+        {text.substring(0, match.index)}
+        <span className="text-gray-600">{match[0]}</span>
+        {text.substring((match.index ?? 0) + match[0].length)}
+      </>
+    );
+  };
+
   const validateAndContinue = () => {
     const err: typeof errors = {};
     if (!name.trim()) err.name = "Name is required";
@@ -88,9 +103,9 @@ export default function Step1Page() {
         <div className="mb-10">
           <label className="block text-lg font-medium mb-1">
             Primary Goals{" "}
-            <span className="text-gray-400 text-xs"> (choose one or more)</span>
+            <span className="text-gray-600 text-xs"> (choose one or more)</span>
           </label>
-          <p className="text-gray-400 text-sm mb-3">
+          <p className="text-gray-600 text-sm mb-3">
             What is your main productivity objective and the time you would like
             to reclaim each week?
           </p>
@@ -103,7 +118,7 @@ export default function Step1Page() {
                   onCheckedChange={() => toggleGoal(g)}
                 />
                 <Label htmlFor={g} className="pl-3 font-normal mt-0.5">
-                  <span className="text-base">{g}</span>
+                  <span className="text-base">{highlightReclaimText(g)}</span>
                 </Label>
               </div>
             ))}
@@ -115,7 +130,7 @@ export default function Step1Page() {
 
         <div className="mb-6 w-64">
           <label className="block text-lg font-medium mb-1">Work Focus </label>
-          <p className="text-gray-400 text-sm mb-4">
+          <p className="text-gray-600 text-sm mb-4">
             Which area best describes your role?
           </p>
           <Select
@@ -161,7 +176,7 @@ export default function Step1Page() {
               variant="outline"
               onClick={() => {
                 // allow skipping personalization now
-                router.push("/dashboard");
+                router.push("/workspace");
               }}
             >
               Personalise Later

@@ -20,7 +20,7 @@ import { MultiSelect } from "@/components/multi-select";
 const TOOLS = [
   "Google Calendar",
   "Microsoft Outlook",
-  "Email (Gmail or Outlook)",
+  "Email (Gmail)",
   "Travel and Itinerary Management",
 ];
 
@@ -128,7 +128,7 @@ export default function Step2Page() {
           <label className="block text-lg font-medium mb-1">
             Connect Tools (optional)
           </label>
-          <p className="text-gray-400 text-sm mb-3">
+          <p className="text-gray-600 text-sm mb-3">
             Define how you prefer to interact with your executive assistant. You
             can connect essential tools now or complete these configurations
             later in your dashboard.
@@ -148,7 +148,7 @@ export default function Step2Page() {
             ))}
           </div>
 
-          <div className="text-sm text-gray-500 mt-2">
+          <div className="text-sm text-gray-600 mt-2">
             You can connect or update these later from your dashboard.
           </div>
 
