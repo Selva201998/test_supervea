@@ -86,7 +86,7 @@ export function DottedMap({
                     <circle
                         cx={point.x + offsetX}
                         cy={point.y}
-                        fill="black"
+                        fill="gray"
                         key={`${point.x}-${point.y}-${index}`}
                         r={dotRadius}
                     />

@@ -29,9 +29,8 @@ const ToggleVisionMission = () => {
                     >
                         {selected === "0" && (
                             <motion.span
-                                className="absolute inset-0"
+                                className="absolute inset-0 border-b-1 border-b-black dark:border-b-white"
                                 layoutId="switch"
-                                style={{ borderBottom: "1px solid black" }}
                                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
                             />
                         )}
@@ -47,9 +46,8 @@ const ToggleVisionMission = () => {
                     >
                         {selected === "1" && (
                             <motion.span
-                                className="absolute inset-0"
+                                className="absolute inset-0 border-b-1 border-b-black dark:border-b-white"
                                 layoutId="switch"
-                                style={{ borderBottom: "1px solid black" }}
                                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
                             />
                         )}

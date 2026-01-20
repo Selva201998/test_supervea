@@ -10,9 +10,9 @@ function CTA() {
     const { openSignup } = useLoginModal();
 
     return (
-        <MaxWidthWrapper className="w-full py-8 lg:py-14">
+        <MaxWidthWrapper className="w-full border-r border-l py-8">
             <Container animation="blurIn" className="" delay={0.3}>
-                <div className="flex flex-col items-center gap-8 rounded-md bg-muted p-4 text-center lg:p-14">
+                <div className="flex flex-col items-center gap-8 rounded-md py-8 text-center">
                     <div>
                         <SectionBadge title="Get started" />
                     </div>

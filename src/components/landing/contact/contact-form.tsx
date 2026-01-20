@@ -9,8 +9,11 @@ import { cn } from "@/lib/utils";
 
 const ContactForm = () => {
     return (
-        <form action="" className="relative mx-auto max-w-4xl overflow-hidden border-r border-l">
-            <div className="relative z-1 mx-auto max-w-lg overflow-hidden border-r border-l bg-white p-8 sm:p-16">
+        <form
+            action=""
+            className="relative mx-auto max-w-4xl overflow-hidden border-r border-l bg-gradient-to-b from-muted/50 to-background"
+        >
+            <div className="relative z-1 mx-auto max-w-lg overflow-hidden border-r border-l bg-background p-8 sm:p-16">
                 <h3 className="font-semibold text-xl">Let's get you to the right place</h3>
                 <p className="text-muted-foreground text-sm">
                     Reach out to our sales team! We're eager to learn more about how you plan to use our application.
@@ -60,7 +63,7 @@ const ContactForm = () => {
                 </div>
                 <BorderBeam duration={8} size={100} />
             </div>
-            <div className="absolute inset-0 z-0" style={{ backgroundColor: "#f4f4f4f2" }}>
+            <div className="absolute inset-0 z-0 bg-gradient-to-t from-muted/50 to-background">
                 <AnimatedGridPattern
                     className={cn(
                         "[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]",

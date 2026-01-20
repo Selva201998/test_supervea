@@ -154,7 +154,6 @@ export default function IntegrationIllustration2() {
                             marginTop: "1rem",
                             maxWidth: "32rem",
                             textAlign: "center",
-                            background: "linear-gradient(to top, #fff 55%, transparent)",
                         }}
                     >
                         <h2 style={{ fontSize: "1rem", fontWeight: 600 }}>Integrate with your favorite tools</h2>

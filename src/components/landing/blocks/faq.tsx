@@ -11,7 +11,7 @@ const DELAY_TWO = 0.1;
 const FAQ = () => {
     return (
         <section id="faq">
-            <MaxWidthWrapper className="py-6 lg:py-16">
+            <MaxWidthWrapper className="border-r border-l bg-secondary py-6 lg:py-16 dark:bg-background">
                 <div className="flex flex-col items-center gap-3 text-center">
                     <Container animation="fadeDown" className="mb-2" delay={0.3}>
                         <SectionBadge title="FAQ" />
@@ -33,7 +33,7 @@ const FAQ = () => {
                         {FAQS.map((item, index) => (
                             <Container animation="fadeUp" delay={DELAY_ONE + index * DELAY_TWO} key={item?.question}>
                                 <AccordionItem
-                                    className="rounded-2xl border border-gray-200 bg-white px-6 shadow-sm"
+                                    className="rounded-2xl border bg-gradient-to-b from-muted/50 to-background px-6 text-card-foreground shadow-sm"
                                     value={`item-${index}`}
                                 >
                                     <AccordionTrigger className="cursor-pointer py-4 text-left font-normal text-primary text-sm hover:no-underline md:text-base">

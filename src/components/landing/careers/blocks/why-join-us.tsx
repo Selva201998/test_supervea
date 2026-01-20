@@ -2,7 +2,7 @@ import { BadgeCheck, Compass, Lightbulb, Repeat } from "lucide-react";
 
 const WhyJoinUsSection = () => {
     return (
-        <section className="border-b bg-secondary">
+        <section className="border-b bg-secondary dark:bg-background">
             <div className="mx-auto max-w-4xl border-r border-b border-l p-8">
                 <h1 className="mb-4 text-xl leading-relaxed lg:text-xl">Why Join Us</h1>
                 <p className="text-muted-foreground">

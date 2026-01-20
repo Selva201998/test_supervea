@@ -10,7 +10,7 @@ const HeroSection = () => {
                 <p className="text-center text-md text-muted-foreground leading-relaxed">
                     Globally situated team, making wonders happen.
                 </p>
-                <section className="mt-8 border-t bg-secondary py-8 md:py-8">
+                <section className="mt-8 border-t bg-secondary py-8 md:py-8 dark:bg-background">
                     <div className="mx-auto max-w-4xl px-8 lg:px-0">
                         <AnimatedGroup>
                             <Link

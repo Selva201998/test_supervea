@@ -50,7 +50,7 @@ const Banner = ({ message, ctaText, ctaUrl, className, dismissible = true, defau
             aria-live="polite"
             className={cn(
                 // Base styles
-                "relative w-full bg-primary text-white",
+                "relative w-full bg-primary dark:text-black",
                 // Animation classes
                 "transition-all duration-300 ease-in-out",
                 isAnimating ? "translate-y-0 opacity-100" : "translate-y-[-100%] opacity-0",
@@ -62,19 +62,19 @@ const Banner = ({ message, ctaText, ctaUrl, className, dismissible = true, defau
                     {/* Main content area */}
                     <div className="flex flex-1 items-center justify-center gap-4">
                         {/* Announcement message */}
-                        <p className="line-clamp-1 text-center font-medium text-white/90 text-xs leading-relaxed">
+                        <p className="line-clamp-1 text-center font-medium text-white text-xs leading-relaxed dark:text-black">
                             {message}
                         </p>
 
                         {/* Optional CTA button */}
                         {ctaText && ctaUrl && (
                             <Link
-                                className="line-clamp-1 text-center font-medium text-white/90 text-xs leading-relaxed"
+                                className="line-clamp-1 text-center font-medium text-white text-xs leading-relaxed dark:text-black"
                                 href={ctaUrl}
                                 rel="noopener noreferrer"
                                 target="_blank"
                             >
-                                <p className="line-clamp-1 border-b text-center font-medium text-white/90 text-xs leading-relaxed">
+                                <p className="line-clamp-1 border-b text-center font-medium text-xs leading-relaxed">
                                     {ctaText}
                                 </p>
                             </Link>
@@ -85,7 +85,7 @@ const Banner = ({ message, ctaText, ctaUrl, className, dismissible = true, defau
                     {dismissible && (
                         <Button
                             aria-label="Close announcement"
-                            className="ml-4 size-6 cursor-pointer text-white/70 hover:bg-white/10 hover:text-white focus-visible:ring-white/20"
+                            className="ml-4 size-6 cursor-pointer text-white dark:text-black"
                             onClick={handleClose}
                             size="icon"
                             variant="ghost"

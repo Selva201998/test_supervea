@@ -71,7 +71,7 @@ const WaitlistSignup = () => {
     };
 
     return (
-        <MaxWidthWrapper className="mb-10 flex w-full items-center justify-center bg-background p-4">
+        <MaxWidthWrapper className="flex w-full items-center justify-center border-r border-l bg-background pb-12">
             {/* Toast Notification */}
             {showToast && (
                 <div className="fixed top-4 right-4 z-50 inline-flex space-x-3 rounded-lg border border-border bg-background p-3 text-sm shadow-lg">

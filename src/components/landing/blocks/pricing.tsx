@@ -100,7 +100,7 @@ export default function Pricing() {
     // };
 
     return (
-        <MaxWidthWrapper className="py-6 lg:py-16">
+        <MaxWidthWrapper className="border-r border-l bg-secondary py-6 lg:py-16 dark:bg-background">
             <div className="flex flex-col items-center gap-3 text-center">
                 <Container animation="fadeDown" className="mb-6" delay={0.3}>
                     <SectionBadge title="Pricing" />

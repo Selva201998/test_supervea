@@ -95,7 +95,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html className="" lang="en" suppressHydrationWarning>
             <head>
                 <link href="/favicon/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png" />
                 <link href="/favicon/favicon.svg" rel="icon" type="image/svg+xml" />

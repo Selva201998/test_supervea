@@ -80,8 +80,8 @@ const SECONDARY_PRODUCTS: Product[] = [
 
 const ProductsSection = () => {
     return (
-        <section className="border-b">
-            <div className="mx-auto max-w-4xl border-r border-l px-4 py-8 lg:px-0">
+        <section>
+            <div className="mx-auto max-w-7xl border-r border-l px-4 py-8 lg:px-0">
                 {/* Product components would go here */}
                 <ProductsList
                     className="grid grid-cols-2 items-center gap-10 px-4 transition-[opacity,transform] duration-500 sm:grid-cols-3 md:grid-cols-6"

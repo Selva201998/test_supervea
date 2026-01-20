@@ -7,6 +7,7 @@ import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
 import Container from "@/components/common/container";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import PageTitle from "@/components/common/page-title";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import SectionBadge from "./section-badge";
 
@@ -239,7 +240,7 @@ const textContents = [
 
 export default function HowSuperveaWorks() {
     return (
-        <MaxWidthWrapper className="py-6 lg:py-16">
+        <MaxWidthWrapper className="relative border-r border-l py-6 lg:py-16">
             <div className="mb-4 flex justify-center">
                 <SectionBadge title="Platform" />
             </div>
@@ -262,20 +263,21 @@ const Indicators = ({
     return (
         <div className="mt-8 flex gap-2">
             {textContents.map((_, index) => (
-                <button
+                <Button
                     aria-label={`Go to slide ${index + 1}`}
                     className={cn(
                         "flex h-6 items-center justify-center rounded-full p-1 transition-all duration-300 md:h-10 lg:h-10 xl:h-10",
                         index === textContentIndex
-                            ? "w-10 bg-primary text-gray-300 md:w-14 lg:w-14 xl:w-14"
-                            : "w-6 border text-gray-600 hover:bg-primary/40 md:w-10 lg:w-10 xl:w-10"
+                            ? "w-10 bg-secondary md:w-14 lg:w-14 xl:w-14"
+                            : "w-6 text-gray-600 hover:bg-primary/40 md:w-10 lg:w-10 xl:w-10"
                     )}
                     key={_.key}
                     onClick={() => setTextContentIndex(index)}
                     type="button"
+                    variant={"outline"}
                 >
                     {textContents[index].icon}
-                </button>
+                </Button>
             ))}
         </div>
     );

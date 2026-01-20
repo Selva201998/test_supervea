@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import Image from "next/image";
 import Container from "@/components/common/container";
+import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import PageTitle from "@/components/common/page-title";
 import { Card, CardContent } from "@/components/ui/card";
 import SectionBadge from "./section-badge";
@@ -12,7 +13,7 @@ const ANIMATION_DELAY = 0.3;
 
 const testimonials = [
     {
-        text: "This ERP revolutionized our operations, streamlining finance and inventory. The cloud-based platform keeps us productive, even remotely.",
+        text: "This ERP revolutionized our operations, streamlining finance and inventory. The cloud-based platform keeps us productive remotely.",
         image: "https://randomuser.me/api/portraits/women/1.jpg",
         name: "Briana Patton",
         role: "Operations Manager",
@@ -69,10 +70,10 @@ const testimonials = [
 
 const Testimonials = () => {
     return (
-        <section className="relative my-20 bg-background">
-            <div className="container z-10 mx-auto">
+        <section>
+            <MaxWidthWrapper className="border-r border-l py-6 lg:py-16">
                 <motion.div
-                    className="mx-auto flex max-w-[540px] flex-col items-center justify-center"
+                    className="mx-auto flex flex-col items-center justify-center"
                     initial={{ opacity: 0, y: 20 }}
                     transition={{ duration: 0.8, delay: 0.1, ease: [ANIMATION_DURATION, 1, ANIMATION_DELAY, 1] }}
                     viewport={{ once: true }}
@@ -86,21 +87,21 @@ const Testimonials = () => {
                     <p className="mt-4 text-center opacity-75">See what our customers have to say about us.</p>
                 </motion.div>
 
-                <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 items-start gap-2 md:grid-cols-2 lg:grid-cols-2">
-                    <Container animation="fadeUp" className="" delay={1}>
-                        <TestimonialCard {...testimonials[0]} />
+                <div className="mx-auto mt-10 grid auto-rows-fr grid-cols-1 items-center gap-2 md:grid-cols-2 lg:grid-cols-2">
+                    <Container animation="fadeUp" delay={1}>
+                        <TestimonialCard className="" {...testimonials[0]} />
                     </Container>
-                    <Container animation="fadeUp" className="" delay={1.4}>
-                        <TestimonialCard {...testimonials[1]} />
+                    <Container animation="fadeUp" delay={1.4}>
+                        <TestimonialCard className="" {...testimonials[1]} />
                     </Container>
-                    <Container animation="fadeUp" className="" delay={1.8}>
-                        <TestimonialCard {...testimonials[2]} />
+                    <Container animation="fadeUp" delay={1.8}>
+                        <TestimonialCard className="" {...testimonials[2]} />
                     </Container>
                     <Container animation="fadeUp" delay={2.2}>
-                        <TestimonialCard {...testimonials[3]} />
+                        <TestimonialCard className="" {...testimonials[3]} />
                     </Container>
                 </div>
-            </div>
+            </MaxWidthWrapper>
         </section>
     );
 };
@@ -120,7 +121,7 @@ const TestimonialCard = ({
     role: string;
     className?: string;
 }) => (
-    <Card className="mx-2">
+    <Card className="border border-border bg-gradient-to-b from-muted/50 to-background">
         <CardContent>
             <div className={`min-h-16 ${className}`}>
                 <p className="mb-4 text-muted-foreground leading-relaxed">"{text}"</p>

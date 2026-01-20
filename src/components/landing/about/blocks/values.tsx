@@ -46,7 +46,7 @@ const VALUES = [
 ];
 
 const gridItemClass =
-    "bg-white p-12 space-y-2 rounded-md shadow-sm border transition-all duration-300 hover:shadow-md hover:-translate-y-1 hover:scale-[1.02]";
+    "bg-gradient-to-b from-muted/50 to-background p-12 space-y-2 rounded-md shadow-sm border transition-all duration-300 hover:shadow-md hover:-translate-y-1 hover:scale-[1.02]";
 
 function getIconComponent(iconName: string): LucideIcon | null {
     const IconComponent = ICON_MAP[iconName] as LucideIcon | undefined;

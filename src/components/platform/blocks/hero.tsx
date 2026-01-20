@@ -1,7 +1,6 @@
 "use client";
 
 import type { Variants } from "motion/react";
-import Link from "next/link";
 import Container from "@/components/common/container";
 import SectionBadge from "@/components/landing/blocks/section-badge";
 import { AnimatedGroup } from "@/components/ui/animated-group";
@@ -105,10 +104,8 @@ export default function HeroSection({ badgeTitle, title, subtitle, description, 
                                 className="rounded-[calc(var(--radius-xl)+0.125rem)] border bg-foreground/10 p-0.5"
                                 key={1}
                             >
-                                <Button asChild className="rounded-xl px-5 text-base" onClick={openSignup} size="lg">
-                                    <Link href="#link">
-                                        <span className="text-nowrap">Get Started</span>
-                                    </Link>
+                                <Button asChild className="rounded-xl px-5 text-base" onClick={openSignup} size="lg" variant={"outline"}>
+                                    <span className="text-nowrap">Get Started</span>
                                 </Button>
                             </div>
                             {/* <Button
