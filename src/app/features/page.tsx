@@ -216,7 +216,7 @@ function FeatureCard({
                     </p>
                     <button
                         aria-label={`View details for ${feature.title}`}
-                        className="m-0 flex cursor-pointer items-center gap-1 p-0 align-baseline text-primary text-xs transition-transform duration-200 hover:scale-110 focus:outline-none"
+                        className="m-0 flex cursor-pointer items-center gap-1 p-0 align-baseline text-primary text-xs transition-transform duration-200 hover:underline focus:outline-none"
                         onClick={() => onLearnMore(feature)}
                         type="button"
                     >
@@ -271,7 +271,7 @@ export default function Features() {
                         onClick={() => setSelectedFeature(null)}
                         type="button"
                     />
-                    <div className="w-full max-w-sm rounded-lg bg-background p-4 text-left shadow-xl">
+                    <div className="w-full max-w-sm rounded-lg bg-background p-4 text-left shadow-xl outline">
                         <h2 className="mb-2 font-semibold text-base">{selectedFeature.title}</h2>
                         <div>{renderDetail(selectedFeature)}</div>
                     </div>

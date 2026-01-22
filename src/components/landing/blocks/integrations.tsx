@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import React from "react";
-
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import PageTitle from "@/components/common/page-title";
 import { INTEGRATION_MESSAGES } from "@/components/data/integration-messages";
@@ -81,14 +80,20 @@ const orbitItems: OrbitItemType[] = [
 
 type IntegrationModalProps = {
     open: boolean;
-    onClose: () => void;
+    onCloseAction: () => void;
     title: string | null;
     content: string[] | null;
 };
 
-export function Modal({ open, onClose, title, content }: IntegrationModalProps) {
+const smallScreenWidth = 640;
+const mediumScreenWidth = 1024;
+const smallRadius = 180;
+const mediumRadius = 200;
+const Radius = 240;
+
+export function Modal({ open, onCloseAction, title, content }: IntegrationModalProps) {
     return (
-        <Dialog onOpenChange={(isOpen) => !isOpen && onClose()} open={open}>
+        <Dialog onOpenChange={(isOpen) => !isOpen && onCloseAction()} open={open}>
             <DialogContent>
                 {/* Motion goes INSIDE DialogContent */}
                 <motion.div
@@ -100,8 +105,8 @@ export function Modal({ open, onClose, title, content }: IntegrationModalProps) 
                 >
                     {title && <DialogTitle className="font-semibold text-lg">{title}</DialogTitle>}
 
-                    {content?.map((item, idx) => (
-                        <p className="whitespace-pre-wrap text-sm" key={idx}>
+                    {content?.map((item) => (
+                        <p className="whitespace-pre-wrap text-sm" key={item}>
                             {item}
                         </p>
                     ))}
@@ -112,11 +117,10 @@ export function Modal({ open, onClose, title, content }: IntegrationModalProps) 
 }
 
 export function Integrations() {
-    const router = useRouter();
     const DEFAULT_RADIUS = 220;
     const ORBIT_SPEED_DEFAULT = 0.01;
     const [radius, setRadius] = React.useState(DEFAULT_RADIUS);
-    const [paused, setPaused] = React.useState(false);
+    const [_paused, setPaused] = React.useState(false);
     const [modalOpen, setModalOpen] = React.useState(false);
     const [modalTitle, setModalTitle] = React.useState<string | null>(null);
     const [modalContent, setModalContent] = React.useState<string[] | null>(null);
@@ -129,12 +133,12 @@ export function Integrations() {
 
     React.useEffect(() => {
         const handleResize = () => {
-            if (window.innerWidth < 640) {
-                setRadius(180); // Smaller orbit for mobile
-            } else if (window.innerWidth < 1024) {
-                setRadius(200); // Medium orbit for tablet
+            if (window.innerWidth < smallScreenWidth) {
+                setRadius(smallRadius); // Smaller orbit for mobile
+            } else if (window.innerWidth < mediumScreenWidth) {
+                setRadius(mediumRadius); // Medium orbit for tablet
             } else {
-                setRadius(240); // Full size for desktop
+                setRadius(Radius); // Full size for desktop
             }
         };
         handleResize();
@@ -171,13 +175,15 @@ export function Integrations() {
                             <p className="mb-3 text-center text-[10px] text-muted-foreground sm:text-sm">
                                 Connect your favorite tools to enhance your workflow.
                             </p>
-                            <Button onClick={() => router.push("/integration-details")} size="xs" type="button">
-                                View More
-                            </Button>
+                            <Link href={"/integration-details"}>
+                                <Button size="xs" type="button">
+                                    View More
+                                </Button>
+                            </Link>
                         </div>
                     </motion.div>
 
-                    <div className="absolute inset-0 z-9 flex items-center justify-center">
+                    <div className="absolute inset-0 z-8 flex items-center justify-center">
                         <CircularMotion radius={radius} speed={isPaused ? 0 : ORBIT_SPEED_DEFAULT}>
                             {orbitItems.map((item) => (
                                 <motion.button
@@ -200,7 +206,7 @@ export function Integrations() {
                                 >
                                     <motion.div
                                         className={
-                                            "flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 shadow-sm sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-16 lg:w-16"
+                                            "mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 p-2 text-center shadow-sm sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-16 lg:w-16"
                                         } // Keep icon background constant
                                     >
                                         {item.icon}
@@ -210,7 +216,7 @@ export function Integrations() {
                                         <span className="block whitespace-nowrap font-bold text-foreground text-xs sm:text-sm">
                                             {item.label}
                                         </span>
-                                        <p className="hidden max-w-[80px] text-[10px] text-muted-foreground sm:block">
+                                        <p className="mx-auto hidden max-w-[80px] text-center text-[10px] text-muted-foreground sm:block">
                                             {item.platforms}
                                         </p>
                                     </div>
@@ -221,7 +227,12 @@ export function Integrations() {
                 </div>
             </MaxWidthWrapper>
 
-            <Modal content={modalContent} onClose={() => setModalOpen(false)} open={modalOpen} title={modalTitle} />
+            <Modal
+                content={modalContent}
+                onCloseAction={() => setModalOpen(false)}
+                open={modalOpen}
+                title={modalTitle}
+            />
         </section>
     );
 }
