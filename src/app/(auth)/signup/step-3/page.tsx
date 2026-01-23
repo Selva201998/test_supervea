@@ -25,7 +25,7 @@ export default function Step3Page() {
   const tone = useSignupStore((s) => s.tone);
   const connectedTools = useSignupStore((s) => s.connectedTools);
   const connectedOptionalTools = useSignupStore(
-    (s) => s.connectedOptionalTools
+    (s) => s.connectedOptionalTools,
   );
   const workingHours = useSignupStore((s) => s.workingHours);
   const briefingTime = useSignupStore((s) => s.briefingTime);
@@ -90,13 +90,13 @@ export default function Step3Page() {
         <h1 className="mx-auto text-balance font-medium text-2xl">
           Activate Your Executive Assistant
         </h1>
-        <p className="text-sm text-gray-600 mb-8">
+        <p className="text-md text-gray-600 mb-8">
           Review your configuration and launch Supervea.
         </p>
 
         <div className="mb-8">
           <h3 className="text-lg font-medium mb-1">Configuration Summary</h3>
-          <p className="text-gray-600 text-sm mb-4">
+          <p className="text-gray-600 text-md mb-4">
             Supervea is now configured to support your professional goals. You
             are moments away from reclaiming valuable time each week.
           </p>
@@ -140,7 +140,7 @@ export default function Step3Page() {
 
         <div className="w-md mb-4">
           <h3 className="font-medium">Final Setup (optional)</h3>
-          <p className="text-gray-600 text-sm mb-3">
+          <p className="text-gray-600 text-md mb-3">
             Define your standard working hours for optimized scheduling.
           </p>
           <div className="grid grid-cols-2 gap-2 mt-2 mb-5">
@@ -172,7 +172,7 @@ export default function Step3Page() {
             <label className="block-inline flex text-base mb-1">
               Daily Briefing
             </label>
-            <p className="text-gray-600 text-sm mb-3">
+            <p className="text-gray-600 text-md mb-3">
               When would you like to receive your daily summary?
             </p>
             <div>

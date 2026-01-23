@@ -97,7 +97,7 @@ export default function Step2Page() {
           <h1 className="mx-auto text-balance font-medium text-2xl">
             Set Your Preferences
           </h1>
-          <p className="text-sm text-gray-600 mt-2">
+          <p className="text-md text-gray-600 mt-2">
             Define how you prefer to interact with your executive assistant.
           </p>
         </div>
@@ -128,7 +128,7 @@ export default function Step2Page() {
           <label className="block text-lg font-medium mb-1">
             Connect Tools (optional)
           </label>
-          <p className="text-gray-600 text-sm mb-3">
+          <p className="text-gray-600 text-md mb-3">
             Define how you prefer to interact with your executive assistant. You
             can connect essential tools now or complete these configurations
             later in your dashboard.
@@ -141,20 +141,20 @@ export default function Step2Page() {
                   checked={connectedTools.includes(tool)}
                   onCheckedChange={() => toggleTool(tool)}
                 />
-                <Label htmlFor={tool} className="pl-2 font-normal mt-0.5">
-                  <span className="text-sm">{tool}</span>
+                <Label htmlFor={tool} className="pl-2 text-md mt-0.5">
+                  <span className="text-md">{tool}</span>
                 </Label>
               </div>
             ))}
           </div>
 
-          <div className="text-sm text-gray-600 mt-2">
+          <div className="text-md text-gray-600 mt-2">
             You can connect or update these later from your dashboard.
           </div>
 
           <div className="space-y-6 w-[374] mt-5">
             <div>
-              <label className="block text-lg font-medium mb-1">
+              <label className="block text-lg font-medium mb-2">
                 Additional Tools (optional)
               </label>
               <MultiSelect

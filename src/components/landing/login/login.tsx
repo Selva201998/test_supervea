@@ -103,7 +103,7 @@ const Login = () => {
   };
 
   const handleOAuthLogin = async (
-    provider: "google" | "github" | "azure" | "linkedin"
+    provider: "google" | "github" | "azure" | "linkedin",
   ) => {
     window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/oauth/${provider}`;
   };
@@ -176,7 +176,7 @@ const Login = () => {
               className="mb-4 w-full rounded-xl bg-primary py-3 font-medium text-primary-foreground shadow-lg transition-all duration-200 hover:bg-primary/90 hover:shadow-xl active:scale-95"
               type="submit"
             >
-              {isSubmitting ? "Logging in..." : "Login"}
+              {isSubmitting ? "Logging in..." : "Log in"}
             </Button>
             {successMessage && (
               <p className="mt-4 text-center text-gray-700 text-sm">

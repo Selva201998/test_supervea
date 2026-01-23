@@ -92,7 +92,7 @@ export default function Step1Page() {
           <input
             value={name}
             onChange={(e) => setField("name", e.target.value)}
-            className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 pr-4 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 pr-4 text-foreground text-md focus:outline-none focus:ring-2 focus:ring-primary/20"
             placeholder="Your name"
           />
           {errors.name && (
@@ -103,9 +103,9 @@ export default function Step1Page() {
         <div className="mb-10">
           <label className="block text-lg font-medium mb-1">
             Primary Goals{" "}
-            <span className="text-gray-600 text-xs"> (choose one or more)</span>
+            <span className="text-gray-600 text-sm"> (choose one or more)</span>
           </label>
-          <p className="text-gray-600 text-sm mb-3">
+          <p className="text-gray-600 text-md mb-3">
             What is your main productivity objective and the time you would like
             to reclaim each week?
           </p>
@@ -128,9 +128,9 @@ export default function Step1Page() {
           )}
         </div>
 
-        <div className="mb-6 w-64">
+        <div className="mb-6 w-90">
           <label className="block text-lg font-medium mb-1">Work Focus </label>
-          <p className="text-gray-600 text-sm mb-4">
+          <p className="text-gray-600 text-md mb-4">
             Which area best describes your role?
           </p>
           <Select
