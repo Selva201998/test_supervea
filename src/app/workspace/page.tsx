@@ -3,6 +3,7 @@
 import Sidebar from "./components/sidebar";
 import Topbar from "./components/topbar";
 import AIChat from "./components/ai/ai-chat";
+import WorkspaceContent from "./components/content/workspace-content";
 
 export default function WorkspacePage() {
   return (
@@ -23,18 +24,8 @@ export default function WorkspacePage() {
           <div className="flex-1 overflow-y-auto p-6">
             <h1 className="text-2xl font-semibold mb-6">Workspace</h1>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-lg border bg-white p-4">
-                <h3 className="font-medium">Today’s Focus</h3>
-                <p className="text-sm text-gray-600">
-                  Review meetings, emails, and tasks.
-                </p>
-              </div>
-
-              <div className="rounded-lg border bg-white p-4">
-                <h3 className="font-medium">Upcoming Events</h3>
-                <p className="text-sm text-gray-600">No events scheduled.</p>
-              </div>
+            <div className="flex-1 overflow-y-auto p-6">
+              <WorkspaceContent />
             </div>
           </div>
 

@@ -47,7 +47,14 @@ const footerSections = [
             { name: "Careers", href: "/company/careers" },
             { name: "Contact", href: "/company/contact" },
             { name: "Status", href: "/company/status" },
-            { name: "Cookies", href: "/company/cookies" },
+        ],
+    },
+    {
+        title: "Legal",
+        links: [
+            { name: "Terms of Use", href: "/legal/terms" },
+            { name: "Privacy Policy", href: "/legal/privacy" },
+            { name: "Cookies Policy", href: "/legal/cookies" },
         ],
     },
 ];
@@ -88,7 +95,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="col-span-2 md:col-span-1 md:px-16">
-                    <div className="grid grid-cols-2 gap-6 md:grid-cols-3 md:gap-3">
+                    <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-3">
                         {footerSections.map((section) => (
                             <div className="space-y-3" key={section.title}>
                                 <h3 className="font-medium text-white text-xs uppercase tracking-wider">

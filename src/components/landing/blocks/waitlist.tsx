@@ -199,7 +199,7 @@ const WaitlistSignup = () => {
                                 <input
                                     className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
                                     onChange={(e) => handleInputChange("company", e.target.value)}
-                                    placeholder="Company (Optional)"
+                                    placeholder="Company"
                                     type="text"
                                     value={formData.company}
                                 />
