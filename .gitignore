@@ -43,3 +43,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# markdown files
+*.md
+
+.next/
+next/
+FETCH_HEAD
+node_modules/
