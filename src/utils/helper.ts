@@ -99,7 +99,7 @@ export function getBaseUrl(): string {
         return window.location.origin;
     }
     if (process.env.NEXT_PUBLIC_BASE_URL) {
-        return `https://${process.env.NEXT_PUBLIC_BASE_URL}`;
+        return process.env.NEXT_PUBLIC_BASE_URL;
     }
     return `http://localhost:${process.env.PORT ?? DEFAULT_PORT}`;
 }

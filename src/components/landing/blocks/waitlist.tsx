@@ -23,6 +23,8 @@ const WaitlistSignup = () => {
     const [errors, setErrors] = useState<Partial<WaitlistFormData>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [showToast, setShowToast] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     const validateEmail = (email: string): boolean => {
         return EMAIL_REGEX.test(email);
@@ -41,9 +43,6 @@ const WaitlistSignup = () => {
             newErrors.email = "Please enter a valid email address";
         }
 
-        if (!formData.company.trim()) {
-            newErrors.company = "Company is required";
-        }
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -56,11 +55,40 @@ const WaitlistSignup = () => {
         }
     };
 
-    const handleSubmit = () => {
-        if (validateForm()) {
+    const handleSubmit = async () => {
+        if (!validateForm()) {
+            return;
+        }
+
+        setIsSubmitting(true);
+        setSubmitError(null);
+
+        try {
+            const response = await fetch("/api/waitlist", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    name: formData.name,
+                    email: formData.email,
+                    company: formData.company || undefined,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Failed to send confirmation email");
+            }
+
             setIsSubmitted(true);
             setShowToast(true);
             setTimeout(() => setShowToast(false), TIMEOUT);
+        } catch (error) {
+            setSubmitError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -104,7 +132,7 @@ const WaitlistSignup = () => {
                             Welcome to the Waitlist!
                         </h2>
                         <p className="mb-6 text-center text-muted-foreground text-sm">
-                            Thank you for joining! We'll notify you as soon as we launch with exclusive early access.
+                            Thank you for joining! Please check your email for a confirmation message. We'll notify you as soon as we launch with exclusive early access.
                         </p>
                         <div className="mb-6 w-full rounded-xl bg-muted/50 p-4">
                             <div className="space-y-2 text-sm">
@@ -181,11 +209,17 @@ const WaitlistSignup = () => {
                             </div>
                         </div>
 
+                        {submitError && (
+                            <div className="mb-4 w-full rounded-xl border border-destructive bg-destructive/10 p-3 text-destructive text-sm">
+                                {submitError}
+                            </div>
+                        )}
                         <Button
-                            className="mb-4 w-full rounded-xl bg-primary py-3 font-medium text-primary-foreground shadow-lg transition-all duration-200 hover:bg-primary/90 hover:shadow-xl active:scale-95"
+                            className="mb-4 w-full rounded-xl bg-primary py-3 font-medium text-primary-foreground shadow-lg transition-all duration-200 hover:bg-primary/90 hover:shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled={isSubmitting}
                             onClick={handleSubmit}
                         >
-                            Submit
+                            {isSubmitting ? "Submitting..." : "Submit"}
                         </Button>
 
                         <p className="text-center text-muted-foreground text-xs">
