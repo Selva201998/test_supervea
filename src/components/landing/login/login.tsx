@@ -200,7 +200,7 @@ const Login = () => {
                 <Google /> Continue with Google
               </Button>
 
-              <Button
+              {/*  <Button
                 className="mb-4 flex w-full items-center gap-3 rounded-xl"
                 size="lg"
                 variant="outline"
@@ -208,9 +208,9 @@ const Login = () => {
                 onClick={() => handleOAuthLogin("azure")}
               >
                 <Microsoft /> Continue with Microsoft
-              </Button>
+              </Button> */}
 
-              <Button
+              {/* <Button
                 className="mb-4 flex w-full items-center gap-3 rounded-xl"
                 size="lg"
                 variant="outline"
@@ -219,8 +219,8 @@ const Login = () => {
               >
                 <Github />
                 Continue with GitHub
-              </Button>
-              <Button
+              </Button> */}
+              {/* <Button
                 className="mb-4 flex w-full items-center gap-3 rounded-xl"
                 size="lg"
                 variant="outline"
@@ -228,7 +228,7 @@ const Login = () => {
                 onClick={() => handleOAuthLogin("linkedin")}
               >
                 <LinkedIn /> Continue with LinkedIn
-              </Button>
+              </Button> */}
             </div>
 
             <div className="flex text-sm mt-1">

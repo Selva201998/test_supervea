@@ -24,10 +24,10 @@ export const tasks = [
 ];
 
 export const calendar = {
-  label: "Mon, Jan 26",
+  label: "Mon, Jan 29",
   events: [
     { time: "09:00", title: "Planning" },
-    { time: "11:00", title: "Coding session" },
-    { time: "15:00", title: "Review & cleanup" },
+    { time: "11:00", title: "UI polish" },
+    { time: "15:00", title: "Final review" },
   ],
 };

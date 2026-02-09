@@ -1,4 +1,3 @@
-// app/workspace/components/content/workspace-content.tsx
 "use client";
 
 import FocusCards from "./focus-cards";
