@@ -99,7 +99,7 @@ export default function HeroSection() {
 
           <Container animation="blurIn" delay={1}>
             <TextTyping
-              className="mt-6 min-h-[24px] font-sans text-muted-foreground"
+              className="font-mono mt-6 min-h-[24px] tracking-tight font-sans text-muted-foreground"
               cursorCharacter="|"
               cursorClassName="text-gray-500"
               pauseDuration={1500}

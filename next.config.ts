@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     },
     productionBrowserSourceMaps: false, // disable source maps in production
     images: {
+        qualities: [50, 75, 100],
         remotePatterns: [
 			{
 				protocol: "https",
@@ -74,15 +75,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:all*(svg|jpg|png)",
+        source: "/:all*(svg|jpg|png|webp)",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
-          },
-          {
-            key: "Content-Encoding",
-            value: "br", // Brotli compression for better performance
           },
         ],
       },

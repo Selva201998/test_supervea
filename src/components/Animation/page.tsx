@@ -91,10 +91,10 @@ export default function AppShowcase(): React.JSX.Element {
                 transition={{ duration: 0.3 }}
                 className="space-y-2"
               >
-                <h2 className="text-3xl font-bold text-black tracking-tighter">
+                <h2 className="font-mono text-3xl font-bold text-black tracking-tighter">
                   {currentSlide.title}
                 </h2>
-                <p className="text-lg text-gray-500 font-light leading-snug">
+                <p className="font-mono text-lg text-gray-500 font-light leading-snug">
                   {currentSlide.description}
                 </p>
               </motion.div>
