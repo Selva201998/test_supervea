@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import CircularMotion from "@/components/ui/circular-motion";
 import SectionBadge from "./section-badge";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
+import PageTitle from "@/components/common/page-title";
 
 type OrbitItemType = {
   id: number;
@@ -151,15 +152,13 @@ export function Integrations() {
 
   return (
     <section className="relative w-full overflow-visible pt-32 pb-24 z-0 lg:py-24">
-     <MaxWidthWrapper className="relative border-r border-l py-16 lg:py-24">
+      <MaxWidthWrapper className="relative border-r border-l py-16 lg:py-24">
         <div className="mb-20 flex flex-col items-center gap-3 text-center">
           <div className="mb-4">
             <SectionBadge title="Integrations" />
           </div>
 
-          <h2 className="font-semibold text-2xl md:text-4xl">
-            Integrate with your favorite connectors
-          </h2>
+          <PageTitle title="Integrate With Your Favorite Connectors" />
 
           <p className="mt-2 text-base text-muted-foreground">
             Connect seamlessly with popular platforms and services to enhance

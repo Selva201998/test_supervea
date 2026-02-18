@@ -5,205 +5,144 @@ import {
   Head,
   Hr,
   Html,
+  Link,
   Preview,
-  Row,
   Section,
   Text,
+  Tailwind,
 } from "@react-email/components";
+import * as React from "react";
+import { Globe } from "lucide-react";
 
 interface WaitlistConfirmationProps {
   name: string;
   signUpUrl: string;
 }
 
-export const WaitlistConfirmation = ({
+export const WaitlistConfirmation: React.FC<WaitlistConfirmationProps> = ({
   name,
   signUpUrl,
-}: WaitlistConfirmationProps) => {
+}) => {
   return (
     <Html>
-      <Head />
-      <Preview>You're officially on the Supervea waitlist!</Preview>
-      <Body style={main}>
-        <Container style={container}>
-          <Section style={section}>
-            <Row>
-              <Text style={heading}>Hi {name},</Text>
-            </Row>
-
-            <Row>
-              <Text style={paragraph}>
-                You're officially on the Supervea waitlist 🎉
+      <Tailwind>
+        {/* Moving Head inside Tailwind fixes the "hover" and "media query" errors */}
+        <Head />
+        <Preview>Confirm your Supervea Account</Preview>
+        <Body className="bg-white my-auto mx-auto font-sans">
+          <Container className="my-[40px] mx-auto p-[20px] max-w-[580px] border border-solid border-[#eaeaea] rounded">
+            {/* Header Logo: Top Left */}
+            <Section className="mb-[40px] text-left">
+              <Text className="text-[21px] font-bold text-black m-0 tracking-tighter">
+                Supervea
               </Text>
-            </Row>
+            </Section>
 
-            <Row>
-              <Text style={paragraph}>
-                Thanks for sharing your details and we're excited to have you
-                early.
+            <Section>
+              <Text className="text-[18px] font-semibold mb-[20px]">Hi {name},</Text>
+
+              <Text className="text-[15px] leading-[1.6] text-gray-700 mb-[24px]">
+                Welcome to Supervea.
               </Text>
-            </Row>
 
-            <Hr style={hr} />
+              <Section className="bg-[#f9f9f9] p-[32px] rounded-[8px] mb-[32px] border border-solid border-gray-100 text-center">
+                <Text className="text-[15px] font-semibold mb-[20px] m-0">
+                  Please confirm your email address to activate your account:
+                </Text>
 
-            <Row>
-              <Section style={highlightBox}>
-                <Text style={highlightHeading}>
-                  One quick step unlocks more:
+                <Button
+                  className="bg-black rounded-[5px] text-white text-[14px] font-semibold no-underline text-center px-[25px] py-[12px] inline-block mb-[24px] hover:bg-zinc-800"
+                  href={signUpUrl}
+                >
+                  Confirm Email
+                </Button>
+
+                <Text className="text-[14px] leading-[1.6] text-gray-600 m-0 mb-[16px]">
+                  Once confirmed, you’ll unlock features designed to protect
+                  your time, reduce noise, and bring focus to your workday.
                 </Text>
-                <Text style={paragraph}>
-                  Sign-Up to activate your Supervea account.
+
+                <Text className="text-[14px] leading-[1.6] text-gray-600 m-0">
+                  If you didn’t sign up for Supervea, you can safely ignore this
+                  email.
                 </Text>
-                <Row>
-                  <Button style={button} href={signUpUrl}>
-                    Sign Up
-                  </Button>
-                </Row>
+
+                <Text className="text-[14px] leading-[1.6] text-gray-600 mt-[16px]">
+                  Supervea is designed to feel less like a tool and more like a
+                  reliable partner, working across your emails, calendars, CRM,
+                  projects and chat, to automate the routine and keep everything
+                  moving in sync.
+                </Text>
               </Section>
-            </Row>
 
-            <Hr style={hr} />
+              {/* Signature Area */}
+              <Section className="mt-[40px] mb-[40px] text-left">
+                <Text className="text-[15px] leading-[1.6] text-gray-700 m-0">
+                  Best wishes,
+                </Text>
+                <Text className="text-[15px] font-bold text-black m-0">
+                  Usha
+                </Text>
+                <Text className="text-[14px] text-gray-500 m-0">
+                  Engineering Team, Supervea
+                </Text>
+              </Section>
 
-            <Row>
-              <Text style={paragraph}>
-                Even while you're on the waitlist, creating your account puts
-                you first in line for access and lets us tailor Supervea to how
-                you actually work.
-              </Text>
-            </Row>
+              <Hr className="border-gray-200 my-[40px]" />
 
-            <Row>
-              <Text style={paragraph}>
-                Once activated, you'll be ready to unlock features designed to
-                protect your time, cut through noise, and bring calm focus to
-                your workday, the moment we launch.
-              </Text>
-            </Row>
+              {/* Attio-Style Footer */}
+              <Section className="text-left">
+                <Text className="text-[13px] leading-[20px] text-gray-400 m-0">
+                  Supervea Inc.
+                </Text>
+                <Text className="text-[13px] leading-[20px] text-gray-400 m-0">
+                  123 Innovation Way • San Francisco • United States • CA 94105
+                </Text>
+                <Text className="text-[13px] leading-[20px] text-gray-400 m-0">
+                  © 2026 Supervea Inc. All rights reserved.
+                </Text>
 
-            <Row>
-              <Text style={paragraph}>
-                Supervea is built to feel less like another tool and more like a
-                reliable partner, quietly working across your email, calendar,
-                crm, projects, and chat to automate the routine and keeps
-                everything in sync.
-              </Text>
-            </Row>
+                <Section className="mt-[20px] mb-[24px]">
+                  <table border={0} cellPadding="0" cellSpacing="0">
+                    <tbody>
+                      <tr>
+                        <td className="pr-[16px]">
+                          <Link
+                            href="#"
+                            className="text-gray-400 text-[18px] no-underline font-bold"
+                          >
+                            in
+                          </Link>
+                        </td>
+                        <td>
+                          <Link
+                            href="#"
+                            className="text-gray-400 text-[22px] no-underline font-bold"
+                          >
+                            🌐︎
+                          </Link>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </Section>
 
-            <Row>
-              <Text style={footer}>
-                If you didn't request to join the Supervea waitlist, you can
-                safely ignore this email.
-              </Text>
-            </Row>
-            <Row style={{ marginTop: "24px" }}>
-              <Text style={paragraph}>
-                Best wishes,
-                <br />
-                <strong>Usha</strong>
-                <br />
-                Engineering Team, Supervea
-              </Text>
-            </Row>
-
-            {/* P.S. Note */}
-            <Row style={{ marginTop: "16px" }}>
-              <Text
-                style={{
-                  ...paragraph,
-                  fontSize: "14px",
-                  color: "#666666",
-                  fontStyle: "italic",
-                }}
-              >
-                <strong>P.S.</strong> Most early users love our Daily Briefing,
-                it’s a simple way to stay ahead without staying busy.
-              </Text>
-            </Row>
-
-            <Hr style={hr} />
-          </Section>
-        </Container>
-      </Body>
+                <Text className="text-[13px] text-gray-400 m-0">
+                  <Link href="#" className="text-gray-400 no-underline">
+                    Refer a friend
+                  </Link>
+                  <span className="text-gray-200 px-[6px]"> • </span>
+                  <Link href="#" className="text-gray-400 no-underline">
+                    Privacy policy
+                  </Link>
+                </Text>
+              </Section>
+            </Section>
+          </Container>
+        </Body>
+      </Tailwind>
     </Html>
   );
-};
-
-// Styles
-const main = {
-  backgroundColor: "#ffffff",
-  fontFamily:
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  lineHeight: "1.6",
-  color: "#333",
-};
-
-const container = {
-  maxWidth: "600px",
-  margin: "0 auto",
-  padding: "20px",
-};
-
-const section = {
-  backgroundColor: "#ffffff",
-  borderRadius: "8px",
-  padding: "40px 30px",
-};
-
-const heading = {
-  color: "#1a1a1a",
-  fontSize: "24px",
-  fontWeight: "600" as const,
-  marginBottom: "20px",
-  margin: "0 0 20px 0",
-};
-
-const paragraph = {
-  color: "#4a4a4a",
-  fontSize: "16px",
-  marginBottom: "20px",
-  margin: "0 0 20px 0",
-};
-
-const highlightBox = {
-  backgroundColor: "#f8f9fa",
-  borderLeft: "4px solid #007bff",
-  padding: "20px",
-  margin: "30px 0",
-  borderRadius: "4px",
-};
-
-const highlightHeading = {
-  color: "#1a1a1a",
-  fontSize: "16px",
-  fontWeight: "600" as const,
-  marginBottom: "15px",
-  margin: "0 0 15px 0",
-};
-
-const button = {
-  display: "inline-block" as const,
-  backgroundColor: "#007bff",
-  color: "#ffffff",
-  textDecoration: "none",
-  padding: "12px 30px",
-  borderRadius: "6px",
-  fontWeight: "600" as const,
-  fontSize: "16px",
-  textAlign: "center" as const,
-};
-
-const hr = {
-  borderColor: "#e0e0e0",
-  margin: "30px 0",
-};
-
-const footer = {
-  color: "#888",
-  fontSize: "14px",
-  marginTop: "40px",
-  paddingTop: "20px",
-  borderTop: "1px solid #e0e0e0",
-  margin: "40px 0 0 0",
 };
 
 export default WaitlistConfirmation;
