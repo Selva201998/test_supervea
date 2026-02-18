@@ -1,72 +1,89 @@
 "use client";
 
 import { useState } from "react";
-
-type Message = {
-  role: "user" | "ai";
-  content: string;
-};
+import ChatMessageList from "./chat-message-list";
+import { ChatMessage } from "./model/chat-message";
+import {
+  createUserMessage,
+  createThinkingMessage,
+} from "./utils/message-factory";
+import { mockUIBlocks } from "./mock/ai-ui-blocks";
+import { UIBlockRenderer } from "./renderer/ui-block-renderer";
 
 export default function AIChat() {
-  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [isThinking, setIsThinking] = useState(false);
 
-  const sendMessage = () => {
-    if (!input.trim()) return;
+  const send = () => {
+    if (!input.trim() || isThinking) return;
 
     setMessages((prev) => [
       ...prev,
-      { role: "user", content: input },
-      { role: "ai", content: "Thinking..." },
+      createUserMessage(input),
+      createThinkingMessage(),
     ]);
 
     setInput("");
+    setIsThinking(true);
+
+    // mock AI response
+    setTimeout(() => {
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.status === "thinking"
+            ? {
+                ...m,
+                content:
+                  "Focus on finishing the core UI and reviewing today’s tasks.",
+                status: "complete",
+              }
+            : m,
+        ),
+      );
+      setIsThinking(false);
+    }, 1200);
   };
 
   return (
-    <div className="border-t bg-white">
-      {/* Messages */}
-      <div className="max-h-[260px] overflow-y-auto px-6 py-4 space-y-3 text-sm">
-        {messages.length === 0 && (
-          <p className="text-gray-400">
-            Ask the AI to analyze your workspace or suggest actions.
-          </p>
-        )}
+    <div className="border-t bg-white h-64 flex flex-col rounded-t-lg">
+      <div className="flex-1 overflow-hidden flex flex-col gap-4 p-4">
+        <ChatMessageList messages={messages} />
 
-        {messages.map((m, i) => (
-          <div
-            key={i}
-            className={`flex ${
-              m.role === "user" ? "justify-end" : "justify-start"
-            }`}
-          >
-            <div
-              className={`rounded-lg px-4 py-2 max-w-[70%] ${
-                m.role === "user"
-                  ? "bg-black text-white"
-                  : "bg-gray-100 text-gray-800"
-              }`}
-            >
-              {m.content}
-            </div>
-          </div>
-        ))}
+        <div className="space-y-3">
+          {mockUIBlocks.map((block) => (
+            <UIBlockRenderer key={block.id} block={block} />
+          ))}
+        </div>
       </div>
 
-      {/* Input */}
-      <div className="flex items-center gap-3 border-t px-6 py-3">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your message..."
-          className="flex-1 rounded border px-4 py-2 text-sm outline-none"
-        />
-        <button
-          onClick={sendMessage}
-          className="rounded bg-black px-4 py-2 text-sm text-white"
-        >
-          Send
-        </button>
+      <div className="border-t p-3">
+        <div className="flex gap-2">
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                send();
+              }
+            }}
+            placeholder="Ask AI..."
+            disabled={isThinking}
+            rows={1}
+            className="flex-1 resize-none rounded-md border px-3 py-2 text-sm
+                       focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <button
+            onClick={send}
+            disabled={!input.trim() || isThinking}
+            className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white
+                       hover:bg-blue-700 disabled:opacity-50"
+          >
+            Send
+          </button>
+        </div>
       </div>
     </div>
   );
