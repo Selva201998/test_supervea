@@ -1,5 +1,7 @@
-/** biome-ignore-all lint/a11y/noStaticElementInteractions: Strictly needs interaction */
 "use client";
+import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
+import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
 import {
   ChartNoAxesCombined,
   Goal,
@@ -9,290 +11,308 @@ import {
   UserCog,
   Zap,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import Image from "next/image";
-import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
-import Container from "@/components/common/container";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import SectionBadge from "./section-badge";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import PageTitle from "@/components/common/page-title";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import SectionBadge from "./section-badge";
 
-const SwitchDuration = 3000; // 4 seconds
+const SwitchDuration = 3000;
 
-const MainContent = ({ textContentIndex }: { textContentIndex: number }) => {
-  return (
-    /* Removed h-[350px] and justify-start to allow text to dictate height */
-    <div className="flex h-auto w-full flex-col justify-center">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={textContentIndex}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.4 }}
-          className="flex flex-col"
-        >
-          {textContents[textContentIndex].comp}
-        </motion.div>
-      </AnimatePresence>
+// ─────────────────────────────────────────────
+// SLIDE CONTENT COMPONENT
+// ─────────────────────────────────────────────
+
+const SlideContent = ({
+  title,
+  tagline,
+  lead,
+  body,
+  bullets,
+  closing,
+  icon,
+}: {
+  title: string;
+  tagline: string;
+  lead?: string;
+  body?: string;
+  bullets?: string[];
+  closing?: string;
+  icon: React.ReactNode;
+}) => (
+  <div className="flex flex-col gap-5">
+    {/* ── Icon + title badge ── */}
+    <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium tracking-widest text-gray-400 uppercase shadow-sm">
+      {icon}
+      <span>{title}</span>
+    </span>
+
+    {/* ── Large italic accent tagline ── */}
+    <p className="font-serif text-2xl font-medium italic leading-snug tracking-tight text-black lg:text-3xl">
+      "{tagline}"
+    </p>
+
+    {/* ── Divider ── */}
+    <div className="h-px w-10 bg-gray-300" />
+
+    {/* ── Body copy ── */}
+    <div className="flex flex-col gap-3 text-sm leading-relaxed text-black">
+      {lead && <p className="font-semibold text-black">{lead}</p>}
+      {body && <p>{body}</p>}
+      {bullets && (
+        <ul className="flex flex-col gap-1.5 pl-1">
+          {bullets.map((b) => (
+            <li key={b} className="flex items-start gap-2">
+              <span className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-gray-400" />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
-  );
-};
 
-const TextContent1 = () => {
-  return (
-    <>
-      <h2 className="max-w-xl font-medium text-2xl lg:text-3xl">Connect</h2>
-      <div className="mt-4">
-        <p className="font-medium">
-          Plug into the tools you already use in minutes.
-        </p>
-        <p className="text-sm">
-          Sign up and securely connect Supervea to your email, calendar, and
-          work tools like Google Workspace, Slack, Notion, Pipedrive, and more.
-        </p>
-        <p className="mt-3 font-medium">
-          No setup headaches. No workflow disruption. Just instant context..
-        </p>
-        <p className="text-sm">
-          Supervea learns how you work; your meetings, priorities, preferences,
-          and patterns, so it can support you intelligently from day one.
-        </p>
-      </div>
-    </>
-  );
-};
+    {/* ── Closing insight ── */}
+    {closing && (
+      <p className="border-l-2 border-gray-200 pl-4 text-sm font-medium leading-relaxed text-black">
+        {closing}
+      </p>
+    )}
+  </div>
+);
 
-const TextContent2 = () => {
-  return (
-    <>
-      <h2 className="max-w-xl font-medium text-2xl lg:text-3xl">
-        Understands You
-      </h2>
-      <div className="mt-4">
-        <p className="font-medium">
-          Supervea learns your world, not just your tasks.
-        </p>
-        <p className="text-sm">
-          Once connected, Supervea continuously understands:
-        </p>
-        <ul className="font-medium text-sm">
-          <li className="ml-4 list-disc">What matters most this week</li>
-          <li className="ml-4 list-disc">Where your time is going</li>
-          <li className="ml-4 list-disc">
-            What’s urgent, important, or blocking progress
-          </li>
-        </ul>
-        <p className="mt-3 font-medium text-sm">
-          It analyses emails, calendars, projects, and conversations to build a
-          real-time picture of your workload.
-        </p>
-        <p className="text-sm">
-          This is where Supervea becomes your virtual executive assistant and
-          not a generic AI.
-        </p>
-      </div>
-    </>
-  );
-};
-
-const TextContent3 = () => {
-  return (
-    <>
-      <h2 className="max-w-xl font-medium text-2xl lg:text-3xl">Delegates</h2>
-      <div className="mt-4">
-        <p className="font-medium">Ask naturally by voice or text.</p>
-        <p className="text-sm">Simply tell Supervea what you need:</p>
-        <ul className="font-medium text-sm">
-          <li className="ml-4 list-disc">“Schedule this across time zones”</li>
-          <li className="ml-4 list-disc">“Handle this email thread”</li>
-          <li className="ml-4 list-disc">“Plan my travel for next week”</li>
-          <li className="ml-4 list-disc">“Turn this message into tasks”</li>
-          <li className="ml-4 list-disc">“Coordinate meals for the team”</li>
-        </ul>
-        <p className="mt-3 font-medium text-sm">
-          No forms. No switching apps. No micromanaging.
-        </p>
-        <p className="text-sm">
-          Supervea handles the execution across your tools while keeping you in
-          control.
-        </p>
-      </div>
-    </>
-  );
-};
-
-const TextContent4 = () => {
-  return (
-    <>
-      <h2 className="max-w-xl font-medium text-2xl lg:text-3xl">Acts Fast</h2>
-      <div className="mt-4">
-        <p>Supervea does the work for you.</p>
-        <ul className="mt-2 font-medium text-sm">
-          <li className="ml-4 list-disc">
-            Drafts and sends emails in your voice
-          </li>
-          <li className="ml-4 list-disc">
-            Resolves calendar conflicts and schedules meetings
-          </li>
-          <li className="ml-4 list-disc">
-            Books travel and automates expense tracking
-          </li>
-          <li className="ml-4 list-disc">
-            Converts messages into tasks and workflows
-          </li>
-          <li className="ml-4 list-disc">
-            Coordinates meals, approvals, and follow-ups
-          </li>
-        </ul>
-        <p className="mt-3 text-sm">
-          All actions respect your preferences, policies, and permissions,
-          quietly removing admin friction and blockers in the background.
-        </p>
-      </div>
-    </>
-  );
-};
-
-const TextContent5 = () => {
-  return (
-    <>
-      <h2 className="max-w-xl font-medium text-2xl lg:text-3xl">Guides</h2>
-      <div className="mt-4">
-        <p className="font-medium">Stay one step ahead with smart insights.</p>
-        <p className="text-sm">
-          Beyond execution, Supervea helps you think clearly:
-        </p>
-        <ul className="mt-2 font-medium text-sm">
-          <li className="ml-4 list-disc">Highlights priorities and KPIs</li>
-          <li className="ml-4 list-disc">
-            Surfaces risks, delays, or overload
-          </li>
-          <li className="ml-4 list-disc">Suggests next best actions</li>
-          <li className="ml-4 list-disc">
-            Keeps you focused on what moves the needle
-          </li>
-        </ul>
-        <p className="mt-3 text-sm">
-          You’re never guessing what to do next, Supervea keeps your day aligned
-          and intentional.
-        </p>
-      </div>
-    </>
-  );
-};
-
-const TextContent6 = () => {
-  return (
-    <>
-      <h2 className="max-w-xl font-medium text-2xl lg:text-3xl">Improves</h2>
-      <div className="mt-4">
-        <p className="font-medium">Gets better the more you use it.</p>
-        <p className="text-sm">
-          Every interaction helps Supervea refine how it supports you:
-        </p>
-        <ul className="mt-2 font-medium text-sm">
-          <li className="ml-4 list-disc">Learns your communication style</li>
-          <li className="ml-4 list-disc">
-            Adapts to changing schedules and goals
-          </li>
-          <li className="ml-4 list-disc">
-            Anticipates needs before they become problems
-          </li>
-        </ul>
-        <p className="mt-3 text-sm">
-          Over time, you reclaim up to 3+ hours per week, reduce admin by up to
-          50%, and consistently achieve more of your weekly goals with less
-          stress and frustration.
-        </p>
-      </div>
-    </>
-  );
-};
-
-const TextContent7 = () => {
-  return (
-    <>
-      <h2 className="max-w-xl font-medium text-2xl lg:text-3xl">The Result</h2>
-      <div className="mt-4">
-        <p className="font-medium">Less Noise. More Clarity. Real Momentum.</p>
-        <p className="text-sm">
-          Supervea works quietly in the background, so you can:
-        </p>
-        <ul className="mt-2 font-medium text-sm">
-          <li className="ml-4 list-disc">Lead with focus</li>
-          <li className="ml-4 list-disc">Decide faster</li>
-          <li className="ml-4 list-disc">Stay organised</li>
-          <li className="ml-4 list-disc">
-            Feel in control, even when things change
-          </li>
-        </ul>
-        <p className="mt-3 text-sm">
-          No busywork. No overwhelm. Just a smarter way to work with an AI
-          executive assistant that truly understands you.
-        </p>
-        <p className="mt-3 font-medium text-sm">
-          Start free. No credit card required.
-        </p>
-      </div>
-    </>
-  );
-};
-
-const textContents = [
+// ─── Slide data ───────────────────────────────
+const slides = [
   {
-    comp: <TextContent1 />,
-    key: "text-content-1",
+    title: "Connect",
+    tagline: "Plug in once. Work smarter forever.",
+    lead: "Connect Supervea to your tools in minutes.",
+    body: "Sign up and securely link your email, calendar, and apps — Google Workspace, Slack, Notion, Pipedrive, and more.",
+    bullets: [
+      "No setup headaches or workflow disruption",
+      "Instant context from day one",
+      "Learns your meetings, priorities, and patterns",
+    ],
+    closing:
+      "Most users are fully connected and operational within 10 minutes — no IT support needed.",
     img: "/assets/app-connect.png",
-    icon: <Unplug />,
+    icon: <Unplug size={14} />,
     className: "object-top",
   },
   {
-    comp: <TextContent2 />,
-    key: "text-content-2",
+    title: "Understands You",
+    tagline: "It learns your world, not just your tasks.",
+    lead: "Supervea builds a real-time picture of your workload.",
+    bullets: [
+      "What matters most this week",
+      "Where your time is going",
+      "What's urgent, important, or blocking progress",
+    ],
+    body: "It analyses emails, calendars, projects, and conversations continuously.",
+    closing:
+      "This is where Supervea becomes your virtual executive assistant — not a generic AI.",
     img: "/assets/app-config.png",
-    icon: <HeartHandshake />,
+    icon: <HeartHandshake size={14} />,
     className: "object-top",
   },
   {
-    comp: <TextContent3 />,
-    key: "text-content-3",
+    title: "Delegates",
+    tagline: "Just say what you need — it handles the rest.",
+    lead: "Ask naturally by voice or text.",
+    bullets: [
+      "Schedule this across time zones",
+      "Handle this email thread",
+      "Plan my travel for next week",
+      "Turn this message into tasks",
+      "Coordinate meals for the team",
+    ],
+    closing:
+      "No forms. No switching apps. No micromanaging. Supervea handles execution across all your tools while keeping you in control.",
     img: "/assets/app-chat.png",
-    icon: <UserCog />,
+    icon: <UserCog size={14} />,
     className: "object-top",
   },
   {
-    comp: <TextContent4 />,
-    key: "text-content-4",
+    title: "Acts Fast",
+    tagline: "Real actions, taken on your behalf.",
+    lead: "Supervea does the work for you — immediately.",
+    bullets: [
+      "Drafts and sends emails in your voice",
+      "Resolves calendar conflicts and schedules meetings",
+      "Books travel and automates expense tracking",
+      "Converts messages into tasks and workflows",
+      "Coordinates meals, approvals, and follow-ups",
+    ],
+    closing:
+      "All actions respect your preferences, policies, and permissions — quietly removing admin friction in the background.",
     img: "/assets/app-task.png",
-    icon: <Zap />,
+    icon: <Zap size={14} />,
     className: "object-top-left",
   },
   {
-    comp: <TextContent5 />,
-    key: "text-content-5",
+    title: "Guides",
+    tagline: "Stay one step ahead with smart insights.",
+    lead: "Beyond execution, Supervea helps you think clearly.",
+    bullets: [
+      "Highlights priorities and KPIs at a glance",
+      "Surfaces risks, delays, or overload early",
+      "Suggests next best actions proactively",
+      "Keeps you focused on what moves the needle",
+    ],
+    closing:
+      "You're never guessing what to do next — Supervea keeps your day aligned and intentional.",
     img: "/assets/app-calendar.png",
-    icon: <HandHelping />,
+    icon: <HandHelping size={14} />,
     className: "object-top-left",
   },
   {
-    comp: <TextContent6 />,
-    key: "text-content-6",
+    title: "Improves",
+    tagline: "Gets smarter every single day.",
+    lead: "Every interaction refines how Supervea supports you.",
+    bullets: [
+      "Learns your communication style over time",
+      "Adapts to changing schedules and goals",
+      "Anticipates needs before they become problems",
+    ],
+    body: "Reclaim up to 3+ hours per week and reduce admin overhead by up to 50%.",
+    closing:
+      "The longer you use Supervea, the more precisely it fits the way you work — like a great assistant who already knows what you need.",
     img: "/assets/app-insights.png",
-    icon: <ChartNoAxesCombined />,
+    icon: <ChartNoAxesCombined size={14} />,
     className: "object-top-left",
   },
   {
-    comp: <TextContent7 />,
-    key: "text-content-7",
+    title: "The Result",
+    tagline: "Less noise. More clarity. Real momentum.",
+    lead: "Supervea works quietly in the background, so you can:",
+    bullets: [
+      "Lead with focus and intention",
+      "Decide faster with better context",
+      "Stay organised without the overhead",
+      "Feel in control, even when things change",
+    ],
+    closing:
+      "No busywork. No overwhelm. Just a smarter way to work — with an AI executive assistant that truly understands you. Start free, no credit card required.",
     img: "/assets/app-dashboard.png",
-    icon: <Goal />,
+    icon: <Goal size={14} />,
     className: "object-top",
   },
 ];
 
+// ─────────────────────────────────────────────
+// INDICATORS
+// ─────────────────────────────────────────────
+const Indicators = ({
+  textContentIndex,
+  setTextContentIndex,
+}: {
+  textContentIndex: number;
+  setTextContentIndex: Dispatch<SetStateAction<number>>;
+}) => (
+  <div className="mt-8 flex gap-2">
+    {slides.map((slide, index) => (
+      <Button
+        aria-label={`Go to slide ${index + 1}`}
+        className={cn(
+          "flex h-6 items-center justify-center rounded-full p-1 transition-all duration-300 md:h-10 lg:h-10",
+          index === textContentIndex
+            ? "w-10 bg-secondary md:w-14 lg:w-14"
+            : "w-6 text-gray-600 hover:bg-primary/40 md:w-10 lg:w-10",
+        )}
+        key={slide.title}
+        onClick={() => setTextContentIndex(index)}
+        type="button"
+        variant="outline"
+      >
+        {slide.icon}
+      </Button>
+    ))}
+  </div>
+);
+
+// ─────────────────────────────────────────────
+// SECTIONS
+// ─────────────────────────────────────────────
+const Sections = () => {
+  const [idx, setIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (!isPaused) setIdx((prev) => (prev + 1) % slides.length);
+    }, SwitchDuration);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  const slide = slides[idx];
+
+  return (
+    <section className="py-12 lg:py-20">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:items-start">
+        {/* ── Col 1: Phone mockup ── */}
+        <div className="flex w-full justify-center md:w-5/12 md:justify-end">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="relative w-full max-w-[260px] rounded-[2.5rem] border-[4px] border-gray-200 bg-transparent p-0.5 shadow-sm"
+            >
+              <div className="relative aspect-[9/19] overflow-hidden rounded-[2.2rem] bg-transparent">
+                <Image
+                  src={slide.img}
+                  alt="App Screenshot"
+                  fill
+                  priority
+                  className={cn(
+                    "object-contain p-1 transition-all duration-500",
+                    slide.className,
+                  )}
+                />
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* ── Col 2: Description ── */}
+        <div
+          className="flex w-full flex-col md:w-7/12 md:pl-12"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.4 }}
+              className="w-full max-w-sm pt-4"
+            >
+              <SlideContent
+                title={slide.title}
+                tagline={slide.tagline}
+                lead={slide.lead}
+                body={slide.body}
+                bullets={slide.bullets}
+                closing={slide.closing}
+                icon={slide.icon}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-16 flex justify-center">
+        <Indicators setTextContentIndex={setIdx} textContentIndex={idx} />
+      </div>
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
+// DEFAULT EXPORT
+// ─────────────────────────────────────────────
 export default function HowSuperveaWorks() {
   return (
     <MaxWidthWrapper className="relative border-r border-l py-6 lg:py-16">
@@ -308,104 +328,3 @@ export default function HowSuperveaWorks() {
     </MaxWidthWrapper>
   );
 }
-
-const Indicators = ({
-  textContentIndex,
-  setTextContentIndex,
-}: {
-  textContentIndex: number;
-  setTextContentIndex: Dispatch<SetStateAction<number>>;
-}) => {
-  return (
-    <div className="mt-8 flex gap-2">
-      {textContents.map((_, index) => (
-        <Button
-          aria-label={`Go to slide ${index + 1}`}
-          className={cn(
-            "flex h-6 items-center justify-center rounded-full p-1 transition-all duration-300 md:h-10 lg:h-10 xl:h-10",
-            index === textContentIndex
-              ? "w-10 bg-secondary md:w-14 lg:w-14 xl:w-14"
-              : "w-6 text-gray-600 hover:bg-primary/40 md:w-10 lg:w-10 xl:w-10",
-          )}
-          key={_.key}
-          onClick={() => setTextContentIndex(index)}
-          type="button"
-          variant={"outline"}
-        >
-          {textContents[index].icon}
-        </Button>
-      ))}
-    </div>
-  );
-};
-
-const Sections = () => {
-  const [textContentIndex, setTextContentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!isPaused) {
-        setTextContentIndex(
-          (prevIndex) => (prevIndex + 1) % textContents.length,
-        );
-      }
-    }, SwitchDuration);
-    return () => clearInterval(interval);
-  }, [isPaused]);
-
-  return (
-    <section className="py-12 lg:py-20">
-      {" "}
-      {/* Removed bg-white */}
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 md:grid-cols-12">
-        {/* COLUMN 1: MINIMALIST MOBILE FRAME */}
-        <div className="flex justify-center md:col-span-5 md:justify-end">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={textContentIndex}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              /* Lowered border to 4px and changed color to a light slate */
-              className="relative w-full max-w-[260px] rounded-[2.5rem] border-[4px] border-gray-200 bg-transparent p-0.5 shadow-sm"
-            >
-              {/* Aspect Ratio for modern device feel */}
-              <div className="relative overflow-hidden rounded-[2.2rem] bg-transparent aspect-[9/19]">
-                <Image
-                  src={textContents[textContentIndex].img}
-                  alt="App Screenshot"
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 260px"
-                  priority
-                  quality={75}
-                  className={cn(
-                    "object-contain p-1 transition-all duration-500",
-                    textContents[textContentIndex].className,
-                  )}
-                />
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* COLUMN 2: CONTENT */}
-        <div
-          className="flex flex-col justify-center md:col-span-7 md:pl-10"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <div className="max-w-lg">
-            <MainContent textContentIndex={textContentIndex} />
-          </div>
-        </div>
-      </div>
-      <div className="mx-auto mt-16 flex justify-center">
-        <Indicators
-          setTextContentIndex={setTextContentIndex}
-          textContentIndex={textContentIndex}
-        />
-      </div>
-    </section>
-  );
-};

@@ -12,7 +12,6 @@ import {
   Tailwind,
 } from "@react-email/components";
 import * as React from "react";
-import { Globe } from "lucide-react";
 
 interface WaitlistConfirmationProps {
   name: string;
@@ -26,12 +25,11 @@ export const WaitlistConfirmation: React.FC<WaitlistConfirmationProps> = ({
   return (
     <Html>
       <Tailwind>
-        {/* Moving Head inside Tailwind fixes the "hover" and "media query" errors */}
         <Head />
-        <Preview>Confirm your Supervea Account</Preview>
+        <Preview>You're officially on the Supervea waitlist 🎉</Preview>
         <Body className="bg-white my-auto mx-auto font-sans">
           <Container className="my-[40px] mx-auto p-[20px] max-w-[580px] border border-solid border-[#eaeaea] rounded">
-            {/* Header Logo: Top Left */}
+            {/* Header */}
             <Section className="mb-[40px] text-left">
               <Text className="text-[21px] font-bold text-black m-0 tracking-tighter">
                 Supervea
@@ -39,43 +37,56 @@ export const WaitlistConfirmation: React.FC<WaitlistConfirmationProps> = ({
             </Section>
 
             <Section>
-              <Text className="text-[18px] font-semibold mb-[20px]">Hi {name},</Text>
-
-              <Text className="text-[15px] leading-[1.6] text-gray-700 mb-[24px]">
-                Welcome to Supervea.
+              <Text className="text-[18px] font-semibold mb-[20px]">
+                Hi {name},
               </Text>
 
-              <Section className="bg-[#f9f9f9] p-[32px] rounded-[8px] mb-[32px] border border-solid border-gray-100 text-center">
-                <Text className="text-[15px] font-semibold mb-[20px] m-0">
-                  Please confirm your email address to activate your account:
+              <Text className="text-[15px] leading-[1.6] text-gray-700 mb-[4px]">
+                You're officially on the Supervea waitlist 🎉
+              </Text>
+
+              <Text className="text-[15px] leading-[1.6] text-gray-700 mb-[24px]">
+                Thanks for sharing your details and we're excited to have you
+                early.
+              </Text>
+
+              {/* CTA Box */}
+              <Section className="bg-[#f9f9f9] p-[32px] rounded-[8px] mb-[32px] border border-solid border-gray-100">
+                <Text className="text-[15px] font-bold mb-[4px] m-0">
+                  One quick step unlocks more:
+                </Text>
+                <Text className="text-[15px] text-gray-700 mt-[4px] mb-[20px]">
+                  Sign-Up to activate your Supervea account.
                 </Text>
 
                 <Button
-                  className="bg-black rounded-[5px] text-white text-[14px] font-semibold no-underline text-center px-[25px] py-[12px] inline-block mb-[24px] hover:bg-zinc-800"
+                  className="bg-black rounded-[5px] text-white text-[14px] font-semibold no-underline text-center px-[25px] py-[12px] inline-block mb-[24px]"
                   href={signUpUrl}
                 >
-                  Confirm Email
+                  Sign Up
                 </Button>
 
                 <Text className="text-[14px] leading-[1.6] text-gray-600 m-0 mb-[16px]">
-                  Once confirmed, you’ll unlock features designed to protect
-                  your time, reduce noise, and bring focus to your workday.
+                  Even while you're on the waitlist, creating your account puts
+                  you first in line for access and lets us tailor Supervea to
+                  how you actually work.
+                </Text>
+
+                <Text className="text-[14px] leading-[1.6] text-gray-600 m-0 mb-[16px]">
+                  Once activated, you'll be ready to unlock features designed to
+                  protect your time, cut through noise, and bring calm focus to
+                  your workday, the moment we launch.
                 </Text>
 
                 <Text className="text-[14px] leading-[1.6] text-gray-600 m-0">
-                  If you didn’t sign up for Supervea, you can safely ignore this
-                  email.
-                </Text>
-
-                <Text className="text-[14px] leading-[1.6] text-gray-600 mt-[16px]">
-                  Supervea is designed to feel less like a tool and more like a
-                  reliable partner, working across your emails, calendars, CRM,
-                  projects and chat, to automate the routine and keep everything
-                  moving in sync.
+                  Supervea is built to feel less like another tool and more like
+                  a reliable partner, quietly working across your email,
+                  calendar, crm, projects, and chat to automate the routine and
+                  keeps everything in sync.
                 </Text>
               </Section>
 
-              {/* Signature Area */}
+              {/* Signature */}
               <Section className="mt-[40px] mb-[40px] text-left">
                 <Text className="text-[15px] leading-[1.6] text-gray-700 m-0">
                   Best wishes,
@@ -90,7 +101,7 @@ export const WaitlistConfirmation: React.FC<WaitlistConfirmationProps> = ({
 
               <Hr className="border-gray-200 my-[40px]" />
 
-              {/* Attio-Style Footer */}
+              {/* Footer */}
               <Section className="text-left">
                 <Text className="text-[13px] leading-[20px] text-gray-400 m-0">
                   Supervea Inc.
@@ -101,31 +112,6 @@ export const WaitlistConfirmation: React.FC<WaitlistConfirmationProps> = ({
                 <Text className="text-[13px] leading-[20px] text-gray-400 m-0">
                   © 2026 Supervea Inc. All rights reserved.
                 </Text>
-
-                <Section className="mt-[20px] mb-[24px]">
-                  <table border={0} cellPadding="0" cellSpacing="0">
-                    <tbody>
-                      <tr>
-                        <td className="pr-[16px]">
-                          <Link
-                            href="#"
-                            className="text-gray-400 text-[18px] no-underline font-bold"
-                          >
-                            in
-                          </Link>
-                        </td>
-                        <td>
-                          <Link
-                            href="#"
-                            className="text-gray-400 text-[22px] no-underline font-bold"
-                          >
-                            🌐︎
-                          </Link>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </Section>
 
                 <Text className="text-[13px] text-gray-400 m-0">
                   <Link href="#" className="text-gray-400 no-underline">

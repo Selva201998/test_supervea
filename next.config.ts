@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
     images: {
         qualities: [50, 75, 100],
         remotePatterns: [
+          {
+				protocol: "https",
+				hostname: "cdn.simpleicons.org",
+			},
 			{
 				protocol: "https",
 				hostname: "randomuser.me",
