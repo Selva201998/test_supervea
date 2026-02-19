@@ -113,31 +113,6 @@ export const WaitlistConfirmation: React.FC<WaitlistConfirmationProps> = ({
                   © 2026 Supervea Inc. All rights reserved.
                 </Text>
 
-                <Section className="mt-[20px] mb-[24px]">
-                  <table border={0} cellPadding="0" cellSpacing="0">
-                    <tbody>
-                      <tr>
-                        <td className="pr-[16px]">
-                          <Link
-                            href="#"
-                            className="text-gray-400 text-[18px] no-underline font-bold"
-                          >
-                            in
-                          </Link>
-                        </td>
-                        <td>
-                          <Link
-                            href="#"
-                            className="text-gray-400 text-[22px] no-underline font-bold"
-                          >
-                            🌐︎
-                          </Link>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </Section>
-
                 <Text className="text-[13px] text-gray-400 m-0">
                   <Link href="#" className="text-gray-400 no-underline">
                     Refer a friend

@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     }
 
     const resend = new Resend(apiKey);
-    const signUpUrl = `${getBaseUrl()}/signup/step-1`;
+    const signUpUrl = `${getBaseUrl()}/?modal=signup&source=email`;
 
     // 1. Insert into Supabase FIRST — before sending any email
     const { getSupabaseAdmin } = await import("@/lib/supabase/server");
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
 
     const result = await resend.emails.send({
       from: fromEmail,
-      to: "ushaaselvam@gmail.com",
+     to: validatedData.email,
       subject: "Supervea Waitlist Confirmation",
       html: emailHtml,
     });
