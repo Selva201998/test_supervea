@@ -151,8 +151,8 @@ export function Integrations() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-visible pt-32 pb-24 z-0 lg:py-24">
-      <MaxWidthWrapper className="relative border-r border-l py-16 lg:py-24">
+    <section className="relative w-full overflow-visible pt-6 pb-16 z-0 lg:pt-8 lg:pb-20">
+      <MaxWidthWrapper className="relative border-r border-l pt-8 pb-16 lg:pt-10 lg:pb-20">
         <div className="mb-20 flex flex-col items-center gap-3 text-center">
           <div className="mb-4">
             <SectionBadge title="Integrations" />

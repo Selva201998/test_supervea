@@ -35,9 +35,9 @@ export default function Home() {
         <Integrations />
       </section>
       {/* <Signup /> */}
-      <section className="border-b">
+      {/* <section className="border-b">
         <Pricing />
-      </section>
+      </section> */}
       <section className="border-b">
         <Testimonials />
       </section>

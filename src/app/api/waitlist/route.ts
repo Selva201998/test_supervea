@@ -16,7 +16,6 @@ export async function POST(request: Request) {
     const body = await request.json();
     const validatedData = waitlistSchema.parse(body);
 
-    // 1. Get keys directly from process.env to bypass the env.ts Zod error for now
     const apiKey = process.env.RESEND_API_KEY;
     const fromEmail = process.env.RESEND_FROM_EMAIL || "noreply@supervea.com";
 
@@ -28,42 +27,50 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Initialize Resend INSIDE the request
     const resend = new Resend(apiKey);
-
     const signUpUrl = `${getBaseUrl()}/signup/step-1`;
 
-    // 3. Render email template
-    const emailHtml = await render(
-      WaitlistConfirmation({
+    // 1. Insert into Supabase FIRST — before sending any email
+    const { getSupabaseAdmin } = await import("@/lib/supabase/server");
+    const supabaseAdmin = getSupabaseAdmin();
+
+    const { error: dbError } = await supabaseAdmin.from("waitlist").insert([
+      {
         name: validatedData.name,
-        signUpUrl,
-      }),
-    );
+        email: validatedData.email,
+        company: validatedData.company || null,
+        created_at: new Date().toISOString(),
+      },
+    ]);
 
-    // 4. Insert into Supabase
-    try {
-      const { getSupabaseAdmin } = await import("@/lib/supabase/server");
-      const supabaseAdmin = getSupabaseAdmin();
+    if (dbError) {
+      // Duplicate email
+      if (dbError.code === "23505") {
+        return NextResponse.json(
+          { success: false, error: "This email is already on the waitlist." },
+          { status: 409 },
+        );
+      }
 
-      const { error: dbError } = await supabaseAdmin.from("waitlist").insert([
-        {
-          name: validatedData.name,
-          email: validatedData.email,
-          company: validatedData.company || null,
-          created_at: new Date().toISOString(),
-        },
-      ]);
-
-      if (dbError) console.error("Database error:", dbError);
-    } catch (err) {
-      console.error("Supabase initialization error:", err);
+      // Any other DB error
+      console.error("Database error:", dbError);
+      return NextResponse.json(
+        { success: false, error: "Failed to save your details. Please try again." },
+        { status: 500 },
+      );
     }
 
-    // 5. Send email
+    // 2. Only send email if DB insert succeeded
+   const emailHtml = await render(
+  await WaitlistConfirmation({
+    name: validatedData.name,
+    signUpUrl,
+  }),
+);
+
     const result = await resend.emails.send({
       from: fromEmail,
-      to: "venkypsd@gmail.com",
+      to: "ushaaselvam@gmail.com",
       subject: "Supervea Waitlist Confirmation",
       html: emailHtml,
     });

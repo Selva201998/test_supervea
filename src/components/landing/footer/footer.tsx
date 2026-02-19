@@ -23,16 +23,16 @@ const footerSections = [
     title: "Resources",
     links: [
       { name: "FAQ", href: "/" },
-      { name: "Integration", href: "/integration" },
-      { name: "Pricing", href: "/pricing" },
-      { name: "Get Started", href: "/get-started" },
+      { name: "Integration", href: "/integration-details" },
+      // { name: "Pricing", href: "/pricing" },
+      { name: "Get Started", href: "/" },
     ],
   },
   {
     title: "Features",
     links: [
-      { name: "AI Assistant", href: "/features" },
-      { name: "Smart task Management", href: "/features" },
+      { name: "AI Assistant", href: "/" },
+      { name: "Smart Task Management", href: "/features" },
       { name: "Strategic Insights", href: "/features" },
       { name: "Travel Planning", href: "/features" },
       { name: "Goal Tracking", href: "/features" },
@@ -43,10 +43,10 @@ const footerSections = [
   {
     title: "Company",
     links: [
-      { name: "About", href: "/company/about" },
-      { name: "Careers", href: "/company/careers" },
-      { name: "Contact", href: "/company/contact" },
-      { name: "Status", href: "/company/status" },
+      { name: "About", href: "/" },
+      { name: "Careers", href: "/" },
+      { name: "Contact", href: "/" },
+      { name: "Status", href: "/" },
       { name: "Terms of Use", href: "/legal/terms" },
       { name: "Privacy Policy", href: "/legal/privacy" },
       { name: "Cookies Policy", href: "/legal/cookies" },
