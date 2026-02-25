@@ -1,24 +1,23 @@
 "use client";
-
-import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import Link from "next/link";
+import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 
 const SignupSuccess = () => {
   return (
     <MaxWidthWrapper className="mb-10 w-full items-center justify-center p-4">
-      <section className="bg-white w-full rounded-2xl px-8 py-10 shadow">
-        <h1 className="text-3xl font-bold mb-3 text-center">
+      <section className="w-full rounded-2xl bg-white px-8 py-10 shadow">
+        <h1 className="mb-3 text-center font-bold text-3xl">
           You're all set — Supervea is active!
         </h1>
-        <p className="text-gray-600 mb-6 text-center">
+        <p className="mb-6 text-center text-gray-600">
           Your executive assistant is active. You are now positioned to reclaim
           approximately 3+ hours each week with Supervea’s intelligent task
           management and strategic coordination.
         </p>
-        <div className="flex justify-center mt-10">
+        <div className="mt-10 flex justify-center">
           <Link
+            className="block rounded bg-primary px-4 py-2 text-white"
             href="/workspace"
-            className="bg-primary text-white px-4 py-2 rounded block"
           >
             Go to Workspace
           </Link>

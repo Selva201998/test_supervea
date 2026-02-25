@@ -1,3 +1,5 @@
+import { UIBlock } from "../schema";
+
 export type ChatRole = "user" | "assistant";
 
 export type ChatMessageStatus = "thinking" | "complete";
@@ -8,4 +10,5 @@ export type ChatMessage = {
   content: string;
   createdAt: number;
   status: ChatMessageStatus;
+  blocks?: UIBlock[];
 };
