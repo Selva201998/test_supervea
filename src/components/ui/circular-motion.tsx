@@ -13,9 +13,6 @@ const DEFAULT_RADIUS = 320;
 const DEFAULT_SPEED = 0.01;
 const FULL_CIRCLE = 2 * Math.PI;
 const CONTAINER_PADDING = 200;
-
-// extracted timing constants
-const TIME_SCALE = 100;
 const TRANSITION_DELAY_STEP = 0.1;
 const TRANSITION_DURATION = 0.5;
 
@@ -26,58 +23,45 @@ export default function CircularMotion({
 }: CircularMotionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const count = children.length;
-   const rotationRef = useRef(0)
-  const lastTimeRef = useRef(0)
+  const rotationRef = useRef(0);
+  const lastTimeRef = useRef<number | null>(null); // ← null instead of 0
+  const prevSpeedRef = useRef(speed);
 
-  //   useAnimationFrame((t) => {
-  //     const container = containerRef.current;
-  //     if (!container) {
-  //       return;
-  //     }
-
-  //     const nodes = container.children;
-  //     const timeOffset = (t * speed) / TIME_SCALE;
-
-  //     for (let i = 0; i < nodes.length; i++) {
-  //       const angle = timeOffset + (i * FULL_CIRCLE) / count;
-  //       const x = radius * Math.cos(angle);
-  //       const y = radius * Math.sin(angle);
-
-  //       const el = nodes[i] as HTMLElement;
-  //       el.style.transform = `translate(${x}px, ${y}px)`;
-  //     }
-  //   });
-
- useAnimationFrame((t) => {
-    const container = containerRef.current
-    if (!container) return
-
-    if (lastTimeRef.current !== 0 && speed !== 0) {
-      const delta = t - lastTimeRef.current
-     rotationRef.current += delta * speed * 0.01 
+  useAnimationFrame((t) => {
+    const container = containerRef.current;
+    if (!container) return;
+    if (prevSpeedRef.current === 0 && speed !== 0) {
+      lastTimeRef.current = null;
     }
-    lastTimeRef.current = t
+    prevSpeedRef.current = speed;
 
-    const nodes = container.children
-    const currentRotation = rotationRef.current
+    if (lastTimeRef.current !== null && speed !== 0) {
+      const delta = t - lastTimeRef.current;
+      if (delta < 100) {
+        rotationRef.current += delta * speed * 0.01;
+      }
+    }
+    lastTimeRef.current = t;
+
+    const nodes = container.children;
+    const currentRotation = rotationRef.current;
 
     for (let i = 0; i < nodes.length; i++) {
-      const angle = currentRotation + (i * FULL_CIRCLE) / count
-      const x = radius * Math.cos(angle)
-      const y = radius * Math.sin(angle)
+      const angle = currentRotation + (i * FULL_CIRCLE) / count;
+      const x = radius * Math.cos(angle);
+      const y = radius * Math.sin(angle);
 
-      const el = nodes[i] as HTMLElement
-      el.style.transform = `translate(${x}px, ${y}px)`
+      const el = nodes[i] as HTMLElement;
+      // Use translate3d — avoids compositing conflict with Tailwind translate classes
+      el.style.transform = `translate3d(calc(${x}px - 50%), calc(${y}px - 50%), 0)`;
     }
-  })
-
+  });
 
   return (
     <div
       className="absolute top-1/2 left-1/2 flex items-center justify-center"
       ref={containerRef}
       style={{
-        // center the container by translating -50%,-50% so its center matches parent center
         transform: "translate(-50%, -50%)",
         width: radius * 2 + CONTAINER_PADDING,
         height: radius * 2 + CONTAINER_PADDING,
@@ -92,7 +76,8 @@ export default function CircularMotion({
         return (
           <motion.div
             animate={{ opacity: 1, scale: 1 }}
-            className="-translate-x-1/2 -translate-y-1/2 pointer-events-auto absolute top-1/2 left-1/2"
+            // ← Removed -translate-x-1/2 -translate-y-1/2 (now handled in JS transform above)
+            className="pointer-events-auto absolute top-1/2 left-1/2"
             initial={{ opacity: 0, scale: 0.6 }}
             key={childKey}
             transition={{

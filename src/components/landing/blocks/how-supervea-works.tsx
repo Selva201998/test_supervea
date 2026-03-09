@@ -17,7 +17,7 @@ import SectionBadge from "./section-badge";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import PageTitle from "@/components/common/page-title";
 
-const SwitchDuration = 3000;
+const SwitchDuration = 6000;
 
 // ─────────────────────────────────────────────
 // SLIDE CONTENT COMPONENT
@@ -249,26 +249,31 @@ const Sections = () => {
     <section className="py-12 lg:py-20">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:items-start">
         {/* ── Col 1: Phone mockup ── */}
+        {/* ── Col 1: Refined Enterprise Phone Mockup ── */}
         <div className="flex w-full justify-center md:w-5/12 md:justify-end">
           <AnimatePresence mode="wait">
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="relative w-full max-w-[260px] rounded-[2.5rem] border-[4px] border-gray-200 bg-transparent p-0.5 shadow-sm"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.05 }}
+              className="relative w-full max-w-[260px] rounded-[3rem] bg-neutral-900 p-2 shadow-[0_0_0_1px_rgba(0,0,0,0.1),0_20_50px_-12px_rgba(0,0,0,0.3)] ring-1 ring-white/10"
             >
-              <div className="relative aspect-[9/19] overflow-hidden rounded-[2.2rem] bg-transparent">
+              {/* Internal Bezel/Screen Container */}
+              <div className="relative aspect-[9/19] overflow-hidden rounded-[2.5rem] bg-neutral-950 ring-1 ring-white/5">
                 <Image
                   src={slide.img}
                   alt="App Screenshot"
                   fill
                   priority
                   className={cn(
-                    "object-contain p-1 transition-all duration-500",
+                    "object-cover transition-all duration-700 ease-in-out",
                     slide.className,
                   )}
                 />
+
+                {/* Subtle Glass Reflection Overlay */}
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-white/5 to-transparent opacity-50" />
               </div>
             </motion.div>
           </AnimatePresence>
