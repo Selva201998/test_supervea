@@ -13,14 +13,11 @@ import {
 import { motion } from "motion/react";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
-import { Card } from "@/components/ui/card";
 import Container from "@/components/common/container";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import SectionBadge from "@/components/landing/blocks/section-badge";
-import { ExpandingArrow } from "@/components/icons/expanding-arrow";
 import PageTitle from "@/components/common/page-title";
 
-const ICON_SIZE = "h-8 w-8";
 const CARD_TRANSITION_DURATION = 0.3;
 const DELAY_ONE = 0.5;
 const DELAY_TWO = 0.1;
@@ -83,100 +80,99 @@ const features: FeatureItem[] = [
   },
 ];
 
-const renderDetail = (f: FeatureItem) => {
-  const getExtendedPoints = (title: string) => {
-    switch (title) {
-      case "Email Management":
-        return [
-          "Reduces email overload by summarizing long threads and identifying critical action items instantly.",
-          "Prioritizes your inbox based on tone, urgency, and professional context to keep you focused.",
-          "Drafts high-quality responses in your specific professional voice, supporting multi-lingual workflows.",
-          "Provides deep insights into communication trends and network health within your organization.",
-        ];
-      case "Travel Planning":
-        return [
-          "Coordinates flights, hotels, and ground transport based on your specific corporate preferences.",
-          "Deeply integrates with your existing calendar and workflow tools to prevent scheduling overlaps.",
-          "Automates the entire expense and reimbursement cycle, reducing manual administrative overhead.",
-          "Provides real-time travel analytics and cost-saving suggestions for future trips.",
-        ];
-      case "Smart Task Management":
-        return [
-          "Automatically converts incoming emails and messages into actionable, tracked project tasks.",
-          "Monitors KPIs and project milestones across multiple platforms from a single centralized view.",
-          "Deploys automated workflows for repetitive processes like employee onboarding and approvals.",
-          "Centralizes insights across all your operational tools to ensure data-driven task delegation.",
-        ];
-      case "Meal Coordination":
-        return [
-          "Streamlines team meals and event coordination by collecting dietary preferences and restrictions.",
-          "Manages orders, budgets, and reconciliations while suggesting approved vendors by location.",
-          "Saves individual preferences for future events to ensure personalized catering.",
-          "Provides comprehensive meal planning analytics to optimize spend and reduce waste.",
-        ];
-
-      case "Strategic Insights":
-        return [
-          "Provides smart, data-driven guidance by identifying productivity patterns and time drains.",
-          "Highlights top collaborators and key networks to improve organizational synergy.",
-          "Offers predictive alerts for risks and bottlenecks before they impact your workflow.",
-          "Generates personalized workflow optimization suggestions and tracks productivity metrics over time.",
-        ];
-
-      case "Calendar Scheduling":
-        return [
-          "Optimizes schedules to protect focus time and find optimal meeting slots for all attendees.",
-          "Automatically resolves scheduling conflicts with smart alternatives and context-aware planning.",
-          "Uses travel and task data to ensure realistic transitions between calendar events.",
-          "Delivers detailed analytics on meeting hours and time usage to improve efficiency.",
-        ];
-
-      case "Reminder System":
-        return [
-          "Triggers proactive notifications for deadlines based on your emails, tasks, and documents.",
-          "Escalates urgent items using multi-channel alerts to ensure critical tasks are never missed.",
-          "Features custom snooze options by priority and links reminders directly to relevant conversations.",
-          "Provides completion confirmations to maintain a clear record of finished objectives.",
-        ];
-
-      case "Goal Tracking":
-        return [
-          "Monitors progress toward weekly and monthly objectives by breaking goals into manageable tasks.",
-          "Provides visual dashboards and milestone trackers to keep strategic objectives in view.",
-          "Generates weekly progress summary reports to align daily tasks with long-term results.",
-          "Supports real-time progress updates to ensure team alignment and accountability.",
-        ];
-
-      case "Email Management":
-        return [
-          "Reduces email overload by summarizing long threads and identifying critical action items instantly.",
-          "Prioritizes your inbox based on tone, urgency, and professional context to keep you focused.",
-          "Drafts high-quality responses in your specific professional voice, supporting multi-lingual workflows.",
-          "Provides deep insights into communication trends and network health within your organization.",
-        ];
-      default:
-        return [f.description];
-    }
-  };
-
-  const points = getExtendedPoints(f.title);
-
-  return (
-    <div className="flex flex-col gap-6">
-      {points.map((point, i) => (
-        <div
-          key={i}
-          className="group relative pl-4 transition-colors hover:border-primary"
-        >
-          {/* Subtle vertical accent line instead of a bullet */}
-          <div className="absolute left-0 top-0 h-full w-[2px] bg-slate-100 group-hover:bg-blue-500 transition-colors" />
-          <p className="text-[14px] leading-relaxed text-slate-600 dark:text-slate-400">
-            {point}
-          </p>
-        </div>
-      ))}
-    </div>
-  );
+const getModalContent = (
+  title: string,
+): { summary: string; points: string[] } => {
+  switch (title) {
+    case "Email Management":
+      return {
+        summary:
+          "Reduces email overload and keeps your inbox focused on what matters most.",
+        points: [
+          "Summarizes long threads and identifies critical action items instantly.",
+          "Prioritizes inbox based on tone, urgency, and professional context.",
+          "Drafts high-quality responses in your professional voice with multi-lingual support.",
+          "Provides insights into communication trends and network health.",
+        ],
+      };
+    case "Travel Planning":
+      return {
+        summary: "Simplifies travel logistics and reduces errors in expenses.",
+        points: [
+          "Books flights, hotels, and transport according to preferences.",
+          "Integrates with calendars and work tools to prevent scheduling overlaps.",
+          "Automates expenses and reimbursements.",
+          "Provides travel analytics and cost-saving suggestions.",
+        ],
+      };
+    case "Smart Task Management":
+      return {
+        summary:
+          "Converts communications into actionable tasks across all your platforms.",
+        points: [
+          "Automatically converts emails and messages into tracked project tasks.",
+          "Monitors KPIs and project milestones from a single centralized view.",
+          "Deploys automated workflows for repetitive processes like onboarding.",
+          "Centralizes insights across all operational tools for data-driven delegation.",
+        ],
+      };
+    case "Meal Coordination":
+      return {
+        summary:
+          "Streamlines team meals and events while managing budgets efficiently.",
+        points: [
+          "Collects dietary preferences and restrictions for seamless event coordination.",
+          "Manages orders, budgets, and reconciliations with approved vendors.",
+          "Saves individual preferences for personalized future catering.",
+          "Provides meal planning analytics to optimize spend and reduce waste.",
+        ],
+      };
+    case "Strategic Insights":
+      return {
+        summary:
+          "Identifies productivity patterns and highlights key opportunities.",
+        points: [
+          "Identifies productivity patterns and time drains across your workflow.",
+          "Highlights top collaborators and key networks for organizational synergy.",
+          "Offers predictive alerts for risks and bottlenecks before they impact you.",
+          "Generates personalized optimization suggestions and tracks metrics over time.",
+        ],
+      };
+    case "Calendar Scheduling":
+      return {
+        summary:
+          "Optimizes your schedule to protect focus time and resolve conflicts automatically.",
+        points: [
+          "Protects focus time and finds optimal meeting slots for all attendees.",
+          "Resolves scheduling conflicts with smart, context-aware alternatives.",
+          "Uses travel and task data for realistic transitions between events.",
+          "Delivers analytics on meeting hours and time usage to improve efficiency.",
+        ],
+      };
+    case "Reminder System":
+      return {
+        summary: "Ensures critical deadlines and tasks are never missed.",
+        points: [
+          "Triggers proactive notifications based on emails, tasks, and documents.",
+          "Escalates urgent items via multi-channel alerts for critical tasks.",
+          "Features custom snooze options linked directly to relevant conversations.",
+          "Provides completion confirmations to maintain a clear record of objectives.",
+        ],
+      };
+    case "Goal Tracking":
+      return {
+        summary:
+          "Keeps strategic objectives visible and teams aligned on progress.",
+        points: [
+          "Breaks goals into manageable tasks with weekly and monthly tracking.",
+          "Provides visual dashboards and milestone trackers for strategic objectives.",
+          "Generates weekly progress summary reports aligned to long-term results.",
+          "Supports real-time updates to ensure team alignment and accountability.",
+        ],
+      };
+    default:
+      return { summary: "", points: [] };
+  }
 };
 
 function FeatureCard({
@@ -196,32 +192,46 @@ function FeatureCard({
         animate={{ opacity: 1, scale: 1 }}
         initial={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: CARD_TRANSITION_DURATION }}
-        whileHover={{ scale: 1.03 }}
+        whileHover={{ scale: 1.02 }}
       >
-        <Card className="group relative h-full overflow-hidden border border-border/30 bg-card/40 p-4 shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:border-primary/50 hover:bg-card/60 hover:shadow-xl">
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          <div className="relative z-10 flex items-center gap-2">
-            <Icon
-              className={`${ICON_SIZE} transition-transform duration-300 group-hover:scale-110`}
-              strokeWidth={1.2}
-            />
-            <h3 className="font-bold text-base text-foreground whitespace-pre-wrap">
+        <button
+          type="button"
+          onClick={() => onLearnMore(feature)}
+          className="group w-full text-left rounded-xl border border-border/40 bg-card p-5 shadow-sm transition-all duration-200 hover:border-border hover:shadow-md hover:bg-muted/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          {/* Icon + Title */}
+          <div className="mb-3 flex items-center gap-2.5">
+            <div className="inline-flex items-center justify-center rounded-lg bg-muted p-2.5 shrink-0">
+              <Icon className="h-5 w-5 text-foreground/70" strokeWidth={1.5} />
+            </div>
+            <h3 className="text-sm font-semibold text-foreground leading-snug">
               {feature.title}
             </h3>
           </div>
-          <p className="relative z-10 mt-1 line-clamp-2 text-muted-foreground font-semibold text-base">
+
+          {/* Description */}
+          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
             {feature.description}
           </p>
-          <button
-            type="button"
-            onClick={() => onLearnMore(feature)}
-            className="m-0 p-0 flex items-center gap-1 text-primary text-base align-baseline cursor-pointer transition-transform duration-200 hover:scale-110 focus:outline-none"
-            aria-label={`View details for ${feature.title}`}
-          >
-            Learn More
-            <ExpandingArrow className="-ml-1 h-4 w-4 text-neutral-700 invisible group-aria-selected:visible sm:group-hover:visible dark:text-white/80" />
-          </button>
-        </Card>
+
+          {/* Learn more affordance */}
+          <div className="mt-3 flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            Learn more
+            <svg
+              className="h-3 w-3"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </div>
+        </button>
       </motion.div>
     </Container>
   );
@@ -241,19 +251,17 @@ export default function Features() {
           </Container>
 
           <Container animation="fadeUp" delay={0.3}>
-            {/* Using PageTitle component for exact size and style match */}
             <PageTitle title="Smarter Tools, Sharper Decisions" />
           </Container>
 
           <Container animation="fadeUp" delay={0.4}>
-            {/* Matching the p styling: mt-3, center, and opacity-75 */}
-            <p className="mt-3 text-center opacity-75 ">
+            <p className="mt-3 text-center opacity-75 text-sm">
               Your essential AI-powered features for enhanced productivity.
             </p>
           </Container>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 pt-10 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 pt-10 md:grid-cols-4 lg:grid-cols-4">
           {features.map((feature, index) => (
             <FeatureCard
               delay={DELAY_ONE + index * DELAY_TWO}
@@ -265,60 +273,90 @@ export default function Features() {
         </div>
       </MaxWidthWrapper>
 
-      {selectedFeature && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedFeature(null)}
-            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
-          />
-
-          {/* Modal Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-50 px-8 py-6 dark:border-slate-900">
-              <div className="flex items-center gap-3">
-                <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                  {selectedFeature.title}
-                </h2>
-              </div>
-              <button
+      {/* Modal */}
+      {selectedFeature &&
+        (() => {
+          const Icon = selectedFeature.icon;
+          const { summary, points } = getModalContent(selectedFeature.title);
+          return (
+            <div className="fixed inset-0 z-50 flex items-center justify-center">
+              {/* Backdrop */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setSelectedFeature(null)}
-                className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
-              >
-                <span className="sr-only">Close</span>
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
+                className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+              />
 
-            {/* Content */}
-            <div className="max-h-[60vh] overflow-y-auto px-8 py-8">
-              {renderDetail(selectedFeature)}
+              {/* Modal */}
+              <motion.div
+                initial={{ opacity: 0, y: 16, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 16, scale: 0.97 }}
+                transition={{ type: "spring", damping: 28, stiffness: 320 }}
+                className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-950"
+              >
+                {/* Header */}
+                <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl shrink-0">
+                      <Icon
+                        className="h-10 w-10 text-neutral-500 dark:text-neutral-400"
+                        strokeWidth={1.5}
+                      />
+                    </div>
+                    <div>
+                      <h2 className="text-sm font-semibold text-foreground leading-tight">
+                        {selectedFeature.title}
+                      </h2>
+                      <p className="mt-0.5 text-sm text-foreground leading-snug">
+                        {selectedFeature.description}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setSelectedFeature(null)}
+                    className="ml-4 shrink-0 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 transition-colors"
+                  >
+                    <span className="sr-only">Close</span>
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                {/* Content */}
+                <div className="px-6 py-5">
+                  {summary && (
+                    <p className="mb-4 text-sm text-muted-foreground leading-relaxed">
+                      {summary}
+                    </p>
+                  )}
+                  <ul className="space-y-3">
+                    {points.map((point, i) => (
+                      <li key={i}>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {point}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
             </div>
-          </motion.div>
-        </div>
-      )}
+          );
+        })()}
     </section>
   );
 }
