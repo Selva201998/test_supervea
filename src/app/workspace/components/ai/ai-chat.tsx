@@ -7,56 +7,74 @@ import {
   createUserMessage,
   createThinkingMessage,
 } from "./utils/message-factory";
-import { mockUIBlocks } from "./mock/ai-ui-blocks";
-import { UIBlockRenderer } from "./renderer/ui-block-renderer";
 
 export default function AIChat() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isThinking, setIsThinking] = useState(false);
 
-  const send = () => {
+  async function send() {
     if (!input.trim() || isThinking) return;
 
-    setMessages((prev) => [
-      ...prev,
-      createUserMessage(input),
-      createThinkingMessage(),
-    ]);
+    const userMessage = createUserMessage(input);
+    const thinkingMessage = createThinkingMessage();
 
+    setMessages((prev) => [...prev, userMessage, thinkingMessage]);
     setInput("");
     setIsThinking(true);
 
-    // mock AI response
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/ai/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messages: [...messages, userMessage],
+        }),
+      });
+
+      const data = await res.json();
+
       setMessages((prev) =>
         prev.map((m) =>
           m.status === "thinking"
             ? {
                 ...m,
-                content:
-                  "Focus on finishing the core UI and reviewing today’s tasks.",
+                content: data.message?.content ?? "No response",
+                status: "complete",
+                blocks: data.blocks ?? [],
+              }
+            : m,
+        ),
+      );
+    } catch (err) {
+      console.error("AI chat error:", err);
+
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.status === "thinking"
+            ? {
+                ...m,
+                content: "Something went wrong.",
                 status: "complete",
               }
             : m,
         ),
       );
+    } finally {
       setIsThinking(false);
-    }, 1200);
-  };
+    }
+  }
 
   return (
-    <div className="border-t bg-white h-64 flex flex-col rounded-t-lg">
-      <div className="flex-1 overflow-hidden flex flex-col gap-4 p-4">
+    <div className="border-t bg-white h-72 flex flex-col rounded-t-lg shadow-sm">
+      {/* Message Area */}
+      <div className="flex-1 overflow-y-auto px-4 py-4">
         <ChatMessageList messages={messages} />
-
-        <div className="space-y-3">
-          {mockUIBlocks.map((block) => (
-            <UIBlockRenderer key={block.id} block={block} />
-          ))}
-        </div>
       </div>
 
+      {/* Composer */}
       <div className="border-t p-3">
         <div className="flex gap-2">
           <textarea
