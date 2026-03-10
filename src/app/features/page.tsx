@@ -210,7 +210,7 @@ function FeatureCard({
           </div>
 
           {/* Description */}
-          <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
             {feature.description}
           </p>
 
@@ -300,9 +300,9 @@ export default function Features() {
                 {/* Header */}
                 <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl shrink-0">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl shrink-0">
                       <Icon
-                        className="h-5 w-5 text-slate-500 dark:text-slate-400"
+                        className="h-10 w-10 text-neutral-500 dark:text-neutral-400"
                         strokeWidth={1.5}
                       />
                     </div>
@@ -310,7 +310,7 @@ export default function Features() {
                       <h2 className="text-sm font-semibold text-foreground leading-tight">
                         {selectedFeature.title}
                       </h2>
-                      <p className="mt-0.5 text-xs text-foreground leading-snug">
+                      <p className="mt-0.5 text-sm text-foreground leading-snug">
                         {selectedFeature.description}
                       </p>
                     </div>
@@ -339,14 +339,14 @@ export default function Features() {
                 {/* Content */}
                 <div className="px-6 py-5">
                   {summary && (
-                    <p className="mb-4 text-xs text-muted-foreground leading-relaxed">
+                    <p className="mb-4 text-sm text-muted-foreground leading-relaxed">
                       {summary}
                     </p>
                   )}
                   <ul className="space-y-3">
                     {points.map((point, i) => (
                       <li key={i}>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
+                        <p className="text-sm text-muted-foreground leading-relaxed">
                           {point}
                         </p>
                       </li>
