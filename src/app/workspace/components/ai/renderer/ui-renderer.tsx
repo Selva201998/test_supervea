@@ -1,6 +1,7 @@
 "use client";
 
 import { UIBlock } from "../schema";
+import EmailBlock from "./email-block";
 import AITaskList from "./components/ai-task-list";
 import AISummary from "./components/ai-summary";
 import AICalendarAction from "./components/ai-calendar-action";
@@ -13,13 +14,15 @@ type UIRendererProps = {
 export default function UIRenderer({ blocks, onMutation }: UIRendererProps) {
   return (
     <div className="space-y-4">
-      {blocks.map((block) => {
+      {blocks.map((block, index) => {
+        const key = block.id || index;
+
         switch (block.type) {
-          case "summary": {
+          case "summary":
             if (typeof block.data?.content !== "string") {
               return (
                 <div
-                  key={block.id}
+                  key={key}
                   className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
                 >
                   Invalid summary block format
@@ -29,18 +32,17 @@ export default function UIRenderer({ blocks, onMutation }: UIRendererProps) {
 
             return (
               <AISummary
-                key={block.id}
+                key={key}
                 title={block.data.title}
                 content={block.data.content}
               />
             );
-          }
 
-          case "task_list": {
+          case "task_list":
             if (!Array.isArray(block.data?.tasks)) {
               return (
                 <div
-                  key={block.id}
+                  key={key}
                   className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
                 >
                   Invalid task_list block format
@@ -50,26 +52,28 @@ export default function UIRenderer({ blocks, onMutation }: UIRendererProps) {
 
             return (
               <AITaskList
-                key={block.id}
+                key={key}
                 title={block.data.title}
                 tasks={block.data.tasks}
               />
             );
-          }
 
           case "calendar_action":
             return (
               <AICalendarAction
-                key={block.id}
+                key={key}
                 block={block}
                 onExecute={onMutation}
               />
             );
 
+          case "email":
+            return <EmailBlock key={key} data={block.data} />;
+
           default:
             return (
               <div
-                key={block.id}
+                key={key}
                 className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
               >
                 Unsupported UI block type: {block.type}

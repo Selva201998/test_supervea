@@ -9,9 +9,10 @@ export default function Sidebar() {
   const navItems = [
     { label: "Dashboard", href: "/workspace" },
     { label: "Calendar", href: "/workspace/calendar" },
-    { label: "Tasks", href: "/workspace/tasks" },
+    { label: "Tasks", href: "/workspace/task" },
+    { label: "Email", href: "/workspace/email" },
+    { label: "Insights", href: "/workspace/insights" },
     { label: "Daily Report", href: "" },
-    { label: "Insights", href: "" },
     { label: "Wallet", href: "" },
   ];
 

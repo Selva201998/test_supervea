@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import UIRenderer from "../components/ai/renderer/ui-renderer";
 import { UIBlock, CalendarActionBlock } from "../components/ai/schema";
 import AIComposer from "../components/ai/ai-composer";
+import { mutationRegistry } from "../lib/mutation-registry";
 import MonthlyView from "./components/monthly-view";
 import WeeklyView from "./components/weekly-view";
 import DailyView from "./components/daily-view";
@@ -65,18 +66,54 @@ export default function CalendarView() {
     );
   }
 
-  async function handleMutation(block: CalendarActionBlock) {
+  function goToPreviousWeek() {
+    setCurrentDate((prev) => {
+      const newDate = new Date(prev);
+      newDate.setDate(prev.getDate() - 7);
+      return newDate;
+    });
+  }
+
+  function goToNextWeek() {
+    setCurrentDate((prev) => {
+      const newDate = new Date(prev);
+      newDate.setDate(prev.getDate() + 7);
+      return newDate;
+    });
+  }
+
+  function goToPreviousDay() {
+    setCurrentDate((prev) => {
+      const newDate = new Date(prev);
+      newDate.setDate(prev.getDate() - 1);
+      return newDate;
+    });
+  }
+
+  function goToNextDay() {
+    setCurrentDate((prev) => {
+      const newDate = new Date(prev);
+      newDate.setDate(prev.getDate() + 1);
+      return newDate;
+    });
+  }
+
+  function handleMutation(block: UIBlock) {
     if (block.type !== "calendar_action") return;
 
-    if (block.data.action === "reschedule_event") {
-      const { eventId, newTime } = block.data.payload;
+    const action = block.data.action;
+    const payload = block.data.payload;
 
-      setEvents((prev) =>
-        prev.map((event) =>
-          event.id === eventId ? { ...event, time: newTime } : event,
-        ),
-      );
+    const handler = mutationRegistry[action];
+
+    if (!handler) {
+      console.warn("Unknown action:", action);
+      return;
     }
+
+    handler(payload, {
+      setEvents,
+    });
   }
 
   function handleDayClick(date: Date) {
@@ -171,9 +208,25 @@ export default function CalendarView() {
                 />
               )}
 
-              {viewMode === "week" && <WeeklyView events={events} />}
+              {viewMode === "week" && (
+                <WeeklyView
+                  events={events}
+                  currentDate={currentDate}
+                  onPrev={goToPreviousWeek}
+                  onNext={goToNextWeek}
+                  onDayClick={handleDayClick}
+                />
+              )}
 
-              {viewMode === "day" && <DailyView events={events} />}
+              {viewMode === "day" && (
+                <DailyView
+                  events={events}
+                  currentDate={currentDate}
+                  onPrev={goToPreviousDay}
+                  onNext={goToNextDay}
+                  onDayClick={handleDayClick}
+                />
+              )}
             </div>
 
             {/* 🔹 Task Section */}

@@ -67,19 +67,6 @@ export default function WorkspacePage() {
             <h1 className="text-2xl font-semibold mb-6">Workspace</h1>
 
             <WorkspaceContent />
-
-            {/* 🔹 Screen AI Suggestions */}
-            {/* {loading && (
-              <div className="mt-6 text-sm text-gray-500">
-                Analyzing workspace...
-              </div>
-            )}
-
-            {blocks.length > 0 && (
-              <div className="mt-6">
-                <UIRenderer blocks={blocks} onMutation={handleMutation} />
-              </div>
-            )} */}
           </div>
 
           {/* Bottom Composer */}
