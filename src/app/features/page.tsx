@@ -80,9 +80,142 @@ const features: FeatureItem[] = [
   },
 ];
 
+// Visual illustrations per feature — unique SVG for each card
+const FeatureVisual = ({ title }: { title: string }) => {
+  switch (title) {
+    case "Smart Task Management":
+      return (
+        <div className="flex flex-col gap-2 w-full px-2">
+          {["High priority", "In progress", "Completed"].map((label, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <div
+                className={`h-2 w-2 rounded-full shrink-0 ${i === 0 ? "bg-red-400" : i === 1 ? "bg-amber-400" : "bg-emerald-400"}`}
+              />
+              <div className="h-2 rounded-full bg-border flex-1" />
+              <span className="text-[10px] text-muted-foreground/50 shrink-0">
+                {label}
+              </span>
+            </div>
+          ))}
+        </div>
+      );
+    case "Strategic Insights":
+      return (
+        <div className="flex items-end gap-1.5 w-full px-4 h-12">
+          {[3, 5, 4, 7, 6, 8, 7].map((h, i) => (
+            <div
+              key={i}
+              className="flex-1 rounded-sm bg-foreground/10 transition-all"
+              style={{ height: `${h * 6}px` }}
+            />
+          ))}
+        </div>
+      );
+    case "Travel Planning":
+      return (
+        <div className="flex items-center justify-between w-full px-2">
+          {["NYC", "→", "LHR", "→", "DXB"].map((item, i) => (
+            <span
+              key={i}
+              className={`text-xs font-mono ${item === "→" ? "text-muted-foreground/30" : "text-foreground/60 font-semibold"}`}
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      );
+    case "Meal Coordination":
+      return (
+        <div className="grid grid-cols-3 gap-1.5 w-full px-2">
+          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, i) => (
+            <div key={i} className="flex flex-col items-center gap-1">
+              <div className="h-6 w-full rounded bg-foreground/8 border border-border/40" />
+              <span className="text-[9px] text-muted-foreground/40">{day}</span>
+            </div>
+          ))}
+        </div>
+      );
+    case "Email Management":
+      return (
+        <div className="flex flex-col gap-1.5 w-full px-2">
+          {[
+            { label: "From: CEO", dot: "bg-red-400", w: "w-3/4" },
+            { label: "Meeting notes", dot: "bg-amber-400", w: "w-1/2" },
+            { label: "FYI: Q4 report", dot: "bg-foreground/10", w: "w-2/3" },
+          ].map((row, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <div className={`h-1.5 w-1.5 rounded-full shrink-0 ${row.dot}`} />
+              <div className={`h-2 rounded-full bg-border ${row.w}`} />
+            </div>
+          ))}
+        </div>
+      );
+    case "Calendar Scheduling":
+      return (
+        <div className="grid grid-cols-5 gap-1 w-full px-2">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <div
+              key={i}
+              className={`h-5 rounded text-[9px] flex items-center justify-center font-mono
+                ${i === 2 ? "bg-foreground text-background" : i === 6 || i === 7 ? "bg-foreground/10 border border-border" : "bg-border/40"}`}
+            >
+              {i === 2 ? "●" : ""}
+            </div>
+          ))}
+        </div>
+      );
+    case "Reminder System":
+      return (
+        <div className="flex flex-col gap-2 w-full px-2">
+          {[
+            { text: "Standup in 10 min", active: true },
+            { text: "Submit report", active: false },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 border text-xs ${item.active ? "border-foreground/20 bg-foreground/5 text-foreground/70" : "border-border/30 text-muted-foreground/40"}`}
+            >
+              <Bell className="h-3 w-3 shrink-0" strokeWidth={1.5} />
+              {item.text}
+            </div>
+          ))}
+        </div>
+      );
+    case "Goal Tracking":
+      return (
+        <div className="flex flex-col gap-2 w-full px-2">
+          {[
+            { label: "Q2 Revenue", pct: 72 },
+            { label: "Team Growth", pct: 45 },
+          ].map((g, i) => (
+            <div key={i} className="flex flex-col gap-1">
+              <div className="flex justify-between">
+                <span className="text-[10px] text-muted-foreground/50">
+                  {g.label}
+                </span>
+                <span className="text-[10px] text-muted-foreground/50">
+                  {g.pct}%
+                </span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-border">
+                <div
+                  className="h-full rounded-full bg-foreground/40"
+                  style={{ width: `${g.pct}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+    default:
+      return null;
+  }
+};
+
 const getModalContent = (
   title: string,
 ): { summary: string; points: string[] } => {
+  // ... keep your exact existing getModalContent function unchanged
   switch (title) {
     case "Email Management":
       return {
@@ -197,25 +330,28 @@ function FeatureCard({
         <button
           type="button"
           onClick={() => onLearnMore(feature)}
-          className="group w-full text-left rounded-xl border border-border/40 bg-card p-5 shadow-sm transition-all duration-200 hover:border-border hover:shadow-md hover:bg-muted/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="group w-full text-left rounded-2xl border border-border/40 bg-card shadow-sm transition-all duration-200 hover:border-border hover:shadow-md hover:bg-muted/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary overflow-hidden"
         >
-          {/* Icon + Title */}
-          <div className="mb-3 flex items-center gap-2.5">
-            <div className="inline-flex items-center justify-center rounded-lg bg-muted p-2.5 shrink-0">
-              <Icon className="h-5 w-5 text-foreground/70" strokeWidth={1.5} />
+          {/* TOP: Text content */}
+          <div className="p-5 pb-4">
+            <div className="mb-1.5 flex items-center gap-2">
+              <Icon className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
+              <h3 className="text-sm font-semibold text-foreground leading-snug">
+                {feature.title}
+              </h3>
             </div>
-            <h3 className="text-sm font-semibold text-foreground leading-snug">
-              {feature.title}
-            </h3>
+            <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+              {feature.description}
+            </p>
           </div>
 
-          {/* Description */}
-          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-            {feature.description}
-          </p>
+          {/* BOTTOM: Visual illustration area — v0 style */}
+          <div className="mx-4 mb-4 flex items-center justify-center rounded-xl border border-border/30 bg-muted/30 px-3 py-4 min-h-[80px]">
+            <FeatureVisual title={feature.title} />
+          </div>
 
-          {/* Learn more affordance */}
-          <div className="mt-3 flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          {/* Learn more */}
+          <div className="px-5 pb-4 flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100">
             Learn more
             <svg
               className="h-3 w-3"
@@ -249,11 +385,9 @@ export default function Features() {
           <Container animation="fadeDown" className="mb-2" delay={0.3}>
             <SectionBadge title="Feature Benefits" />
           </Container>
-
           <Container animation="fadeUp" delay={0.3}>
             <PageTitle title="Smarter Tools, Sharper Decisions" />
           </Container>
-
           <Container animation="fadeUp" delay={0.4}>
             <p className="mt-3 text-center opacity-75 text-sm">
               Your essential AI-powered features for enhanced productivity.
@@ -261,7 +395,7 @@ export default function Features() {
           </Container>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 pt-10 md:grid-cols-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 pt-10 md:grid-cols-4 lg:grid-cols-4">
           {features.map((feature, index) => (
             <FeatureCard
               delay={DELAY_ONE + index * DELAY_TWO}
@@ -273,14 +407,13 @@ export default function Features() {
         </div>
       </MaxWidthWrapper>
 
-      {/* Modal */}
+      {/* Modal — completely unchanged */}
       {selectedFeature &&
         (() => {
           const Icon = selectedFeature.icon;
           const { summary, points } = getModalContent(selectedFeature.title);
           return (
             <div className="fixed inset-0 z-50 flex items-center justify-center">
-              {/* Backdrop */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -288,8 +421,6 @@ export default function Features() {
                 onClick={() => setSelectedFeature(null)}
                 className="absolute inset-0 bg-black/30 backdrop-blur-sm"
               />
-
-              {/* Modal */}
               <motion.div
                 initial={{ opacity: 0, y: 16, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -297,7 +428,6 @@ export default function Features() {
                 transition={{ type: "spring", damping: 28, stiffness: 320 }}
                 className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-950"
               >
-                {/* Header */}
                 <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl shrink-0">
@@ -335,8 +465,6 @@ export default function Features() {
                     </svg>
                   </button>
                 </div>
-
-                {/* Content */}
                 <div className="px-6 py-5">
                   {summary && (
                     <p className="mb-4 text-sm text-muted-foreground leading-relaxed">

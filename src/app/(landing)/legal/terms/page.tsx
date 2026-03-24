@@ -21,14 +21,15 @@ export default function TermsPage() {
           These Terms of Service (“Terms”) govern your access to and use of the
           Supervea platform, including all related websites, applications, APIs,
           integrations, and services (collectively, the “Service”), operated by
-          Supervea, Inc., a Delaware corporation (“Supervea,” “we,” “us,” or “our”).
+          Supervea, Inc., a Delaware corporation (“Supervea,” “we,” “us,” or
+          “our”).
         </p>
 
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          By accessing or using the Service, you agree to be bound by these Terms.
-          If you are using the Service on behalf of an organization, you represent
-          that you have authority to bind that organization, and these Terms apply
-          to that organization.
+          By accessing or using the Service, you agree to be bound by these
+          Terms. If you are using the Service on behalf of an organization, you
+          represent that you have authority to bind that organization, and these
+          Terms apply to that organization.
         </p>
 
         {/* 1 */}
@@ -43,9 +44,9 @@ export default function TermsPage() {
         <p className="mt-4 text-muted-foreground leading-relaxed">
           Accounts may be provisioned for individual or organizational use.
           Organizations are responsible for all activity occurring under their
-          accounts, including activity by users occupying seats assigned to them.
-          Supervea may require the use of business or organization-owned email
-          domains for certain plans.
+          accounts, including activity by users occupying seats assigned to
+          them. Supervea may require the use of business or organization-owned
+          email domains for certain plans.
         </p>
 
         {/* 2 */}
@@ -74,12 +75,25 @@ export default function TermsPage() {
         </p>
         <ul className="mt-4 list-disc pl-6 text-muted-foreground space-y-2">
           <li>Violating any applicable law or regulation.</li>
-          <li>Attempting to reverse engineer, extract, or replicate the Service, models, or underlying systems.</li>
-          <li>Using the Service to develop, train, or improve competing AI models or services.</li>
-          <li>Circumventing usage limits, access controls, or billing mechanisms.</li>
-          <li>Interfering with or disrupting the integrity or performance of the Service.</li>
+          <li>
+            Attempting to reverse engineer, extract, or replicate the Service,
+            models, or underlying systems.
+          </li>
+          <li>
+            Using the Service to develop, train, or improve competing AI models
+            or services.
+          </li>
+          <li>
+            Circumventing usage limits, access controls, or billing mechanisms.
+          </li>
+          <li>
+            Interfering with or disrupting the integrity or performance of the
+            Service.
+          </li>
           <li>Submitting unlawful, harmful, or abusive content.</li>
-          <li>Using the Service to impersonate others or misrepresent authority.</li>
+          <li>
+            Using the Service to impersonate others or misrepresent authority.
+          </li>
         </ul>
 
         {/* 4 */}
@@ -87,9 +101,10 @@ export default function TermsPage() {
           4. User Content and AI Outputs
         </h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          You retain ownership of content you submit to the Service (“User Content”).
-          You grant Supervea a non-exclusive, worldwide, royalty-free license to
-          use User Content solely to operate, maintain, and improve the Service.
+          You retain ownership of content you submit to the Service (“User
+          Content”). You grant Supervea a non-exclusive, worldwide, royalty-free
+          license to use User Content solely to operate, maintain, and improve
+          the Service.
         </p>
         <p className="mt-4 text-muted-foreground leading-relaxed">
           AI-generated outputs are provided “as is” and may be inaccurate or
@@ -112,43 +127,86 @@ export default function TermsPage() {
         <h2 className="text-xl font-semibold mt-10">
           6. Plans, Billing, and Payments
         </h2>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          Supervea offers Free and paid subscription plans. Subscriptions are billed
-          monthly or annually. Annual subscriptions receive a 10% discount and are
-          billed upfront. Upgrades take effect immediately (prorated), while
-          downgrades take effect at the next renewal. Cancellation takes effect
-          at the end of the current billing period; no refunds are provided for
-          unused time.
-        </p>
+        <div className="mt-4 text-muted-foreground leading-relaxed space-y-4">
+          <p>
+            <strong>6.1 Plans:</strong> Supervea offers Free and paid
+            subscription plans (e.g., Starter, Pro, Business, Enterprise). Plan
+            features, usage limits, and seat entitlements vary by plan. The Free
+            plan does not include AI usage.
+          </p>
+          <p>
+            <strong>6.2 Billing Cycles:</strong> Subscriptions are billed
+            monthly or annually. Annual subscriptions are billed upfront for
+            twelve (12) months and receive a ten percent (10%) discount.
+          </p>
+          <p>
+            <strong>6.3 Upgrades:</strong> Plan upgrades take effect
+            immediately. Charges are prorated for the remainder of the current
+            billing period.
+          </p>
+          <p>
+            <strong>6.4 Downgrades:</strong> Downgrades take effect at the next
+            renewal date. Until then, the current plan remains active.
+          </p>
+          <p>
+            <strong>6.5 Cancellation:</strong> You may cancel at any time.
+            Cancellation takes effect at the end of the current billing period.
+            No refunds are provided for unused time.
+          </p>
+        </div>
 
         {/* 7 */}
         <h2 className="text-xl font-semibold mt-10">
           7. AI Usage Credits and Top-Ups
         </h2>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          Paid plans include AI usage allowances that renew every billing cycle
-          and do not roll over. Top-ups are one-time purchases for paid plans
-          that expire 30 days after purchase. Upon moving to a Free plan, all AI
-          functionality is disabled and remaining allowances are forfeited.
-        </p>
+        <div className="mt-4 text-muted-foreground leading-relaxed space-y-4">
+          <p>
+            <strong>7.1 Included Usage:</strong> Paid plans include AI usage
+            allowances that renew every billing cycle. Unused allowances expire
+            at the end of each cycle and do not roll over.
+          </p>
+          <p>
+            <strong>7.2 Upgrades and Downgrades:</strong> If you upgrade
+            mid-cycle, the new plan’s allowance applies immediately, prorated
+            for the remainder of the cycle. If you downgrade, the new allowance
+            applies at the next renewal.
+          </p>
+          <p>
+            <strong>7.3 Top-Ups:</strong> Top-ups are one-time purchases
+            available only to paid plans. Top-up allowances expire thirty (30)
+            days after purchase. On renewal, plan allowances are applied before
+            top-ups. Unused top-ups are non-refundable.
+          </p>
+          <p>
+            <strong>7.4 Free Plan Transition:</strong> Upon moving to the Free
+            plan (by cancellation or downgrade): All AI functionality is
+            disabled, and any remaining allowances or top-ups are forfeited.
+          </p>
+        </div>
 
         {/* 8 */}
-        <h2 className="text-xl font-semibold mt-10">
-          8. Seats and Users
-        </h2>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          Seats are billed per subscription period. Adding seats mid-cycle is
-          prorated. Removing seats takes effect at renewal. Users exceeding seat
-          limits may be restricted or made read-only.
-        </p>
+        <h2 className="text-xl font-semibold mt-10">8. Seats and Users</h2>
+        <ul className="mt-4 text-muted-foreground leading-relaxed list-disc ml-6 space-y-2">
+          <li>Seats are billed per subscription period.</li>
+          <li>
+            Adding seats mid-cycle takes effect immediately and is prorated.
+          </li>
+          <li>Removing seats takes effect at renewal.</li>
+          <li>
+            Users exceeding seat limits may be restricted or made read-only.
+          </li>
+          <li>
+            If a downgrade reduces available seats, excess users may be
+            deactivated or restricted at renewal.
+          </li>
+        </ul>
 
         {/* 9 */}
-        <h2 className="text-xl font-semibold mt-10">
-          9. Payment Failures
-        </h2>
+        <h2 className="text-xl font-semibold mt-10">9. Payment Failures</h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          If payment fails, Supervea may provide a short grace period. If unresolved,
-          access to AI usage and seats may be restricted or suspended.
+          If payment fails, Supervea may provide a short grace period. If
+          unresolved, access to AI usage and seats may be restricted or
+          suspended.
         </p>
 
         {/* 10 */}
@@ -156,8 +214,9 @@ export default function TermsPage() {
           10. Service Changes and Beta Features
         </h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          Supervea may modify, suspend, or discontinue features at any time. Beta
-          features are provided without warranties and may change or be removed.
+          Supervea may modify, suspend, or discontinue features at any time.
+          Beta or experimental features are provided without warranties and may
+          change or be removed.
         </p>
 
         {/* 11 */}
@@ -165,8 +224,9 @@ export default function TermsPage() {
           11. Intellectual Property
         </h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          The Service, including software, models, designs, and trademarks, is
-          owned by Supervea and protected by intellectual property laws.
+          The Service, including all software, models, designs, and trademarks,
+          is owned by Supervea and protected by intellectual property laws. No
+          rights are granted except as expressly stated.
         </p>
 
         {/* 12 */}
@@ -175,74 +235,159 @@ export default function TermsPage() {
         </h2>
         <p className="mt-4 text-muted-foreground leading-relaxed uppercase">
           THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE.” SUPERVEA DISCLAIMS
-          ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS
-          FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+          ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
+          MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+          NON-INFRINGEMENT.
         </p>
 
         {/* 13 */}
         <h2 className="text-xl font-semibold mt-10">
           13. Limitation of Liability
         </h2>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          To the maximum extent permitted by law, Supervea’s total liability
-          shall not exceed the amount paid by you in the 12 months preceding the
-          claim, or $100, whichever is greater. Supervea is not liable for indirect,
-          incidental, or consequential damages.
-        </p>
+        <div className="mt-4 text-muted-foreground leading-relaxed space-y-4">
+          <p className="uppercase">
+            TO THE MAXIMUM EXTENT PERMITTED BY LAW, SUPERVEA’S TOTAL LIABILITY
+            ARISING OUT OF OR RELATING TO THESE TERMS OR THE SERVICE SHALL NOT
+            EXCEED THE AMOUNT PAID BY YOU TO SUPERVEA IN THE TWELVE (12) MONTHS
+            PRECEDING THE EVENT GIVING RISE TO THE CLAIM, OR ONE HUNDRED DOLLARS
+            ($100), WHICHEVER IS GREATER.
+          </p>
+          <p className="uppercase">
+            IN NO EVENT SHALL SUPERVEA BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+            SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, INCLUDING
+            LOSS OF PROFITS, DATA, BUSINESS, OR GOODWILL, EVEN IF ADVISED OF THE
+            POSSIBILITY OF SUCH DAMAGES.
+          </p>
+          <p>
+            Nothing in these Terms shall limit liability to the extent such
+            limitation is prohibited by applicable law.
+          </p>
+        </div>
 
         {/* 14 */}
         <h2 className="text-xl font-semibold mt-10">
           14. Arbitration and Class Action Waiver
         </h2>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          Disputes shall be resolved by binding arbitration administered by the
-          AAA in Delaware on an individual basis only. You waive the right to a
-          jury trial or class action. You may opt out within 30 days of
-          acceptance by emailing team@supervea.com.
-        </p>
+        <div className="mt-4 text-muted-foreground leading-relaxed space-y-4">
+          <p className="font-bold">PLEASE READ CAREFULLY.</p>
+          <p>
+            Any dispute, claim, or controversy arising out of or relating to
+            these Terms or the Service shall be resolved by binding arbitration
+            administered by the American Arbitration Association (“AAA”) under
+            its Commercial Arbitration Rules and, where applicable, its
+            Supplementary Procedures for Consumer-Related Disputes.
+          </p>
+          <p>
+            Arbitration shall be conducted on an individual basis only, and not
+            in a class, consolidated, or representative action. You waive any
+            right to a jury trial or to participate in a class action.
+          </p>
+          <p>
+            The arbitration shall take place in Delaware, unless otherwise
+            agreed by the parties. Judgment on the arbitration award may be
+            entered in any court having jurisdiction.
+          </p>
+          <p>
+            You may opt out of this arbitration provision within thirty (30)
+            days of first accepting these Terms by providing written notice to
+            Supervea at team@supervea.com. If you opt out, disputes shall be
+            resolved exclusively in the state or federal courts located in
+            Delaware.
+          </p>
+        </div>
 
         {/* 15 */}
-        <h2 className="text-xl font-semibold mt-10">
-          15. Termination
-        </h2>
+        <h2 className="text-xl font-semibold mt-10">15. Termination</h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
           Supervea may suspend or terminate access for violations of these Terms
-          or law. Upon termination, all rights cease and allowances are forfeited.
+          or applicable law. Upon termination, all rights to use the Service
+          cease, and any unused allowances are forfeited.
         </p>
 
         {/* 16 */}
-        <h2 className="text-xl font-semibold mt-10">
-          16. Governing Law
-        </h2>
+        <h2 className="text-xl font-semibold mt-10">16. Governing Law</h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          These Terms are governed by the laws of the State of Delaware.
+          These Terms are governed by the laws of the State of Delaware,
+          excluding conflict-of-laws principles.
         </p>
 
-        {/* 18 (Indemnification) */}
-        <h2 className="text-xl font-semibold mt-10">
-          17. Indemnification
-        </h2>
+        {/* 17 */}
+        <h2 className="text-xl font-semibold mt-10">17. Miscellaneous</h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          You agree to indemnify and hold harmless Supervea from claims arising
-          out of your use of the Service, your User Content, your use of AI
-          outputs, or your violation of these Terms.
+          These Terms constitute the entire agreement between you and Supervea.
+          If any provision is found unenforceable, the remaining provisions will
+          remain in effect. Supervea may assign these Terms without restriction.
         </p>
 
-        {/* 20 (Export) */}
+        {/* 18 */}
+        <h2 className="text-xl font-semibold mt-10">18. Indemnification</h2>
+        <div className="mt-4 text-muted-foreground leading-relaxed space-y-4">
+          <p>
+            You agree to indemnify, defend, and hold harmless Supervea, its
+            affiliates, officers, directors, employees, agents, and contractors
+            from and against any claims, damages, losses, liabilities, costs,
+            and expenses (including reasonable attorneys’ fees) arising out of
+            or relating to:
+          </p>
+          <ul className="list-[lower-alpha] ml-6 space-y-2">
+            <li>Your access to or use of the Service;</li>
+            <li>
+              Your User Content, including any allegation that such content
+              infringes or misappropriates intellectual property rights, privacy
+              rights, or other rights of a third party;
+            </li>
+            <li>
+              Your use of AI-generated outputs, including decisions, actions, or
+              reliance based on such outputs;
+            </li>
+            <li>Your violation of these Terms or applicable law; or</li>
+            <li>
+              Your use of or connection to any third-party service or
+              integration.
+            </li>
+          </ul>
+        </div>
+
+        {/* 19 */}
+        <h2 className="text-xl font-semibold mt-10">19. Force Majeure</h2>
+        <p className="mt-4 text-muted-foreground leading-relaxed">
+          Supervea shall not be liable for any delay or failure to perform
+          resulting from causes outside its reasonable control, including but
+          not limited to acts of God, natural disasters, war, terrorism, riots,
+          labor disputes, governmental actions, failures or interruptions of
+          utilities, internet service providers, cloud service providers, or
+          third-party platforms, or failures of third-party software, APIs, or
+          infrastructure.
+        </p>
+
+        {/* 20 */}
         <h2 className="text-xl font-semibold mt-10">
-          18. Export Controls
+          20. Export Controls and Sanctions Compliance
         </h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          You represent that you are not located in a country subject to U.S.
-          embargoes or listed on any U.S. government restricted party list.
+          You represent and warrant that you are not located in, under the
+          control of, or a national or resident of any country subject to United
+          States embargoes or sanctions, nor are you listed on any U.S.
+          government restricted party list. You agree not to access or use the
+          Service in violation of applicable export control laws or sanctions
+          regulations.
+        </p>
+
+        {/* 21 */}
+        <h2 className="text-xl font-semibold mt-10">21. Survival</h2>
+        <p className="mt-4 text-muted-foreground leading-relaxed">
+          Sections relating to intellectual property ownership, disclaimers of
+          warranties, limitation of liability, indemnification, arbitration and
+          class action waiver, governing law, and any other provisions which by
+          their nature should survive termination shall survive any termination
+          or expiration of these Terms.
         </p>
 
         {/* Contact */}
-        <h2 className="text-xl font-semibold mt-10">
-          Contact Information
-        </h2>
+        <h2 className="text-xl font-semibold mt-10">Contact Information</h2>
         <p className="mt-4 text-muted-foreground">
-          Supervea, Inc.<br />
+          Supervea, Inc.
+          <br />
           Email: team@supervea.com
         </p>
       </div>
