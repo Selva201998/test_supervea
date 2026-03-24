@@ -22,7 +22,7 @@ const footerSections = [
   {
     title: "Resources",
     links: [
-      { name: "FAQ", href: "/" },
+      { name: "FAQ", href: "/#faq" },
       { name: "Integration", href: "/integration-details" },
       // { name: "Pricing", href: "/pricing" },
       { name: "Get Started", href: "/" },

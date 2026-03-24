@@ -67,9 +67,10 @@ const HeaderMobile = () => {
         /* KEEP: This remains fixed so it covers the whole screen when opened */
         <nav className="fixed inset-0 z-50 bg-white dark:bg-black p-5 pt-20">
           <ul className="grid divide-y divide-neutral-200 dark:divide-white/[0.15]">
-            {navItems.map(({ name, href, childItems }, idx) => (
+            {navItems.map(({ name, href, childItems, disabled }, idx) => (
               <MobileNavItem
                 childItems={childItems}
+                disabled={disabled}
                 href={href}
                 key={`${idx}-${name}`}
                 name={name}
@@ -102,16 +103,28 @@ const MobileNavItem = ({
   name,
   href,
   childItems,
+  disabled,
   setOpen,
 }: {
   name: string;
   href?: string;
   childItems?: NavItemChildren;
+  disabled?: boolean;
   setOpen: (open: boolean) => void;
 }) => {
   const [expanded, setExpanded] = useState(false);
 
   if (childItems) {
+    if (disabled) {
+      return (
+        <li className="py-3">
+          <span className="flex w-full cursor-not-allowed justify-between font-semibold text-neutral-400">
+            {name}
+          </span>
+        </li>
+      );
+    }
+
     return (
       <li className="py-3">
         <AnimatedSizeContainer height>
@@ -163,15 +176,21 @@ const MobileNavItem = ({
     );
   }
 
-  if (!href) {
-    return null;
+  if (!href || disabled) {
+    return (
+      <li className="py-3">
+        <span className="flex w-full cursor-not-allowed font-semibold capitalize text-neutral-400">
+          {name}
+        </span>
+      </li>
+    );
   }
 
   return (
     <li className="py-3">
       <Link
         className="flex w-full font-semibold capitalize"
-        href={"/"}
+        href={href}
         onClick={() => setOpen(false)}
       >
         {name}

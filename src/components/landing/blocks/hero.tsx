@@ -75,7 +75,7 @@ export default function HeroSection() {
           preset="fade-in-blur"
           speedSegment={0.3}
         >
-          Turn Complexity into Clarity.
+          Turn Complexity into Clarity
         </TextEffect>
 
         <div className="mx-auto mt-8 max-w-4xl flex flex-col items-center gap-4">
