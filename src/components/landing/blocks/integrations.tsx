@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import React from "react";
 
-import Container from "@/components/common/container";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { INTEGRATION_MESSAGES } from "@/components/data/integration-messages";
 import HubSpot from "@/components/icons/hubspot";
@@ -20,6 +19,7 @@ import SectionBadge from "./section-badge";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
 import PageTitle from "@/components/common/page-title";
 
+// ─── Types ────────────────────────────────────────────────────────────────────
 type OrbitItemType = {
   id: number;
   key: string;
@@ -80,11 +80,24 @@ const orbitItems: OrbitItemType[] = [
   },
 ];
 
+// ─── Helper ───────────────────────────────────────────────────────────────────
+// INTEGRATION_MESSAGES uses \n between numbered items.
+// Split on newlines, then strip leading "1. " "2. " numbering for clean display.
+function toLines(content: string | string[] | null | undefined): string[] {
+  if (!content) return [];
+  const raw = Array.isArray(content) ? content.join("\n") : content;
+  return raw
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+// ─── Modal ────────────────────────────────────────────────────────────────────
 type IntegrationModalProps = {
   open: boolean;
   onClose: () => void;
   title: string | null;
-  content: string[] | null;
+  content: string | string[] | null;
 };
 
 export function Modal({
@@ -93,8 +106,8 @@ export function Modal({
   title,
   content,
 }: IntegrationModalProps) {
-  // Find the matching orbit item for the icon
   const item = orbitItems.find((o) => o.label === title);
+  const lines = toLines(content);
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -106,37 +119,35 @@ export function Modal({
           transition={{ type: "spring", damping: 28, stiffness: 320 }}
           className="flex flex-col"
         >
-          {/* Header — matches features modal */}
-          <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-border/50">
-            <div className="flex items-center gap-3">
-              {item && (
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl shrink-0">
-                  {item.icon}
-                </div>
-              )}
-              <div>
-                {title && (
-                  <DialogTitle className="text-sm font-semibold text-foreground leading-tight">
-                    {title}
-                  </DialogTitle>
-                )}
-                {item && (
-                  <p className="mt-0.5 text-xs text-muted-foreground leading-snug">
-                    {item.platforms}
-                  </p>
-                )}
+          {/* Header */}
+          <div className="flex items-center gap-3 px-6 pt-6 pb-4 border-b border-border/50">
+            {item && (
+              <div className="h-9 w-9 shrink-0 flex items-center justify-center">
+                {item.icon}
               </div>
+            )}
+            <div>
+              {title && (
+                <DialogTitle className="text-sm font-semibold text-foreground leading-tight">
+                  {title}
+                </DialogTitle>
+              )}
+              {item && (
+                <p className="mt-0.5 text-xs text-muted-foreground leading-snug">
+                  {item.platforms}
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Content */}
-          <div className="px-6 py-5 flex flex-col gap-2">
-            {content?.map((item, idx) => (
+          {/* Content — each numbered line gets its own row with divider */}
+          <div className="px-6 py-2 flex flex-col divide-y divide-border/30">
+            {lines.map((line, idx) => (
               <p
                 key={idx}
-                className="text-xs text-muted-foreground leading-relaxed py-1 border-b border-border/30 last:border-0"
+                className="py-2.5 text-xs text-muted-foreground leading-relaxed"
               >
-                {item}
+                {line}
               </p>
             ))}
           </div>
@@ -146,7 +157,7 @@ export function Modal({
   );
 }
 
-// ─── Mobile grid card ────────────────────────────────────────────────────────
+// ─── Mobile grid card ─────────────────────────────────────────────────────────
 function IntegrationCard({
   item,
   onClick,
@@ -176,23 +187,20 @@ function IntegrationCard({
 // ─── Desktop orbit ────────────────────────────────────────────────────────────
 function DesktopOrbit({
   radius,
-  isPaused,
+  modalOpen,
   orbitItems,
   onItemClick,
-  onItemHover,
   router,
 }: {
   radius: number;
-  isPaused: boolean;
+  modalOpen: boolean;
   orbitItems: OrbitItemType[];
   onItemClick: (item: OrbitItemType) => void;
-  onItemHover: (id: number | null) => void;
   router: ReturnType<typeof useRouter>;
 }) {
-  const ORBIT_SPEED_DEFAULT = 0.01;
+  const ORBIT_SPEED = 0.01;
 
   return (
-    // Fixed height container — no overflow bleed
     <div
       className="relative w-full flex items-center justify-center"
       style={{ height: radius * 2 + 120 }}
@@ -201,8 +209,8 @@ function DesktopOrbit({
       <motion.div
         className="flex items-center z-50 justify-center"
         initial={{ opacity: 0, scale: 0.96 }}
-        transition={{ duration: 0.6 }}
         whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6 }}
       >
         <div className="flex h-48 w-48 flex-col items-center justify-center rounded-full bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-4 shadow-lg md:h-56 md:w-56 relative z-50">
           <h3 className="mb-1 text-center font-bold text-base text-foreground md:text-lg">
@@ -221,33 +229,28 @@ function DesktopOrbit({
         </div>
       </motion.div>
 
-      {/* Orbit */}
+      {/* Orbit ring — pointer-events-none on wrapper; mouse tracking handled inside CircularMotion */}
       <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
-        <CircularMotion
-          radius={radius}
-          speed={isPaused ? 0 : ORBIT_SPEED_DEFAULT}
-        >
+        <CircularMotion radius={radius} speed={modalOpen ? 0 : ORBIT_SPEED}>
           {orbitItems.map((item) => (
-            <motion.button
-              type="button"
-              className="cursor-pointer pointer-events-auto flex flex-col items-center justify-center gap-1 p-2 rounded-lg hover:ring-2 hover:ring-neutral-300 hover:ring-offset-2 focus:outline-none transition-all duration-200"
+            <button
               key={item.id}
+              type="button"
               onClick={() => onItemClick(item)}
-              onMouseEnter={() => onItemHover(item.id)}
-              onMouseLeave={() => onItemHover(null)}
+              className="cursor-pointer flex flex-col items-center justify-center gap-1 p-2 rounded-lg focus:outline-none"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg md:h-12 md:w-12 lg:h-14 lg:w-14">
+              <div className="flex h-10 w-10 items-center justify-center md:h-12 md:w-12 lg:h-14 lg:w-14">
                 {item.icon}
               </div>
-              <div className="text-center">
-                <span className="block whitespace-nowrap font-semibold text-foreground text-xs">
+              <div className="flex flex-col items-center text-center gap-0.5">
+                <span className="whitespace-nowrap font-semibold text-foreground text-xs">
                   {item.label}
                 </span>
-                <p className="max-w-[80px] text-[10px] text-muted-foreground leading-tight">
+                <p className="max-w-[80px] text-[10px] text-muted-foreground leading-tight text-center">
                   {item.platforms}
                 </p>
               </div>
-            </motion.button>
+            </button>
           ))}
         </CircularMotion>
       </div>
@@ -259,25 +262,20 @@ function DesktopOrbit({
 export function Integrations() {
   const router = useRouter();
   const [radius, setRadius] = React.useState(220);
-  const [hoveredId, setHoveredId] = React.useState<number | null>(null);
   const [modalOpen, setModalOpen] = React.useState(false);
   const [modalTitle, setModalTitle] = React.useState<string | null>(null);
-  const [modalContent, setModalContent] = React.useState<string[] | null>(null);
+  const [modalContent, setModalContent] = React.useState<
+    string | string[] | null
+  >(null);
   const [isMobile, setIsMobile] = React.useState(false);
-
-  const isPaused = hoveredId !== null || modalOpen;
 
   React.useEffect(() => {
     const handleResize = () => {
       const w = window.innerWidth;
       setIsMobile(w < 768);
-      if (w < 768) {
-        setRadius(0); // unused on mobile
-      } else if (w < 1024) {
-        setRadius(200);
-      } else {
-        setRadius(240);
-      }
+      if (w < 768) setRadius(0);
+      else if (w < 1024) setRadius(200);
+      else setRadius(240);
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -291,7 +289,6 @@ export function Integrations() {
   };
 
   return (
-    // overflow-hidden prevents orbit bleed on desktop, no more page-width flicker
     <section className="relative w-full overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-12">
       <MaxWidthWrapper className="relative border-r border-l pt-8 pb-8 lg:pt-10 lg:pb-12">
         {/* Section header */}
@@ -306,7 +303,6 @@ export function Integrations() {
           </p>
         </div>
 
-        {/* Mobile: static grid */}
         {isMobile ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {orbitItems.map((item) => (
@@ -316,7 +312,6 @@ export function Integrations() {
                 onClick={() => openModal(item)}
               />
             ))}
-            {/* View More card */}
             <button
               type="button"
               onClick={() => router.push("/integration-details")}
@@ -328,13 +323,11 @@ export function Integrations() {
             </button>
           </div>
         ) : (
-          /* Desktop: orbit animation */
           <DesktopOrbit
             radius={radius}
-            isPaused={isPaused}
+            modalOpen={modalOpen}
             orbitItems={orbitItems}
             onItemClick={openModal}
-            onItemHover={setHoveredId}
             router={router}
           />
         )}
