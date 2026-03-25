@@ -43,10 +43,10 @@ const footerSections = [
   {
     title: "Company",
     links: [
-      { name: "About", href: "/" },
-      { name: "Careers", href: "/" },
-      { name: "Contact", href: "/" },
-      { name: "Status", href: "/" },
+      { name: "About", href: "/company/about" },
+      { name: "Careers", href: "/company/careers" },
+      { name: "Contact", href: "/company/contact" },
+      //{ name: "Status", href: "/company/status" },
       { name: "Terms of Use", href: "/legal/terms" },
       { name: "Privacy Policy", href: "/legal/privacy" },
       { name: "Cookies Policy", href: "/legal/cookies" },
