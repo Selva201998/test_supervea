@@ -41,11 +41,11 @@ const BENEFITS = [
 ];
 
 const CONTENT = {
-  badgeTitle: "For Executives",
+  badgeTitle: "Fractional & Entrepreneurial Support",
   title: "Scale Without Limits",
   subtitle: "One AI layer, Every business you run",
   description:
-    "Managing multiple ventures shouldn't mean managing more chaos. Supervea handles the analysis, planning and approvals across all your engagements , so you stay focused on growth, not grunt work.",
+    "Managing multiple ventures shouldn't mean managing more chaos. SuperVea handles the analysis, planning and approvals across all your engagements — so you stay focused on growth, not grunt work.",
 };
 
 const EntrepreneursPage = () => {

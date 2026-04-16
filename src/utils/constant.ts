@@ -49,7 +49,7 @@ export const FAQS: FAQItem[] = [
     },
     {
         question: "How is Supervea different from other AI assistants or tools?",
-        answer: `Supervea is not just a digital helper , it’s a strategic partner built to enhance your efficiency and decision-making. While other assistants only perform basic tasks, Supervea integrates with your existing tools such as Google Workspace, Notion, Slack, and Pipedrive. It understands context and executes commands like “Plan my client visit next Friday” or “Summarize unread emails.”
+        answer: `Supervea is not just a digital helper — it’s a strategic partner built to enhance your efficiency and decision-making. While other assistants only perform basic tasks, Supervea integrates with your existing tools such as Google Workspace, Notion, Slack, and Pipedrive. It understands context and executes commands like “Plan my client visit next Friday” or “Summarize unread emails.”
 
 Key advantages include:
 •	Learns and adapts to your workflow patterns.
@@ -58,7 +58,7 @@ Key advantages include:
     },
     {
         question: "Do I need technical skills to use Supervea?",
-        answer: "Not at all. Supervea is designed for anyone who values simplicity and productivity, regardless of technical expertise. You can start in less than 3 minutes , no installation or setup hassle. Commands can be given by voice or text, and Supervea understands natural language just like a real assistant. The clean interface makes it easy to use on both desktop and mobile. Over time, it learns your preferences and becomes even more intuitive. No training or configuration is required , simply connect, command, and relax.",
+        answer: "Not at all. Supervea is designed for anyone who values simplicity and productivity, regardless of technical expertise. You can start in less than 3 minutes — no installation or setup hassle. Commands can be given by voice or text, and Supervea understands natural language just like a real assistant. The clean interface makes it easy to use on both desktop and mobile. Over time, it learns your preferences and becomes even more intuitive. No training or configuration is required — simply connect, command, and relax.",
     },
     {
         question: "Can Supervea connect with the tools I already use?",
@@ -70,7 +70,7 @@ Supported tools include:
     },
     {
         question: "How secure is my data with Supervea?",
-        answer: "Your data security and privacy are our top priorities. Supervea uses AES-256 encryption, secure APIs, and adheres to international compliance standards like GDPR and SOC 2. You have complete control over what information is shared and can revoke access anytime. No data is ever sold or shared with third parties. All sensitive details , including emails, travel information, and preferences , are end-to-end encrypted. We also run regular audits and AI safety checks to ensure maximum protection.",
+        answer: "Your data security and privacy are our top priorities. Supervea uses AES-256 encryption, secure APIs, and adheres to international compliance standards like GDPR and SOC 2. You have complete control over what information is shared and can revoke access anytime. No data is ever sold or shared with third parties. All sensitive details — including emails, travel information, and preferences — are end-to-end encrypted. We also run regular audits and AI safety checks to ensure maximum protection.",
     },
     {
         question: "Who benefits most from using Supervea?",
@@ -89,15 +89,15 @@ Essentially, if you manage people, projects, or deadlines, Supervea helps you st
 •	Booking travel and automating expense reports.
 •	Tracking KPIs and progress across multiple tools.
 •	Planning team meals or coordinating logistics.
-You can even say commands like “Plan my team’s lunch on Friday near the office” , Supervea executes instantly. It learns your preferences to make each interaction faster and smarter.`,
+You can even say commands like “Plan my team’s lunch on Friday near the office” — Supervea executes instantly. It learns your preferences to make each interaction faster and smarter.`,
     },
     {
         question: "How much does Supervea cost?",
-        answer: "You can start using Supervea for free , no credit card required. The Free Plan includes essential productivity and automation tools. Paid plans unlock additional features such as workflow analytics, deeper integrations, and premium support. Pricing is transparent, with no hidden costs or contracts. You can upgrade, pause, or cancel anytime with a single click. Most users recover their investment within weeks through saved hours and higher productivity.",
+        answer: "You can start using Supervea for free — no credit card required. The Free Plan includes essential productivity and automation tools. Paid plans unlock additional features such as workflow analytics, deeper integrations, and premium support. Pricing is transparent, with no hidden costs or contracts. You can upgrade, pause, or cancel anytime with a single click. Most users recover their investment within weeks through saved hours and higher productivity.",
     },
     {
         question: "How quickly can I see results after using Supervea?",
-        answer: "You’ll notice results almost immediately , typically within the first week of use. Supervea helps reduce email clutter, simplifies scheduling, and keeps your projects on track. Users report saving up to 5 hours per week and achieving up to 80% of their weekly goals more consistently. As Supervea learns from your workflow, it becomes more personalized and efficient. Over time, you’ll experience smoother operations, better focus, and less decision fatigue.",
+        answer: "You’ll notice results almost immediately — typically within the first week of use. Supervea helps reduce email clutter, simplifies scheduling, and keeps your projects on track. Users report saving up to 5 hours per week and achieving up to 80% of their weekly goals more consistently. As Supervea learns from your workflow, it becomes more personalized and efficient. Over time, you’ll experience smoother operations, better focus, and less decision fatigue.",
     },
     {
         question: "What happens if I stop using Supervea?",
