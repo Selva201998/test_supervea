@@ -19,7 +19,7 @@ export default function InsightsPage() {
   return (
     <div className="h-screen flex flex-col bg-gray-50">
       {/* Topbar */}
-      <div className="h-14 border-b bg-white flex items-center justify-between px-6">
+      <div className="h-14 border-b bg-white flex items-center justify-between px-4">
         <h1 className="font-semibold text-lg">Insights</h1>
 
         <button

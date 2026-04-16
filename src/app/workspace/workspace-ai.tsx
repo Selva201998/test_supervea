@@ -2,7 +2,7 @@
 
 export default function WorkspaceAI() {
   return (
-    <aside className="w-[360px] border-l bg-white flex flex-col">
+    <aside className="flex-[0_0_360px] border-l bg-white flex flex-col">
       {/* Header */}
       <div className="h-14 px-4 border-b flex items-center justify-between">
         <span className="font-medium">AI Assistant</span>

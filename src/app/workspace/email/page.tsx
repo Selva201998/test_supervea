@@ -1,46 +1,134 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import UIRenderer from "../components/ai/renderer/ui-renderer";
-import { UIBlock } from "../components/ai/schema";
 import AIComposer from "../components/ai/ai-composer";
+import EmailComposeCard from "../components/email/email-compose-card";
+import HistorySidebar from "../components/email/history-sidebar";
+
+type ComposeData = {
+  to: string;
+  cc?: string;
+  bcc?: string;
+  subject: string;
+  message: string;
+};
+
+type Draft = ComposeData & {
+  id: string;
+  createdAt: number;
+};
 
 export default function EmailPage() {
   const router = useRouter();
 
-  const [blocks, setBlocks] = useState<UIBlock[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [composeData, setComposeData] = useState<ComposeData>({
+    to: "",
+    cc: "",
+    bcc: "",
+    subject: "",
+    message: "",
+  });
 
-  async function handleSend(message: string) {
-    setLoading(true);
+  const [history, setHistory] = useState<Draft[]>([]);
 
+  /* =========================
+     LOAD HISTORY FROM STORAGE
+  ========================= */
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("emailHistory");
+
+      if (stored) {
+        setHistory(JSON.parse(stored));
+      }
+    } catch {
+      setHistory([]);
+    }
+  }, []);
+
+  /* =========================
+     SAVE DRAFT TO HISTORY
+  ========================= */
+
+  function saveDraft() {
+    if (!composeData.message) return;
+
+    const newDraft: Draft = {
+      ...composeData,
+      id: crypto.randomUUID(),
+      createdAt: Date.now(),
+    };
+
+    setHistory((prevHistory) => {
+      const updatedHistory = [newDraft, ...prevHistory].slice(0, 20);
+
+      localStorage.setItem("emailHistory", JSON.stringify(updatedHistory));
+
+      return updatedHistory;
+    });
+  }
+
+  /* =========================
+     LOAD DRAFT INTO EDITOR
+  ========================= */
+
+  function loadDraft(draft: Draft) {
+    setComposeData(draft);
+  }
+
+  /* =========================
+     AI EMAIL GENERATION
+  ========================= */
+
+  async function handleSend(prompt: string) {
     try {
       const res = await fetch("/api/ai/email", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({ message: prompt }),
       });
 
       const data = await res.json();
 
-      if (data?.block) {
-        setBlocks((prev) => [...prev, data.block]);
-      }
-    } catch (err) {
-      console.error("Email AI error:", err);
-    }
+      if (data?.block?.type === "email") {
+        const email = data.block.data;
 
-    setLoading(false);
+        const updated = {
+          to: email.to || "",
+          cc: email.cc || "",
+          bcc: email.bcc || "",
+          subject: email.subject || "",
+          message: email.body || "",
+        };
+
+        setComposeData(updated);
+
+        saveDraft(); // auto-save AI result
+      }
+    } catch (error) {
+      console.error("AI email generation failed:", error);
+    }
+  }
+
+  /* =========================
+     SEND EMAIL
+  ========================= */
+
+  function handleSendEmail() {
+    console.log("Sending email:", composeData);
+
+    saveDraft(); // save before sending
   }
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50">
-      {/* Topbar */}
-      <div className="h-14 border-b bg-white flex items-center justify-between px-6">
-        <h1 className="font-semibold text-lg">Email Assistant</h1>
+    <div className="h-screen flex flex-col">
+      {/* HEADER */}
+      <div className="h-14 border-b bg-white flex items-center justify-between px-4">
+        <h1 className="font-semibold text-lg">Email</h1>
 
         <button
           onClick={() => router.push("/workspace")}
@@ -50,53 +138,31 @@ export default function EmailPage() {
         </button>
       </div>
 
-      <div className="flex flex-1 overflow-hidden">
-        {/* Sidebar */}
-        <aside className="w-72 border-r bg-white p-4">
-          <div className="font-semibold text-sm mb-4">Email History</div>
-
-          <div className="space-y-2 text-sm">
-            <div className="p-2 bg-gray-100 rounded">Vacation request</div>
-
-            <div className="p-2 bg-gray-100 rounded">Follow-up email</div>
-
-            <div className="p-2 bg-gray-100 rounded">Meeting invitation</div>
-          </div>
+      {/* MAIN WORKSPACE */}
+      <div className="flex flex-1 min-h-0">
+        {/* LEFT HISTORY PANEL */}
+        <aside className="w-72 border-r bg-white shrink-0 flex flex-col">
+          <HistorySidebar setComposeData={setComposeData} />
         </aside>
 
-        {/* Main Section */}
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-6 space-y-8">
-            {/* Intro Card */}
-            {blocks.length === 0 && (
-              <div className="bg-white rounded-lg shadow-sm p-6">
-                <h2 className="font-semibold mb-2">Write Emails with AI</h2>
-
-                <p className="text-sm text-gray-600">
-                  Describe the email you want to write. The AI will generate a
-                  structured email you can edit and send.
-                </p>
-
-                <div className="mt-4 text-sm text-gray-500">
-                  Example prompts:
-                  <ul className="list-disc ml-6 mt-2 space-y-1">
-                    <li>
-                      Write a professional follow-up email after an interview
-                    </li>
-                    <li>Draft a vacation leave request to my manager</li>
-                    <li>Send a meeting invitation for next Monday</li>
-                  </ul>
-                </div>
-              </div>
-            )}
-
-            {/* AI Generated Blocks */}
-            {blocks.length > 0 && <UIRenderer blocks={blocks} />}
+        {/* RIGHT COMPOSE AREA */}
+        <main className="flex-1 flex flex-col bg-gray-50">
+          {/* EDITOR AREA */}
+          <div className="flex-1 overflow-y-auto px-6 py-8 flex justify-center items-start">
+            <div className="w-full max-w-2xl">
+              <EmailComposeCard
+                composeData={composeData}
+                setComposeData={setComposeData}
+                onSendEmail={handleSendEmail}
+              />
+            </div>
           </div>
 
-          {/* AI Composer */}
-          <AIComposer onSend={handleSend} />
-        </div>
+          {/* AI COMPOSER */}
+          <div className="bg-white px-6 py-4 shrink-0">
+            <AIComposer onSend={handleSend} />
+          </div>
+        </main>
       </div>
     </div>
   );

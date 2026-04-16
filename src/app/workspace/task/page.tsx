@@ -2,10 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import UIRenderer from "../components/ai/renderer/ui-renderer";
-import { UIBlock } from "../components/ai/schema";
-import AIComposer from "../components/ai/ai-composer";
-import { mutationRegistry } from "../lib/mutation-registry";
+import TaskHistorySidebar from "../components/task/task-history-sidebar";
 
 type Task = {
   id: string;
@@ -16,109 +13,84 @@ type Task = {
   time?: string;
 };
 
+type TaskForm = {
+  title: string;
+  priority: "low" | "medium" | "high";
+  date: string;
+  time: string;
+};
+
+const TASK_TEMPLATES: TaskForm[] = [
+  { title: "Weekly Planning", priority: "high", date: "", time: "" },
+  { title: "Prioritize Tasks", priority: "medium", date: "", time: "" },
+  { title: "Clean Backlog", priority: "low", date: "", time: "" },
+];
+
 export default function TasksPage() {
   const router = useRouter();
 
-  const [blocks, setBlocks] = useState<UIBlock[]>([]);
+  const [inputMode, setInputMode] = useState<"default" | "historyPreview">(
+    "default",
+  );
 
-  const [tasks, setTasks] = useState<Task[]>([
-    {
-      id: "1",
-      title: "Prepare weekly report",
-      completed: false,
-      priority: "medium",
-      date: "2026-03-02",
-      time: "10:00",
-    },
-  ]);
+  const [previousForm, setPreviousForm] = useState<TaskForm | null>(null);
 
+  const [taskForm, setTaskForm] = useState<TaskForm>({
+    title: "",
+    priority: "medium",
+    date: "",
+    time: "",
+  });
+
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [activeTab, setActiveTab] = useState<
     "today" | "upcoming" | "completed"
   >("today");
-
-  const [newTask, setNewTask] = useState("");
-  const [priority, setPriority] = useState<"low" | "medium" | "high">("medium");
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
 
   const today = new Date().toISOString().slice(0, 10);
 
   const filteredTasks = tasks.filter((task) => {
     if (activeTab === "completed") return task.completed;
+
     if (activeTab === "today")
       return (!task.date || task.date === today) && !task.completed;
+
     if (activeTab === "upcoming")
       return task.date && task.date > today && !task.completed;
+
     return true;
   });
 
-  const completedCount = tasks.filter((t) => t.completed).length;
-
   function addTask() {
-    if (!newTask.trim()) return;
+    if (!taskForm.title.trim()) return;
 
     setTasks((prev) => [
       ...prev,
       {
         id: crypto.randomUUID(),
-        title: newTask,
+        title: taskForm.title,
         completed: false,
-        priority,
-        date,
-        time,
+        priority: taskForm.priority,
+        date: taskForm.date,
+        time: taskForm.time,
       },
     ]);
-
-    setNewTask("");
-    setDate("");
-    setTime("");
-    setPriority("medium");
   }
 
-  function toggleTask(id: string) {
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task,
-      ),
-    );
+  function openHistoryTemplate(template: TaskForm) {
+    setPreviousForm(taskForm);
+    setTaskForm(template);
+    setInputMode("historyPreview");
   }
 
-  function deleteTask(id: string) {
-    setTasks((prev) => prev.filter((task) => task.id !== id));
-  }
-
-  function handleMutation(block: UIBlock) {
-    if (block.type !== "task_action") return;
-
-    const action = block.data.action;
-    const payload = block.data.payload;
-
-    const handler = mutationRegistry[action];
-
-    if (!handler) return;
-
-    handler(payload, { setTasks });
-  }
-
-  async function handleSend(message: string) {
-    const res = await fetch("/api/ai/tasks", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ message }),
-    });
-
-    const data = await res.json();
-
-    if (data?.block) {
-      setBlocks((prev) => [...prev, data.block]);
-    }
+  function restorePreviousForm() {
+    if (previousForm) setTaskForm(previousForm);
+    setInputMode("default");
   }
 
   return (
     <div className="h-screen flex flex-col bg-gray-50">
-      {/* Topbar */}
+      {/* HEADER */}
       <div className="h-14 border-b bg-white flex items-center justify-between px-6">
         <h1 className="font-semibold text-lg">Tasks</h1>
 
@@ -131,175 +103,222 @@ export default function TasksPage() {
       </div>
 
       <div className="flex flex-1 overflow-hidden">
-        {/* Sidebar */}
-        <aside className="w-72 border-r bg-white p-4">
-          <div className="font-semibold text-sm mb-4">Task History</div>
+        {/* SIDEBAR */}
+        <TaskHistorySidebar
+          templates={TASK_TEMPLATES}
+          onSelectTemplate={openHistoryTemplate}
+        />
 
-          <div className="space-y-2 text-sm">
-            <div className="p-2 bg-gray-100 rounded">Weekly Planning</div>
-            <div className="p-2 bg-gray-100 rounded">Prioritize Tasks</div>
-            <div className="p-2 bg-gray-100 rounded">Clean Backlog</div>
+        {/* MAIN WORKSPACE */}
+        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          {/* TABS */}
+          <div className="flex bg-gray-100 rounded-lg p-1">
+            {["today", "upcoming", "completed"].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab as any)}
+                className={`flex-1 py-2 text-sm rounded-md capitalize ${
+                  activeTab === tab ? "bg-black text-white" : "text-gray-600"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
           </div>
-        </aside>
 
-        {/* Main Section */}
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-6 space-y-8">
+          {/* AI Banner */}
+          <div className="bg-gray-100 rounded-md p-3 text-sm">
+            💡 AI suggests 3 focus tasks today.
+          </div>
+
+          {/* INPUT AREA SWITCH ONLY */}
+          {inputMode === "default" && (
+            <div className="grid grid-cols-5 gap-2">
+              <input
+                value={taskForm.title}
+                onChange={(e) =>
+                  setTaskForm({
+                    ...taskForm,
+                    title: e.target.value,
+                  })
+                }
+                placeholder="Task title"
+                className="border px-3 py-2 rounded-md text-sm col-span-2"
+              />
+
+              <input
+                type="date"
+                value={taskForm.date}
+                onChange={(e) =>
+                  setTaskForm({
+                    ...taskForm,
+                    date: e.target.value,
+                  })
+                }
+                className="border px-3 py-2 rounded-md text-sm"
+              />
+
+              <input
+                type="time"
+                value={taskForm.time}
+                onChange={(e) =>
+                  setTaskForm({
+                    ...taskForm,
+                    time: e.target.value,
+                  })
+                }
+                className="border px-3 py-2 rounded-md text-sm"
+              />
+
+              <select
+                value={taskForm.priority}
+                onChange={(e) =>
+                  setTaskForm({
+                    ...taskForm,
+                    priority: e.target.value as any,
+                  })
+                }
+                className="border px-3 py-2 rounded-md text-sm"
+              >
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+
+              <button
+                onClick={addTask}
+                className="w-40 bg-black text-white mt-4 px-2 py-2 rounded-md text-sm"
+              >
+                Add
+              </button>
+            </div>
+          )}
+
+          {inputMode === "historyPreview" && (
             <div className="bg-white rounded-lg shadow-sm p-6">
-              {/* Tabs */}
-              <div className="flex bg-gray-100 rounded-lg p-1 mb-4">
-                {["today", "upcoming", "completed"].map((tab) => (
+              <div className="text-lg font-semibold mb-4">{taskForm.title}</div>
+
+              <div className="space-y-2 text-gray-600 text-sm">
+                Priority: <b>{taskForm.priority}</b>
+                <br />
+                Date: {taskForm.date || "Not set"}
+                <br />
+                Time: {taskForm.time || "Not set"}
+              </div>
+
+              <button
+                onClick={restorePreviousForm}
+                className="mt-6 px-4 py-2 bg-black text-white rounded"
+              >
+                Back to Tasks
+              </button>
+            </div>
+          )}
+
+          {/* TASK TABLE ALWAYS VISIBLE */}
+          <div className="bg-white rounded-lg shadow-sm p-6">
+            {/* TASK TABLE */}
+            <div className="border rounded-md overflow-hidden">
+              {/* HEADER */}
+              <div className="grid grid-cols-6 text-xs font-semibold text-gray-500 border-b p-3 bg-gray-50">
+                <div></div>
+                <div>Task</div>
+                <div>Time</div>
+                <div>Date</div>
+                <div>Priority</div>
+                <div></div>
+              </div>
+
+              {filteredTasks.map((task) => (
+                <div
+                  key={task.id}
+                  className="grid grid-cols-6 items-center border-b p-3 text-sm hover:bg-gray-50"
+                >
+                  {/* COMPLETE TOGGLE */}
                   <button
-                    key={tab}
-                    onClick={() => setActiveTab(tab as any)}
-                    className={`flex-1 py-2 text-sm rounded-md capitalize ${
-                      activeTab === tab
-                        ? "bg-black text-white"
-                        : "text-gray-600"
+                    onClick={() =>
+                      setTasks((prev) =>
+                        prev.map((t) =>
+                          t.id === task.id
+                            ? { ...t, completed: !t.completed }
+                            : t,
+                        ),
+                      )
+                    }
+                    className={`w-5 h-5 rounded-full border ${
+                      task.completed
+                        ? "bg-black border-black"
+                        : "border-gray-400"
+                    }`}
+                  />
+
+                  {/* TASK TITLE */}
+                  <div
+                    className={`${
+                      task.completed ? "line-through text-gray-400" : ""
                     }`}
                   >
-                    {tab}
-                  </button>
-                ))}
-              </div>
+                    {task.title}
+                  </div>
 
-              {/* AI Banner */}
-              <div className="bg-gray-100 rounded-md p-3 text-sm mb-6">
-                💡 AI suggests 3 focus tasks today.
-              </div>
-
-              {/* Add Task */}
-              <div className="grid grid-cols-5 gap-2 mb-6">
-                <input
-                  value={newTask}
-                  onChange={(e) => setNewTask(e.target.value)}
-                  placeholder="Task title"
-                  className="border px-3 py-2 rounded-md text-sm col-span-2"
-                />
-
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="border px-3 py-2 rounded-md text-sm"
-                />
-
-                <input
-                  type="time"
-                  value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  className="border px-3 py-2 rounded-md text-sm"
-                />
-
-                <select
-                  value={priority}
-                  onChange={(e) => setPriority(e.target.value as any)}
-                  className="border px-3 py-2 rounded-md text-sm"
-                >
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
-                </select>
-
-                <button
-                  onClick={addTask}
-                  className="w-40 bg-black text-white mt-4 px-2 py-2 rounded-md text-sm"
-                >
-                  Add
-                </button>
-              </div>
-
-              {/* Task Table */}
-              <div className="border rounded-md overflow-hidden">
-                <div className="grid grid-cols-6 text-xs font-semibold text-gray-500 border-b p-3 bg-gray-50">
-                  <div></div>
-                  <div>Task</div>
-                  <div>Time</div>
-                  <div>Date</div>
-                  <div>Priority</div>
-                  <div></div>
-                </div>
-
-                {filteredTasks.map((task) => (
-                  <div
-                    key={task.id}
-                    className="grid grid-cols-6 items-center border-b p-3 text-sm hover:bg-gray-50"
-                  >
-                    <button
-                      onClick={() => toggleTask(task.id)}
-                      className={`w-5 h-5 rounded-full border ${
-                        task.completed
-                          ? "bg-black border-black"
-                          : "border-gray-400"
-                      }`}
-                    />
-
-                    <div
-                      className={`${
-                        task.completed ? "line-through text-gray-400" : ""
-                      }`}
-                    >
-                      {task.title}
-                    </div>
-
-                    <div className="text-gray-600">
-                      {task.time
-                        ? new Date(
-                            `1970-01-01T${task.time}`,
-                          ).toLocaleTimeString([], {
+                  {/* TIME */}
+                  <div className="text-gray-600">
+                    {task.time
+                      ? new Date(`1970-01-01T${task.time}`).toLocaleTimeString(
+                          [],
+                          {
                             hour: "numeric",
                             minute: "2-digit",
-                          })
-                        : "-"}
-                    </div>
-
-                    <div className="text-gray-600">{task.date || "-"}</div>
-
-                    <div>
-                      <span
-                        className={`px-2 py-1 text-xs rounded ${
-                          task.priority === "high"
-                            ? "bg-red-100 text-red-600"
-                            : task.priority === "medium"
-                              ? "bg-yellow-100 text-yellow-700"
-                              : "bg-green-100 text-green-600"
-                        }`}
-                      >
-                        {task.priority}
-                      </span>
-                    </div>
-
-                    <button
-                      onClick={() => deleteTask(task.id)}
-                      className="text-xs text-red-500"
-                    >
-                      Delete
-                    </button>
+                          },
+                        )
+                      : "-"}
                   </div>
-                ))}
 
-                {filteredTasks.length === 0 && (
-                  <div className="p-4 text-sm text-gray-400">No tasks.</div>
-                )}
-              </div>
+                  {/* DATE */}
+                  <div className="text-gray-600">{task.date || "-"}</div>
 
-              {/* Progress */}
-              <div className="mt-6 bg-gray-100 rounded-lg p-4 text-center">
-                <div className="text-sm text-gray-500">Progress Today</div>
-                <div className="text-lg font-semibold">
-                  {completedCount} out of {tasks.length} tasks done
+                  {/* PRIORITY */}
+                  <div>
+                    <span
+                      className={`px-2 py-1 text-xs rounded ${
+                        task.priority === "high"
+                          ? "bg-red-100 text-red-600"
+                          : task.priority === "medium"
+                            ? "bg-yellow-100 text-yellow-700"
+                            : "bg-green-100 text-green-600"
+                      }`}
+                    >
+                      {task.priority}
+                    </span>
+                  </div>
+
+                  {/* DELETE */}
+                  <button
+                    onClick={() =>
+                      setTasks((prev) => prev.filter((t) => t.id !== task.id))
+                    }
+                    className="text-xs text-red-500"
+                  >
+                    Delete
+                  </button>
                 </div>
-              </div>
-            </div>
+              ))}
 
-            {/* AI Blocks */}
-            {blocks.length > 0 && (
-              <UIRenderer blocks={blocks} onMutation={handleMutation} />
-            )}
+              {filteredTasks.length === 0 && (
+                <div className="p-4 text-sm text-gray-400">No tasks.</div>
+              )}
+            </div>
           </div>
 
-          {/* AI Composer */}
-          <AIComposer onSend={handleSend} />
+          {/* PROGRESS ALWAYS VISIBLE */}
+          <div className="mt-6 bg-gray-100 rounded-lg p-4 text-center">
+            <div className="text-sm text-gray-500">Progress Today</div>
+
+            <div className="text-lg font-semibold">
+              {tasks.filter((t) => t.completed).length} out of {tasks.length}{" "}
+              tasks done
+            </div>
+          </div>
         </div>
       </div>
     </div>
