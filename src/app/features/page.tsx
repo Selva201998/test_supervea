@@ -323,6 +323,7 @@ function FeatureCard({
     <Container animation="fadeUp" delay={delay}>
       <motion.div
         animate={{ opacity: 1, scale: 1 }}
+        className="h-full"
         initial={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: CARD_TRANSITION_DURATION }}
         whileHover={{ scale: 1.02 }}
@@ -330,7 +331,7 @@ function FeatureCard({
         <button
           type="button"
           onClick={() => onLearnMore(feature)}
-          className="group w-full text-left rounded-2xl border border-border/40 bg-card shadow-sm transition-all duration-200 hover:border-border hover:shadow-md hover:bg-muted/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary overflow-hidden"
+          className="group w-full h-full flex flex-col text-left rounded-2xl border border-border/40 bg-card shadow-sm transition-all duration-200 hover:border-border hover:shadow-md hover:bg-muted/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary overflow-hidden"
         >
           {/* TOP: Text content */}
           <div className="p-5 pb-4">
@@ -346,7 +347,7 @@ function FeatureCard({
           </div>
 
           {/* BOTTOM: Visual illustration area — v0 style */}
-          <div className="mx-4 mb-4 flex items-center justify-center rounded-xl border border-border/30 bg-muted/30 px-3 py-4 min-h-[80px]">
+          <div className="mx-4 mb-4 flex flex-1  items-center justify-center rounded-xl border border-border/30 bg-muted/30 px-3 py-4 min-h-[80px]">
             <FeatureVisual title={feature.title} />
           </div>
 
@@ -395,7 +396,7 @@ export default function Features() {
           </Container>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 pt-10 md:grid-cols-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 pt-10 md:grid-cols-4 lg:grid-cols-4 auto-rows-fr">
           {features.map((feature, index) => (
             <FeatureCard
               delay={DELAY_ONE + index * DELAY_TWO}
