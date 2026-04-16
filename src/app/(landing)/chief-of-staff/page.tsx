@@ -37,7 +37,7 @@ const BENEFITS = [
     icon: "BrainCircuit",
     title: "Second Brain for Context Switching",
     description:
-      "Acts as your second brain—preserving context and helping you switch seamlessly between initiatives.",
+      "Acts as your second brain—preserving context and helping you switch seamlessly between initiatives .",
   },
 ];
 
