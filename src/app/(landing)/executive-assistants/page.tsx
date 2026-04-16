@@ -48,7 +48,7 @@ const CONTENT = {
   title: "Amplify Your Strategic Impact",
   subtitle: "Your Strategic Edge, Powered by AI",
   description:
-    "Stop losing hours to scheduling, inbox triage and travel logistics. SuperVea handles the repeat work so you stay focused on what only you can do — building relationships, supporting leadership and driving real impact.",
+    "Stop losing hours to scheduling, inbox triage and travel logistics. Supervea handles the repeat work so you stay focused on what only you can do , building relationships, supporting leadership and driving real impact.",
 };
 const ExecutivesPage = () => {
   return (
