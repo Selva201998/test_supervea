@@ -43,10 +43,10 @@ const BENEFITS = [
 
 const CONTENT = {
   badgeTitle: "For Consultants",
-  title: "More Client Impact, Less Admin Weight.",
+  title: "More Client Impact, Less Admin Weight",
   subtitle: "Your AI analyst and coordinator, always on",
   description:
-    "Your value is your insight — not your inbox. SuperVea handles research, reporting and coordination across your client portfolio so you can stay focused on strategy, relationships and outcomes that actually grow your business.",
+    "Your value is your insight , not your inbox. Supervea handles research, reporting and coordination across your client portfolio so you can stay focused on strategy, relationships and outcomes that actually grow your business.",
 };
 
 const ConsultantsPage = () => {

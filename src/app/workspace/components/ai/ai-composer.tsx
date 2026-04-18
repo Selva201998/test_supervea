@@ -42,7 +42,7 @@ export default function AIComposer({
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Type your message..."
-          className="flex-1 resize-none bg-transparent outline-none text-sm"
+          className="flex-1 p-1 resize-none bg-transparent outline-none text-sm"
           rows={1}
         />
 

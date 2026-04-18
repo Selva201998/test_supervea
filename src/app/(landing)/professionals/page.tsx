@@ -46,7 +46,7 @@ const CONTENT = {
   title: "Stay On Top, Without Burning Out",
   subtitle: "Less chaos, More control, Every day",
   description:
-    "SuperVea keeps you organised, on schedule and ahead of your to-do list — without the overwhelm. Think of it as a smart digital teammate that handles the noise so you can focus on what actually matters.",
+    "Supervea keeps you organised, on schedule and ahead of your to-do list , without the overwhelm. Think of it as a smart digital teammate that handles the noise so you can focus on what actually matters.",
 };
 
 const ProfessionalsPage = () => {

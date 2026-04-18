@@ -111,7 +111,7 @@ export const COMPANY_LIST = [
 export const FEATURES_LIST = [
   {
     icon: ChatBubble,
-    title: "AI Chat Assistant",
+    title: "AI Workflow Assistant",
     description: "Intelligent daily support for everyone on your team.",
     href: "#features",
     iconClassName: "py-0.5 group-hover:text-[#3178C6]",

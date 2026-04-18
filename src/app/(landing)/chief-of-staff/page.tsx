@@ -37,7 +37,7 @@ const BENEFITS = [
     icon: "BrainCircuit",
     title: "Second Brain for Context Switching",
     description:
-      "Acts as your second brain—preserving context and helping you switch seamlessly between initiatives.",
+      "Acts as your second brain—preserving context and helping you switch seamlessly between initiatives .",
   },
 ];
 
@@ -46,7 +46,7 @@ const CONTENT = {
   title: "Lead Strategy, Not Operations",
   subtitle: "Strategy first, operations handled",
   description:
-    "You sit at the centre of every initiative, priority and decision. SuperVea handles the context-switching and coordination overhead — so you stay focused on alignment, execution and the work that moves the whole organisation forward.",
+    "You sit at the centre of every initiative, priority and decision. Supervea handles the context-switching and coordination overhead , so you stay focused on alignment, execution and the work that moves the whole organisation forward.",
 };
 
 const ChiefOfStaffPage = () => {

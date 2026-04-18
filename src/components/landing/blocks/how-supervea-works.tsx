@@ -19,10 +19,6 @@ import PageTitle from "@/components/common/page-title";
 
 const SwitchDuration = 6000;
 
-// ─────────────────────────────────────────────
-// SLIDE CONTENT COMPONENT
-// ─────────────────────────────────────────────
-
 const SlideContent = ({
   title,
   tagline,
@@ -41,21 +37,14 @@ const SlideContent = ({
   icon: React.ReactNode;
 }) => (
   <div className="flex flex-col gap-5">
-    {/* ── Icon + title badge ── */}
     <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium tracking-widest text-gray-400 uppercase shadow-sm">
       {icon}
       <span>{title}</span>
     </span>
-
-    {/* ── Large italic accent tagline ── */}
     <p className="font-serif text-2xl font-medium italic leading-snug tracking-tight text-black lg:text-3xl">
       "{tagline}"
     </p>
-
-    {/* ── Divider ── */}
     <div className="h-px w-10 bg-gray-300" />
-
-    {/* ── Body copy ── */}
     <div className="flex flex-col gap-3 text-sm leading-relaxed text-black">
       {lead && <p className="font-semibold text-black">{lead}</p>}
       {body && <p>{body}</p>}
@@ -70,8 +59,6 @@ const SlideContent = ({
         </ul>
       )}
     </div>
-
-    {/* ── Closing insight ── */}
     {closing && (
       <p className="border-l-2 border-gray-200 pl-4 text-sm font-medium leading-relaxed text-black">
         {closing}
@@ -80,23 +67,22 @@ const SlideContent = ({
   </div>
 );
 
-// ─── Slide data ───────────────────────────────
 const slides = [
   {
     title: "Connect",
     tagline: "Plug in once. Work smarter forever.",
     lead: "Connect Supervea to your tools in minutes.",
-    body: "Sign up and securely link your email, calendar, and apps — Google Workspace, Slack, Notion, Pipedrive, and more.",
+    body: "Sign up and securely link your email, calendar, and apps , Google Workspace, Slack, Notion, Pipedrive, and more.",
     bullets: [
       "No setup headaches or workflow disruption",
       "Instant context from day one",
       "Learns your meetings, priorities, and patterns",
     ],
     closing:
-      "Most users are fully connected and operational within 10 minutes — no IT support needed.",
+      "Most users are fully connected and operational within 10 minutes , no IT support needed.",
     img: "/assets/app-connect.png",
     icon: <Unplug size={14} />,
-    className: "object-top",
+    objectPosition: "top center",
   },
   {
     title: "Understands You",
@@ -109,14 +95,14 @@ const slides = [
     ],
     body: "It analyses emails, calendars, projects, and conversations continuously.",
     closing:
-      "This is where Supervea becomes your virtual executive assistant — not a generic AI.",
+      "This is where Supervea becomes your virtual executive assistant , not a generic AI.",
     img: "/assets/app-config.png",
     icon: <HeartHandshake size={14} />,
-    className: "object-top",
+    objectPosition: "top center",
   },
   {
     title: "Delegates",
-    tagline: "Just say what you need — it handles the rest.",
+    tagline: "Just say what you need , it handles the rest.",
     lead: "Ask naturally by voice or text.",
     bullets: [
       "Schedule this across time zones",
@@ -129,12 +115,12 @@ const slides = [
       "No forms. No switching apps. No micromanaging. Supervea handles execution across all your tools while keeping you in control.",
     img: "/assets/app-chat.png",
     icon: <UserCog size={14} />,
-    className: "object-top",
+    objectPosition: "top left",
   },
   {
     title: "Acts Fast",
     tagline: "Real actions, taken on your behalf.",
-    lead: "Supervea does the work for you — immediately.",
+    lead: "Supervea does the work for you , immediately.",
     bullets: [
       "Drafts and sends emails in your voice",
       "Resolves calendar conflicts and schedules meetings",
@@ -143,10 +129,10 @@ const slides = [
       "Coordinates meals, approvals, and follow-ups",
     ],
     closing:
-      "All actions respect your preferences, policies, and permissions — quietly removing admin friction in the background.",
+      "All actions respect your preferences, policies, and permissions , quietly removing admin friction in the background.",
     img: "/assets/app-task.png",
     icon: <Zap size={14} />,
-    className: "object-top-left",
+    objectPosition: "top center",
   },
   {
     title: "Guides",
@@ -159,10 +145,10 @@ const slides = [
       "Keeps you focused on what moves the needle",
     ],
     closing:
-      "You're never guessing what to do next — Supervea keeps your day aligned and intentional.",
+      "You're never guessing what to do next , Supervea keeps your day aligned and intentional.",
     img: "/assets/app-calendar.png",
     icon: <HandHelping size={14} />,
-    className: "object-top-left",
+    objectPosition: "top center",
   },
   {
     title: "Improves",
@@ -175,10 +161,10 @@ const slides = [
     ],
     body: "Reclaim up to 3+ hours per week and reduce admin overhead by up to 50%.",
     closing:
-      "The longer you use Supervea, the more precisely it fits the way you work — like a great assistant who already knows what you need.",
+      "The longer you use Supervea, the more precisely it fits the way you work , like a great assistant who already knows what you need.",
     img: "/assets/app-insights.png",
     icon: <ChartNoAxesCombined size={14} />,
-    className: "object-top-left",
+    objectPosition: "top center",
   },
   {
     title: "The Result",
@@ -191,16 +177,13 @@ const slides = [
       "Feel in control, even when things change",
     ],
     closing:
-      "No busywork. No overwhelm. Just a smarter way to work — with an AI executive assistant that truly understands you. Start free, no credit card required.",
+      "No busywork. No overwhelm. Just a smarter way to work , with an AI executive assistant that truly understands you. Start free, no credit card required.",
     img: "/assets/app-dashboard.png",
     icon: <Goal size={14} />,
-    className: "object-top",
+    objectPosition: "top center",
   },
 ];
 
-// ─────────────────────────────────────────────
-// INDICATORS
-// ─────────────────────────────────────────────
 const Indicators = ({
   textContentIndex,
   setTextContentIndex,
@@ -229,9 +212,6 @@ const Indicators = ({
   </div>
 );
 
-// ─────────────────────────────────────────────
-// SECTIONS
-// ─────────────────────────────────────────────
 const Sections = () => {
   const [idx, setIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -248,7 +228,6 @@ const Sections = () => {
   return (
     <section className="py-12 lg:py-20">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:items-start">
-        {/* ── Col 1: Phone mockup ── */}
         {/* ── Col 1: Refined Enterprise Phone Mockup ── */}
         <div className="flex w-full justify-center md:w-5/12 md:justify-end">
           <AnimatePresence mode="wait">
@@ -259,20 +238,15 @@ const Sections = () => {
               exit={{ opacity: 0, scale: 1.05 }}
               className="relative w-full max-w-[260px] rounded-[3rem] bg-neutral-900 p-2 shadow-[0_0_0_1px_rgba(0,0,0,0.1),0_20_50px_-12px_rgba(0,0,0,0.3)] ring-1 ring-white/10"
             >
-              {/* Internal Bezel/Screen Container */}
-              <div className="relative aspect-[9/19] overflow-hidden rounded-[2.5rem] bg-neutral-950 ring-1 ring-white/5">
+              <div className="relative aspect-[9/18] overflow-hidden rounded-[2.5rem] bg-neutral-950 ring-1 ring-white/5">
                 <Image
                   src={slide.img}
                   alt="App Screenshot"
                   fill
                   priority
-                  className={cn(
-                    "object-cover transition-all duration-700 ease-in-out",
-                    slide.className,
-                  )}
+                  className="object-cover transition-all duration-700 ease-in-out"
+                  style={{ objectPosition: slide.objectPosition }}
                 />
-
-                {/* Subtle Glass Reflection Overlay */}
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-white/5 to-transparent opacity-50" />
               </div>
             </motion.div>
@@ -315,9 +289,6 @@ const Sections = () => {
   );
 };
 
-// ─────────────────────────────────────────────
-// DEFAULT EXPORT
-// ─────────────────────────────────────────────
 export default function HowSuperveaWorks() {
   return (
     <MaxWidthWrapper className="relative border-r border-l py-6 lg:py-16">

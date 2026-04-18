@@ -50,27 +50,28 @@ export default function WorkspacePage() {
   }
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="h-screen flex flex-col">
       {/* Topbar */}
       <Topbar />
 
-      <div className="flex flex-1 overflow-hidden">
+      {/* Layout row */}
+      <div className="flex flex-1 min-h-0">
         {/* Sidebar */}
-        <aside className="w-64 border-r bg-white">
+        <aside className="w-64 border-r bg-white shrink-0">
           <Sidebar />
         </aside>
 
-        {/* Workspace */}
-        <main className="flex-1 flex flex-col bg-gray-50">
-          {/* Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-6">
-            <h1 className="text-2xl font-semibold mb-6">Workspace</h1>
-
+        {/* Main content */}
+        <main className="flex-1 min-w-0 flex flex-col bg-gray-50">
+          {/* Scroll area */}
+          <div className="flex-1 overflow-y-auto px-6 py-6">
             <WorkspaceContent />
           </div>
 
-          {/* Bottom Composer */}
-          <AIComposer onSend={handleSend} />
+          {/* Composer */}
+          <div className="border-t bg-white px-6 py-4">
+            <AIComposer onSend={handleSend} />
+          </div>
         </main>
       </div>
     </div>

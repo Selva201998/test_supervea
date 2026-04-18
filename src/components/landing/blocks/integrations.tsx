@@ -205,27 +205,125 @@ function DesktopOrbit({
       className="relative w-full flex items-center justify-center"
       style={{ height: radius * 2 + 120 }}
     >
-      {/* Center circle */}
+      {/* Center circle — Supervea hub */}
       <motion.div
         className="flex items-center z-50 justify-center"
         initial={{ opacity: 0, scale: 0.96 }}
         whileInView={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="flex h-48 w-48 flex-col items-center justify-center rounded-full bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-4 shadow-lg md:h-56 md:w-56 relative z-50">
-          <h3 className="mb-1 text-center font-bold text-base text-foreground md:text-lg">
-            Tools
-          </h3>
-          <p className="mb-3 text-center text-[10px] text-muted-foreground md:text-xs">
-            Connect your favorite tools to enhance your workflow.
-          </p>
-          <Button
-            onClick={() => router.push("/integration-details")}
-            size="xs"
-            type="button"
-          >
-            View More
-          </Button>
+        <div className="relative flex h-48 w-48 md:h-56 md:w-56 items-center justify-center z-50">
+          {/* Outer dashed ring — slow clockwise rotation */}
+          <motion.div
+            className="absolute inset-0 rounded-full"
+            style={{ border: "1px dashed rgba(0,0,0,0.18)" }}
+            animate={{ rotate: 360 }}
+            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+          />
+
+          {/* Inner counter-rotating dotted ring */}
+          <motion.div
+            className="absolute rounded-full"
+            style={{ inset: "18%", border: "0.75px dotted rgba(0,0,0,0.12)" }}
+            animate={{ rotate: -360 }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          />
+
+          {/* Glass disc */}
+          <div
+            className="absolute rounded-full bg-background/90 border border-border/25 shadow-inner"
+            style={{ inset: "22%" }}
+          />
+
+          {/* Content */}
+          <div className="relative z-10 flex flex-col items-center gap-2.5">
+            {/* Black orb */}
+            <div
+              className="relative flex items-center justify-center"
+              style={{ width: 64, height: 64 }}
+            >
+              {/* Subtle glow */}
+              <div
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(0,0,0,0.12) 0%, transparent 70%)",
+                  transform: "scale(1.4)",
+                }}
+              />
+              {/* Orb */}
+              <div
+                className="relative flex items-center justify-center rounded-full"
+                style={{
+                  width: 60,
+                  height: 60,
+                  background:
+                    "linear-gradient(145deg, #2C2C2C 0%, #111111 50%, #000000 100%)",
+                  boxShadow:
+                    "0 6px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12)",
+                }}
+              >
+                {/* S lettermark */}
+                <svg
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  style={{ width: 26, height: 26 }}
+                >
+                  <path
+                    d="M19 9.5C19 9.5 17 7 14 7C11 7 8.5 9 8.5 11.5C8.5 14 11 15.2 14 15.8C17 16.4 19.5 17.6 19.5 20.2C19.5 22.8 17 24.5 14 24.5C11 24.5 8.5 22.5 8.5 22.5"
+                    stroke="white"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            {/* Wordmark */}
+            <span
+              style={{
+                fontSize: 9,
+                fontWeight: 700,
+                letterSpacing: "0.22em",
+                color: "var(--color-text-secondary, #888)",
+                textTransform: "uppercase",
+              }}
+            >
+              Supervea
+            </span>
+
+            {/* View All pill */}
+            <button
+              type="button"
+              onClick={() => router.push("/integration-details")}
+              style={{
+                borderRadius: 999,
+                border: "0.75px solid rgba(0,0,0,0.25)",
+                background: "var(--color-background-primary, #fff)",
+                padding: "4px 16px",
+                fontSize: 11,
+                fontWeight: 600,
+                cursor: "pointer",
+                transition: "all 0.2s",
+                color: "var(--color-text-primary, #111)",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.background =
+                  "rgba(0,0,0,0.06)";
+                (e.currentTarget as HTMLButtonElement).style.borderColor =
+                  "rgba(0,0,0,0.4)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.background =
+                  "var(--color-background-primary, #fff)";
+                (e.currentTarget as HTMLButtonElement).style.borderColor =
+                  "rgba(0,0,0,0.25)";
+              }}
+            >
+              View All
+            </button>
+          </div>
         </div>
       </motion.div>
 

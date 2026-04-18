@@ -12,7 +12,7 @@ export default function Sidebar() {
     { label: "Tasks", href: "/workspace/task" },
     { label: "Email", href: "/workspace/email" },
     { label: "Insights", href: "/workspace/insights" },
-    { label: "Daily Report", href: "" },
+    { label: "Daily Report", href: "/workspace/briefing" },
     { label: "Wallet", href: "" },
   ];
 
