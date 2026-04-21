@@ -6,12 +6,16 @@ import AIComposer from "../components/ai/ai-composer";
 import EmailComposeCard from "../components/email/email-compose-card";
 import HistorySidebar from "../components/email/history-sidebar";
 
+type ResponseTimeline = "immediate" | "same_day" | "three_days" | "one_week";
+
 type ComposeData = {
   to: string;
   cc?: string;
   bcc?: string;
   subject: string;
   message: string;
+  attachments?: File[];
+  timeline: ResponseTimeline;
 };
 
 type Draft = ComposeData & {
@@ -28,6 +32,8 @@ export default function EmailPage() {
     bcc: "",
     subject: "",
     message: "",
+    attachments: [],
+    timeline: "same_day",
   });
 
   const [history, setHistory] = useState<Draft[]>([]);
@@ -98,6 +104,7 @@ export default function EmailPage() {
         const email = data.block.data;
 
         const updated = {
+          ...composeData,
           to: email.to || "",
           cc: email.cc || "",
           bcc: email.bcc || "",
@@ -118,10 +125,35 @@ export default function EmailPage() {
      SEND EMAIL
   ========================= */
 
-  function handleSendEmail() {
-    console.log("Sending email:", composeData);
+  async function handleSendEmail() {
+    try {
+      const formData = new FormData();
 
-    saveDraft(); // save before sending
+      formData.append("to", composeData.to);
+      formData.append("cc", composeData.cc || "");
+      formData.append("bcc", composeData.bcc || "");
+      formData.append("subject", composeData.subject);
+      formData.append("message", composeData.message);
+
+      composeData.attachments?.forEach((file) => {
+        formData.append("attachments", file);
+      });
+
+      const res = await fetch("/api/email/send", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!res.ok) {
+        throw new Error("Email send failed");
+      }
+
+      console.log("Email sent successfully");
+
+      saveDraft();
+    } catch (error) {
+      console.error("Send email error:", error);
+    }
   }
 
   return (
@@ -149,7 +181,7 @@ export default function EmailPage() {
         <main className="flex-1 flex flex-col bg-gray-50">
           {/* EDITOR AREA */}
           <div className="flex-1 overflow-y-auto px-6 py-8 flex justify-center items-start">
-            <div className="w-full max-w-2xl">
+            <div className="w-full max-w-5xl">
               <EmailComposeCard
                 composeData={composeData}
                 setComposeData={setComposeData}

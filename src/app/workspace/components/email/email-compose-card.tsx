@@ -1,6 +1,26 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import Underline from "@tiptap/extension-underline";
+import { TextStyle } from "@tiptap/extension-text-style";
+import TextAlign from "@tiptap/extension-text-align";
+import { Color } from "@tiptap/extension-color";
+import { FontFamily } from "@tiptap/extension-font-family";
+import { Extension } from "@tiptap/core";
+import Link from "@tiptap/extension-link";
+import { Button } from "@/components/ui/button";
+
+import {
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  List,
+  ListOrdered,
+  Undo2,
+  Redo2,
+} from "lucide-react";
 
 type ComposeData = {
   to: string;
@@ -8,6 +28,7 @@ type ComposeData = {
   bcc?: string;
   subject: string;
   message: string;
+  attachments?: File[];
 };
 
 type RewriteType = "shorter" | "formal" | "grammar";
@@ -23,14 +44,142 @@ export default function EmailComposeCard({
   setComposeData,
   onSendEmail,
 }: Props) {
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-
   const [showCc, setShowCc] = useState(false);
   const [showBcc, setShowBcc] = useState(false);
   const [loadingRewrite, setLoadingRewrite] = useState(false);
 
+  const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
+
   /* =========================
-     REWRITE MESSAGE FUNCTION
+     FORMAT FILE SIZE
+  ========================= */
+
+  function formatFileSize(bytes: number) {
+    if (bytes < 1024) return `${bytes} B`;
+
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  /* =========================
+     TIPTAP EDITOR
+  ========================= */
+
+  const FontSize = Extension.create({
+    name: "fontSize",
+
+    addGlobalAttributes() {
+      return [
+        {
+          types: ["textStyle"],
+          attributes: {
+            fontSize: {
+              default: null,
+              parseHTML: (element) => element.style.fontSize || null,
+
+              renderHTML: (attributes) => {
+                if (!attributes.fontSize) return {};
+
+                return {
+                  style: `font-size: ${attributes.fontSize}`,
+                };
+              },
+            },
+          },
+        },
+      ];
+    },
+  });
+
+  const editor = useEditor({
+    extensions: [
+      StarterKit.configure({
+        bulletList: true,
+        orderedList: true,
+        listItem: true,
+      }),
+      Underline,
+      TextStyle,
+      Color,
+      FontFamily,
+      FontSize,
+      TextAlign.configure({
+        types: ["heading", "paragraph"],
+      }),
+      Link.configure({
+        openOnClick: false,
+      }),
+    ],
+
+    content: composeData.message,
+
+    immediatelyRender: false,
+
+    onUpdate({ editor }) {
+      setComposeData((prev) => ({
+        ...prev,
+        message: editor.getHTML(),
+      }));
+    },
+  });
+
+  /* =========================
+     SYNC EDITOR AFTER AI REWRITE
+  ========================= */
+
+  useEffect(() => {
+    if (editor && editor.getHTML() !== composeData.message) {
+      editor.commands.setContent(composeData.message);
+    }
+  }, [composeData.message, editor]);
+
+  /* =========================
+     ATTACHMENT UPLOAD
+  ========================= */
+
+  function handleAttachmentUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files || []);
+
+    const validFiles = files.filter((file) => {
+      if (file.size > MAX_FILE_SIZE) {
+        alert(`${file.name} exceeds 10MB limit`);
+        return false;
+      }
+
+      const alreadyExists = composeData.attachments?.some(
+        (f) => f.name === file.name,
+      );
+
+      if (alreadyExists) {
+        alert(`${file.name} already attached`);
+        return false;
+      }
+
+      return true;
+    });
+
+    setComposeData((prev) => ({
+      ...prev,
+      attachments: [...(prev.attachments || []), ...validFiles],
+    }));
+
+    e.target.value = "";
+  }
+
+  /* =========================
+     REMOVE ATTACHMENT
+  ========================= */
+
+  function removeAttachment(index: number) {
+    setComposeData((prev) => ({
+      ...prev,
+      attachments: prev.attachments?.filter((_, i) => i !== index) || [],
+    }));
+  }
+
+  /* =========================
+     AI REWRITE MESSAGE
   ========================= */
 
   async function rewriteMessage(type: RewriteType) {
@@ -52,10 +201,10 @@ export default function EmailComposeCard({
 
       const data = await res.json();
 
-      setComposeData({
-        ...composeData,
+      setComposeData((prev) => ({
+        ...prev,
         message: data.message,
-      });
+      }));
     } catch (error) {
       console.error("Rewrite failed:", error);
     } finally {
@@ -64,23 +213,26 @@ export default function EmailComposeCard({
   }
 
   return (
-    <div className="w-full max-w-2xl bg-white rounded-xl shadow-sm border">
+    <div className="w-full max-w-5xl bg-white rounded-xl shadow-sm border">
       {/* HEADER */}
+
       <div className="px-6 py-4 border-b font-semibold">Compose Email</div>
 
       {/* CONTENT */}
+
       <div className="px-6 py-5 space-y-4">
         {/* TO FIELD */}
+
         <div className="flex items-center gap-3">
           <label className="text-sm w-16 text-gray-500">To</label>
 
           <input
             value={composeData.to}
             onChange={(e) =>
-              setComposeData({
-                ...composeData,
+              setComposeData((prev) => ({
+                ...prev,
                 to: e.target.value,
-              })
+              }))
             }
             placeholder="recipient@example.com"
             className="flex-1 border rounded-md px-3 py-2 text-sm"
@@ -104,6 +256,7 @@ export default function EmailComposeCard({
         </div>
 
         {/* CC */}
+
         {showCc && (
           <div className="flex items-center gap-3">
             <label className="text-sm w-16 text-gray-500">Cc</label>
@@ -111,10 +264,10 @@ export default function EmailComposeCard({
             <input
               value={composeData.cc || ""}
               onChange={(e) =>
-                setComposeData({
-                  ...composeData,
+                setComposeData((prev) => ({
+                  ...prev,
                   cc: e.target.value,
-                })
+                }))
               }
               placeholder="cc@example.com"
               className="flex-1 border rounded-md px-3 py-2 text-sm"
@@ -123,6 +276,7 @@ export default function EmailComposeCard({
         )}
 
         {/* BCC */}
+
         {showBcc && (
           <div className="flex items-center gap-3">
             <label className="text-sm w-16 text-gray-500">Bcc</label>
@@ -130,10 +284,10 @@ export default function EmailComposeCard({
             <input
               value={composeData.bcc || ""}
               onChange={(e) =>
-                setComposeData({
-                  ...composeData,
+                setComposeData((prev) => ({
+                  ...prev,
                   bcc: e.target.value,
-                })
+                }))
               }
               placeholder="bcc@example.com"
               className="flex-1 border rounded-md px-3 py-2 text-sm"
@@ -142,37 +296,217 @@ export default function EmailComposeCard({
         )}
 
         {/* SUBJECT */}
+
         <div className="flex items-center gap-3">
           <label className="text-sm w-16 text-gray-500">Subject</label>
 
           <input
             value={composeData.subject}
             onChange={(e) =>
-              setComposeData({
-                ...composeData,
+              setComposeData((prev) => ({
+                ...prev,
                 subject: e.target.value,
-              })
+              }))
             }
             placeholder="Vacation request"
             className="flex-1 border rounded-md px-3 py-2 text-sm"
           />
         </div>
 
-        {/* MESSAGE */}
-        <textarea
-          rows={8}
-          value={composeData.message}
-          onChange={(e) =>
-            setComposeData({
-              ...composeData,
-              message: e.target.value,
-            })
-          }
-          placeholder="Write your message..."
-          className="w-full border rounded-md px-3 py-3 text-sm resize-none"
+        {/* RESPONSE TIMELINE */}
+
+        <div className="flex items-center gap-3">
+          <label className="text-sm w-16 text-gray-500">Reply by</label>
+
+          <select
+            value={composeData.timeline}
+            onChange={(e) =>
+              setComposeData((prev) => ({
+                ...prev,
+                timeline: e.target.value as any,
+              }))
+            }
+            className="border rounded-md px-3 py-2 text-sm"
+          >
+            <option value="immediate">Immediate</option>
+
+            <option value="same_day">Same day</option>
+
+            <option value="three_days">Within 3 days</option>
+
+            <option value="one_week">Within 1 week</option>
+          </select>
+        </div>
+
+        {/* TOOLBAR */}
+
+        {/* EDITOR */}
+
+        <EditorContent
+          editor={editor}
+          className="border rounded-md px-3 py-3 text-sm min-h-[200px] focus:outline-none [&_.ProseMirror]:outline-none"
         />
 
+        <div className="flex flex-wrap items-center gap-2 border rounded-md p-2">
+          <button
+            disabled={!editor?.can().undo()}
+            onClick={() => editor?.chain().focus().undo().run()}
+            className="p-2 rounded hover:bg-gray-100 disabled:opacity-40"
+          >
+            <Undo2 size={16} />
+          </button>
+
+          <button
+            disabled={!editor?.can().redo()}
+            onClick={() => editor?.chain().focus().redo().run()}
+            className="p-2 rounded hover:bg-gray-100 disabled:opacity-40"
+          >
+            <Redo2 size={16} />
+          </button>
+
+          {/* FONT FAMILY */}
+
+          <select
+            onChange={(e) =>
+              editor?.chain().focus().setFontFamily(e.target.value).run()
+            }
+            className="border rounded px-2 py-1 text-sm"
+          >
+            <option value="">Fonts</option>
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Courier New">Courier</option>
+            <option value="Times New Roman">Times</option>
+          </select>
+
+          {/* FONT SIZE */}
+
+          <select
+            onChange={(e) =>
+              editor
+                ?.chain()
+                .focus()
+                .setMark("textStyle", {
+                  fontSize: e.target.value,
+                })
+                .run()
+            }
+            className="border rounded px-2 py-1 text-sm"
+          >
+            <option value="">Sizes</option>
+            <option value="12px">Small</option>
+            <option value="16px">Normal</option>
+            <option value="20px">Large</option>
+            <option value="28px">Extra Large</option>
+          </select>
+
+          {/* TEXT COLOR */}
+
+          <input
+            type="color"
+            onChange={(e) =>
+              editor?.chain().focus().setColor(e.target.value).run()
+            }
+            className="w-8 h-8 border rounded cursor-pointer"
+          />
+
+          {/* BOLD */}
+
+          <button
+            onClick={() => editor?.chain().focus().toggleBold().run()}
+            className="px-2 font-bold"
+          >
+            B
+          </button>
+
+          {/* ITALIC */}
+
+          <button
+            onClick={() => editor?.chain().focus().toggleItalic().run()}
+            className="px-2 italic"
+          >
+            I
+          </button>
+
+          {/* UNDERLINE */}
+
+          <button
+            onClick={() => editor?.chain().focus().toggleUnderline().run()}
+            className="px-2 underline"
+          >
+            U
+          </button>
+
+          <button
+            onClick={() => editor?.chain().focus().setTextAlign("left").run()}
+          >
+            <AlignLeft size={16} />
+          </button>
+
+          <button
+            onClick={() => editor?.chain().focus().setTextAlign("center").run()}
+          >
+            <AlignCenter size={16} />
+          </button>
+
+          <button
+            onClick={() => editor?.chain().focus().setTextAlign("right").run()}
+          >
+            <AlignRight size={16} />
+          </button>
+
+          <button
+            onClick={() => editor?.chain().focus().toggleBulletList().run()}
+            className="px-2 hover:bg-gray-100 rounded"
+          >
+            • List
+          </button>
+
+          <button
+            onClick={() => editor?.chain().focus().toggleOrderedList().run()}
+            className="px-2 hover:bg-gray-100 rounded"
+          >
+            1. List
+          </button>
+          <button
+            onClick={() => editor?.chain().focus().unsetAllMarks().run()}
+            className="px-2 hover:bg-gray-100 rounded"
+          >
+            Tx
+          </button>
+
+          {/* ATTACHMENTS */}
+
+          <div className="space-y-2">
+            <div className="flex items-center">
+              <label className="cursor-pointer flex items-center gap-1 text-gray-600 hover:text-black">
+                📎
+                <span className="text-xs">Attach</span>
+                <input
+                  type="file"
+                  multiple
+                  hidden
+                  onChange={handleAttachmentUpload}
+                />
+              </label>
+              <button
+                onClick={() => {
+                  const url = prompt("Enter URL");
+
+                  if (!url) return;
+
+                  editor?.chain().focus().setLink({ href: url }).run();
+                }}
+                className="px-2 rounded text-gray-600 hover:text-black"
+              >
+                🔗 <span className="text-xs">Insert Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* AI REWRITE BUTTONS */}
+
         <div className="flex gap-2 flex-wrap pt-2">
           <button
             onClick={() => rewriteMessage("shorter")}
@@ -196,13 +530,9 @@ export default function EmailComposeCard({
           </button>
         </div>
 
-        {/* SEND BUTTON */}
-        <button
-          onClick={onSendEmail}
-          className="w-full bg-black text-white py-3 rounded-md text-sm hover:bg-gray-800 mt-2"
-        >
-          Send Email
-        </button>
+        <div className="flex items-center justify-center pt-3">
+          <Button onClick={onSendEmail}>Send Email</Button>
+        </div>
       </div>
     </div>
   );
