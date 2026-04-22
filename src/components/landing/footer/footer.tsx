@@ -31,7 +31,7 @@ const footerSections = [
   {
     title: "Features",
     links: [
-      { name: "AI Assistant", href: "/" },
+      { name: "AI Workflow Assistant", href: "/" },
       { name: "Smart Task Management", href: "/features" },
       { name: "Strategic Insights", href: "/features" },
       { name: "Travel Planning", href: "/features" },

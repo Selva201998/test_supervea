@@ -120,6 +120,7 @@ export default function HeroSection() {
               onClick={openSignup}
               size="lg"
               className="relative h-11 rounded-[11px] bg-neutral-900 px-8 text-sm font-medium text-white ring-1 ring-inset ring-white/10 hover:bg-neutral-800 hover:text-white"
+              disabled
             >
               Get Started
             </Button>

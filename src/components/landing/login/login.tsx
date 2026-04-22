@@ -233,14 +233,7 @@ const Login = () => {
 
             <div className="flex text-sm mt-1">
               <p>Don't have an account? &nbsp;</p>{" "}
-              <Link
-                className="text-gray-600 hover:underline"
-                onClick={openSignup}
-                href="#"
-              >
-                {" "}
-                Sign Up
-              </Link>
+              <span className="text-gray-400 cursor-not-allowed"> Sign Up</span>
             </div>
 
             <button
