@@ -38,6 +38,7 @@ const HeaderMobile = () => {
             href={""}
             onClick={openLogin}
             variant="secondary"
+            disabled
           >
             Log in
           </AuthButton>
@@ -47,6 +48,7 @@ const HeaderMobile = () => {
             href={""}
             onClick={openSignup}
             variant="default"
+            disabled
           >
             Sign Up
           </AuthButton>
@@ -244,8 +246,28 @@ const ChildItem = ({
 export function AuthButton({
   className,
   variant,
+  disabled,
+  onClick,
   ...rest
-}: ComponentProps<typeof Link> & { variant: ButtonVariant }) {
+}: ComponentProps<typeof Link> & {
+  variant: ButtonVariant;
+  disabled?: boolean;
+  onClick?: () => void;
+}) {
+  if (disabled) {
+    return (
+      <span
+        className={cn(
+          "flex h-8 w-fit items-center whitespace-nowrap rounded-lg border px-2 text-[0.8125rem] opacity-50 cursor-not-allowed",
+          buttonVariants({ variant }),
+          className,
+        )}
+      >
+        {rest.children}
+      </span>
+    );
+  }
+
   return (
     <Link
       {...rest}

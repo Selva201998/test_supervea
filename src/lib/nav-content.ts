@@ -30,7 +30,7 @@ export const PLATFORM_LIST = [
         icon: Briefcase,
         iconClassName:
             "py-0.5 [&_.snake]:transition-colors group-hover:[&_.snake1]:text-[#3776ab] group-hover:[&_.snake2]:text-[#ffd343]",
-        title: "For Fractional Executives",
+        title: "For Executives",
         description: "Drive strategy and results without the full-time overhead.",
         href: "/entrepreneurs",
     },

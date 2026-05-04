@@ -76,10 +76,22 @@ export default function AppShowcase(): React.JSX.Element {
   const currentSlide: Slide = slides[activeTab];
 
   return (
-    /* Removed py-24 and bg-white; reduced max-w and spacing */
     <section className="relative w-full py-10 flex flex-col items-center justify-center overflow-hidden bg-transparent">
+      <div className="hidden" aria-hidden="true">
+        {slides.map((slide) => (
+          <Image
+            key={slide.id}
+            src={slide.image}
+            alt=""
+            width={210}
+            height={450}
+            priority
+          />
+        ))}
+      </div>
+
       <div className="container mx-auto flex flex-col md:flex-row items-center justify-center gap-8 relative z-10 max-w-4xl px-4">
-        {/* LEFT SIDE: Reduced text sizes */}
+        {/* LEFT SIDE: unchanged */}
         <div className="flex-1 text-center md:text-left space-y-6 max-w-xs">
           <div className="h-[100px] relative">
             <AnimatePresence mode="wait">
@@ -101,7 +113,7 @@ export default function AppShowcase(): React.JSX.Element {
             </AnimatePresence>
           </div>
 
-          {/* PROGRESS BAR */}
+          {/* PROGRESS BAR: unchanged */}
           <div className="w-full bg-black/5 h-1 rounded-full overflow-hidden relative">
             <motion.div
               key={`progress-${activeTab}`}
@@ -112,19 +124,21 @@ export default function AppShowcase(): React.JSX.Element {
             />
           </div>
 
-          {/* NAVIGATION DOTS */}
+          {/* NAVIGATION DOTS: unchanged */}
           <div className="flex gap-1.5 justify-center md:justify-start">
             {slides.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setActiveTab(idx)}
-                className={`w-1.5 h-1.5 rounded-full transition-colors ${idx === activeTab ? "bg-black" : "bg-black/10"}`}
+                className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                  idx === activeTab ? "bg-black" : "bg-black/10"
+                }`}
               />
             ))}
           </div>
         </div>
 
-        {/* RIGHT SIDE: Reduced phone scale (w-52 h-[450px]) */}
+        {/* RIGHT SIDE: Phone mockup */}
         <div className="relative flex-shrink-0 scale-90 md:scale-100">
           <div className="relative w-[210px] h-[450px] rounded-[2.2rem] overflow-hidden shadow-xl ring-1 ring-black/5 bg-black">
             <AnimatePresence mode="popLayout" initial={false}>
@@ -142,7 +156,6 @@ export default function AppShowcase(): React.JSX.Element {
                   fill
                   className="object-cover"
                   sizes="210px"
-                  priority
                 />
               </motion.div>
             </AnimatePresence>
@@ -155,6 +168,7 @@ export default function AppShowcase(): React.JSX.Element {
   );
 }
 
+// SwipeHandIndicator: completely unchanged
 function SwipeHandIndicator(): React.JSX.Element {
   return (
     <motion.div

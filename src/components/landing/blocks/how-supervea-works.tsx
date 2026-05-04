@@ -80,7 +80,7 @@ const slides = [
     ],
     closing:
       "Most users are fully connected and operational within 10 minutes , no IT support needed.",
-    img: "/assets/app-connect.png",
+    img: "/assets/app-connect-light.png",
     icon: <Unplug size={14} />,
     objectPosition: "top center",
   },
@@ -96,7 +96,7 @@ const slides = [
     body: "It analyses emails, calendars, projects, and conversations continuously.",
     closing:
       "This is where Supervea becomes your virtual executive assistant , not a generic AI.",
-    img: "/assets/app-config.png",
+    img: "/assets/app-config-light.png",
     icon: <HeartHandshake size={14} />,
     objectPosition: "top center",
   },
@@ -113,7 +113,7 @@ const slides = [
     ],
     closing:
       "No forms. No switching apps. No micromanaging. Supervea handles execution across all your tools while keeping you in control.",
-    img: "/assets/app-chat.png",
+    img: "/assets/app-chat-light.png",
     icon: <UserCog size={14} />,
     objectPosition: "top left",
   },
@@ -130,7 +130,7 @@ const slides = [
     ],
     closing:
       "All actions respect your preferences, policies, and permissions , quietly removing admin friction in the background.",
-    img: "/assets/app-task.png",
+    img: "/assets/app-task-light.png",
     icon: <Zap size={14} />,
     objectPosition: "top center",
   },
@@ -146,7 +146,7 @@ const slides = [
     ],
     closing:
       "You're never guessing what to do next , Supervea keeps your day aligned and intentional.",
-    img: "/assets/app-calendar.png",
+    img: "/assets/app-calender-light.png",
     icon: <HandHelping size={14} />,
     objectPosition: "top center",
   },
@@ -162,7 +162,7 @@ const slides = [
     body: "Reclaim up to 3+ hours per week and reduce admin overhead by up to 50%.",
     closing:
       "The longer you use Supervea, the more precisely it fits the way you work , like a great assistant who already knows what you need.",
-    img: "/assets/app-insights.png",
+    img: "/assets/app-insight-light.png",
     icon: <ChartNoAxesCombined size={14} />,
     objectPosition: "top center",
   },
@@ -228,8 +228,22 @@ const Sections = () => {
   return (
     <section className="py-12 lg:py-20">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:items-start">
-        {/* ── Col 1: Refined Enterprise Phone Mockup ── */}
+        {/* ── Col 1: Phone Mockup ── */}
         <div className="flex w-full justify-center md:w-5/12 md:justify-end">
+          {/* CHANGE 1: Preload all images to avoid black flash on first slide mount */}
+          <div className="hidden" aria-hidden="true">
+            {slides.map((slide) => (
+              <Image
+                key={slide.img}
+                src={slide.img}
+                alt=""
+                width={260}
+                height={520}
+                priority
+              />
+            ))}
+          </div>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={idx}
@@ -238,13 +252,15 @@ const Sections = () => {
               exit={{ opacity: 0, scale: 1.05 }}
               className="relative w-full max-w-[260px] rounded-[3rem] bg-neutral-900 p-2 shadow-[0_0_0_1px_rgba(0,0,0,0.1),0_20_50px_-12px_rgba(0,0,0,0.3)] ring-1 ring-white/10"
             >
-              <div className="relative aspect-[9/18] overflow-hidden rounded-[2.5rem] bg-neutral-950 ring-1 ring-white/5">
+              {/* CHANGE 2: bg-neutral-950 → bg-white so no black bleeds through before image loads */}
+              <div className="relative aspect-[9/18] overflow-hidden rounded-[2.5rem] bg-white ring-1 ring-white/5">
+                {/* CHANGE 3: removed priority (handled by preloader above) */}
+                {/* CHANGE 4: object-cover → object-contain so image is never cropped */}
                 <Image
                   src={slide.img}
                   alt="App Screenshot"
                   fill
-                  priority
-                  className="object-cover transition-all duration-700 ease-in-out"
+                  className="object-contain transition-all duration-700 ease-in-out"
                   style={{ objectPosition: slide.objectPosition }}
                 />
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-white/5 to-transparent opacity-50" />

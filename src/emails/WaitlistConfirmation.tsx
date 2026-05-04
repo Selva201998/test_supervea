@@ -17,7 +17,7 @@ interface WaitlistConfirmationProps {
   name: string;
   signUpUrl: string;
 }
-
+const isDisabled = true;
 export const WaitlistConfirmation: React.FC<WaitlistConfirmationProps> = ({
   name,
   signUpUrl,
@@ -59,12 +59,22 @@ export const WaitlistConfirmation: React.FC<WaitlistConfirmationProps> = ({
                   Sign-Up to activate your Supervea account.
                 </Text>
 
-                <Button
-                  className="bg-black rounded-[5px] text-white text-[14px] font-semibold no-underline text-center px-[25px] py-[12px] inline-block mb-[24px]"
-                  href={signUpUrl}
-                >
-                  Sign Up
-                </Button>
+                {isDisabled ? (
+                  <span
+                    className="rounded-[5px] text-[14px] font-semibold text-center px-[25px] py-[12px] inline-block mb-[24px] cursor-not-allowed select-none bg-neutral-200 text-neutral-400"
+                    aria-disabled="true"
+                    title="Coming soon"
+                  >
+                    Sign Up
+                  </span>
+                ) : (
+                  <Button
+                    className="bg-black rounded-[5px] text-white text-[14px] font-semibold no-underline text-center px-[25px] py-[12px] inline-block mb-[24px]"
+                    href={signUpUrl}
+                  >
+                    Sign Up
+                  </Button>
+                )}
 
                 <Text className="text-[14px] leading-[1.6] text-gray-600 m-0 mb-[16px]">
                   Even while you're on the waitlist, creating your account puts

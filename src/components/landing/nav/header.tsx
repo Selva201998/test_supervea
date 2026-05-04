@@ -78,6 +78,7 @@ export const Header = () => {
   const scrolled = useScroll(HEADER_HEIGHT);
   const { openLogin } = useLoginModal();
   const { openSignup } = useLoginModal();
+  const authDisabled = true;
 
   return (
     <div className="sticky top-0 z-10">
@@ -190,21 +191,42 @@ export const Header = () => {
                       "flex w-full flex-col space-y-3 transition-all duration-500 ease-out sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit",
                     )}
                   >
-                    <Button
-                      asChild
-                      onClick={openLogin}
-                      size="sm"
-                      variant="outline"
-                    >
-                      <Link href="#">
-                        <span>Login</span>
-                      </Link>
-                    </Button>
-                    <Button asChild onClick={openSignup} size="sm">
-                      <Link href="#">
-                        <span>Sign Up</span>
-                      </Link>
-                    </Button>
+                    {authDisabled ? (
+                      <>
+                        <span
+                          className={navItemDisabledClassName}
+                          title="Coming soon"
+                          aria-disabled="true"
+                        >
+                          Login
+                        </span>
+                        <span
+                          className={navItemDisabledClassName}
+                          title="Coming soon"
+                          aria-disabled="true"
+                        >
+                          Sign Up
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <Button
+                          asChild
+                          onClick={openLogin}
+                          size="sm"
+                          variant="outline"
+                        >
+                          <Link href="#">
+                            <span>Login</span>
+                          </Link>
+                        </Button>
+                        <Button asChild onClick={openSignup} size="sm">
+                          <Link href="#">
+                            <span>Sign Up</span>
+                          </Link>
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
