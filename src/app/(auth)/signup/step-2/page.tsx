@@ -1,4 +1,3 @@
-// app/(auth)/signup/step-2/page.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -73,43 +72,60 @@ const groupedOptions = [
 
 export default function Step2Page() {
   const router = useRouter();
+
   const tone = useSignupStore((s) => s.tone);
   const connectedTools = useSignupStore((s) => s.connectedTools);
+
   const setField = useSignupStore((s) => s.setField);
   const toggleTool = useSignupStore((s) => s.toggleTool);
+
   const value = useSignupStore((s) => s.connectedOptionalTools);
   const setValue = useSignupStore((s) => s.setConnectedOptionalTools);
-  const [errors, setErrors] = useState<{ tone?: string }>({});
+
+  const [errors, setErrors] = useState<{
+    tone?: string;
+  }>({});
 
   const validateAndContinue = () => {
     const err: typeof errors = {};
+
     if (!tone) err.tone = "Choose a communication tone";
+
     setErrors(err);
+
     if (Object.keys(err).length === 0) {
       router.push("/signup/step-3");
     }
   };
 
   return (
-    <MaxWidthWrapper className="mb-10 flex w-full items-center justify-center p-4">
-      <section className="w-full bg-white rounded-2xl px-8 py-10 shadow">
-        <div className="mb-4">
-          <h1 className="mx-auto text-balance font-medium text-2xl">
+    <MaxWidthWrapper className="mb-10 flex w-full items-center justify-center p-3 sm:p-4">
+      <section className="w-full max-w-4xl bg-white rounded-2xl px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-10 shadow overflow-hidden">
+        {/* Header */}
+        <div className="mb-6">
+          <h1 className="text-2xl sm:text-3xl font-medium break-words">
             Set Your Preferences
           </h1>
-          <p className="text-md text-gray-600 mt-2">
+
+          <p className="text-sm sm:text-md text-gray-600 mt-2 break-words">
             Define how you prefer to interact with your executive assistant.
           </p>
         </div>
 
-        <div className="mb-6 w-64">
+        {/* Tone */}
+        <div className="mb-6 w-full max-w-md">
+          <label className="block text-base sm:text-lg font-medium mb-3">
+            Communication Tone
+          </label>
+
           <Select
             value={tone}
             onValueChange={(value) => setField("tone", value)}
           >
-            <SelectTrigger className="w-[330px]">
+            <SelectTrigger className="w-full sm:w-[330px]">
               <SelectValue placeholder="Select a focus" />
             </SelectTrigger>
+
             <SelectContent>
               {TONES.map((t) => (
                 <SelectItem key={t} value={t}>
@@ -124,59 +140,74 @@ export default function Step2Page() {
           )}
         </div>
 
+        {/* Connect Tools */}
         <div className="mb-6 mt-5">
-          <label className="block text-lg font-medium mb-1">
+          <label className="block text-base sm:text-lg font-medium mb-1">
             Connect Tools (optional)
           </label>
-          <p className="text-gray-600 text-md mb-3">
+
+          <p className="text-gray-600 text-sm sm:text-md mb-4 break-words">
             Define how you prefer to interact with your executive assistant. You
             can connect essential tools now or complete these configurations
             later in your dashboard.
           </p>
-          <div className="grid gap-2">
+
+          <div className="grid gap-3">
             {TOOLS.map((tool) => (
-              <div className="flex items-center" key={tool}>
+              <div className="flex items-start min-w-0" key={tool}>
                 <Checkbox
                   id={tool}
                   checked={connectedTools.includes(tool)}
                   onCheckedChange={() => toggleTool(tool)}
                 />
-                <Label htmlFor={tool} className="pl-2 text-md mt-0.5">
-                  <span className="text-md">{tool}</span>
+
+                <Label
+                  htmlFor={tool}
+                  className="pl-3 font-normal leading-6 cursor-pointer min-w-0"
+                >
+                  <span className="text-sm sm:text-md break-words">{tool}</span>
                 </Label>
               </div>
             ))}
           </div>
 
-          <div className="text-md text-gray-600 mt-2">
+          <div className="text-sm sm:text-md text-gray-600 mt-3 break-words">
             You can connect or update these later from your dashboard.
           </div>
 
-          <div className="space-y-6 w-[374] mt-5">
+          {/* Additional Tools */}
+          <div className="space-y-6 w-full max-w-md mt-6">
             <div>
-              <label className="block text-lg font-medium mb-2">
+              <label className="block text-base sm:text-lg font-medium mb-3">
                 Additional Tools (optional)
               </label>
-              <MultiSelect
-                groups={groupedOptions}
-                value={value}
-                onChange={setValue}
-              />
+
+              <div className="w-full min-w-0">
+                <MultiSelect
+                  groups={groupedOptions}
+                  value={value}
+                  onChange={setValue}
+                />
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between mt-10">
+        {/* Footer */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-8 sm:mt-10">
           <div className="text-sm text-gray-500">Step 2 of 3</div>
-          <div className="flex gap-6">
+
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
             <Button
               variant="outline"
+              className="w-full sm:w-auto"
               onClick={() => router.push("/signup/step-1")}
             >
               Back
             </Button>
+
             <Button
-              className="bg-primary text-white px-4 py-2 rounded"
+              className="w-full sm:w-auto bg-primary text-white px-4 py-2 rounded"
               onClick={validateAndContinue}
             >
               Continue to Activation

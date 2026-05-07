@@ -21,6 +21,7 @@ type ComposeData = {
 type Draft = ComposeData & {
   id: string;
   createdAt: number;
+  type: "draft" | "history";
 };
 
 export default function EmailPage() {
@@ -37,64 +38,92 @@ export default function EmailPage() {
   });
 
   const [history, setHistory] = useState<Draft[]>([]);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   /* =========================
-     LOAD HISTORY FROM STORAGE
+     LOCK BODY SCROLL (MOBILE)
   ========================= */
+  useEffect(() => {
+    document.body.style.overflow = sidebarOpen ? "hidden" : "";
+  }, [sidebarOpen]);
 
+  /* =========================
+     AUTO SAVE DRAFT (NO DUPLICATES)
+  ========================= */
+  useEffect(() => {
+    if (!composeData.message && !composeData.subject) return;
+
+    const timeout = setTimeout(() => {
+      saveDraft("draft");
+    }, 1500);
+
+    return () => clearTimeout(timeout);
+  }, [composeData.message, composeData.subject]);
+
+  /* =========================
+     LOAD HISTORY
+  ========================= */
   useEffect(() => {
     try {
       const stored = localStorage.getItem("emailHistory");
-
-      if (stored) {
-        setHistory(JSON.parse(stored));
-      }
+      if (stored) setHistory(JSON.parse(stored));
     } catch {
       setHistory([]);
     }
   }, []);
 
   /* =========================
-     SAVE DRAFT TO HISTORY
+     SAVE DRAFT (NO DUPLICATES)
   ========================= */
+  function saveDraft(type: "draft" | "history" = "draft") {
+    if (!composeData.message && !composeData.subject) return;
 
-  function saveDraft() {
-    if (!composeData.message) return;
+    setHistory((prev) => {
+      const last = prev[0];
 
-    const newDraft: Draft = {
-      ...composeData,
-      id: crypto.randomUUID(),
-      createdAt: Date.now(),
-    };
+      if (
+        last &&
+        last.type === "draft" &&
+        last.message === composeData.message &&
+        last.subject === composeData.subject
+      ) {
+        return prev;
+      }
 
-    setHistory((prevHistory) => {
-      const updatedHistory = [newDraft, ...prevHistory].slice(0, 20);
+      const newDraft: Draft = {
+        ...composeData,
+        id: crypto.randomUUID(),
+        createdAt: Date.now(),
+        type,
+      };
 
-      localStorage.setItem("emailHistory", JSON.stringify(updatedHistory));
+      const updated = [newDraft, ...prev].slice(0, 20);
 
-      return updatedHistory;
+      localStorage.setItem("emailHistory", JSON.stringify(updated));
+
+      return updated;
     });
   }
 
   /* =========================
-     LOAD DRAFT INTO EDITOR
+     DELETE DRAFT
   ========================= */
-
-  function loadDraft(draft: Draft) {
-    setComposeData(draft);
+  function deleteDraft(id: string) {
+    setHistory((prev) => {
+      const updated = prev.filter((item) => item.id !== id);
+      localStorage.setItem("emailHistory", JSON.stringify(updated));
+      return updated;
+    });
   }
 
   /* =========================
-     AI EMAIL GENERATION
+     AI GENERATE
   ========================= */
-
   async function handleSend(prompt: string) {
     try {
       const res = await fetch("/api/ai/email", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: prompt }),
       });
 
@@ -113,18 +142,16 @@ export default function EmailPage() {
         };
 
         setComposeData(updated);
-
-        saveDraft(); // auto-save AI result
+        saveDraft();
       }
     } catch (error) {
-      console.error("AI email generation failed:", error);
+      console.error(error);
     }
   }
 
   /* =========================
      SEND EMAIL
   ========================= */
-
   async function handleSendEmail() {
     try {
       const formData = new FormData();
@@ -135,53 +162,94 @@ export default function EmailPage() {
       formData.append("subject", composeData.subject);
       formData.append("message", composeData.message);
 
-      composeData.attachments?.forEach((file) => {
-        formData.append("attachments", file);
-      });
+      composeData.attachments?.forEach((file) =>
+        formData.append("attachments", file),
+      );
 
       const res = await fetch("/api/email/send", {
         method: "POST",
         body: formData,
       });
 
-      if (!res.ok) {
-        throw new Error("Email send failed");
-      }
+      if (!res.ok) throw new Error("Send failed");
 
-      console.log("Email sent successfully");
-
-      saveDraft();
+      saveDraft("history");
     } catch (error) {
-      console.error("Send email error:", error);
+      console.error(error);
     }
   }
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-screen flex flex-col overflow-hidden">
       {/* HEADER */}
-      <div className="h-14 border-b bg-white flex items-center justify-between px-4">
-        <h1 className="font-semibold text-lg">Email</h1>
+      <div className="h-14 border-b bg-white px-3 sm:px-4 flex items-center justify-between">
+        <div className="flex items-center gap-2 min-w-0">
+          <button
+            aria-label="Open sidebar"
+            className="lg:hidden shrink-0"
+            onClick={() => setSidebarOpen(true)}
+          >
+            ☰
+          </button>
+
+          <h1 className="font-semibold text-base sm:text-lg truncate">Email</h1>
+        </div>
 
         <button
           onClick={() => router.push("/workspace")}
-          className="text-sm bg-gray-100 px-4 py-2 rounded-md hover:bg-gray-200"
+          className="text-xs sm:text-sm bg-gray-100 px-2 sm:px-4 py-1.5 sm:py-2 rounded-md hover:bg-gray-200 whitespace-nowrap"
         >
-          ← Workspace
+          ← <span className="hidden sm:inline">Workspace</span>
         </button>
       </div>
 
-      {/* MAIN WORKSPACE */}
-      <div className="flex flex-1 min-h-0">
-        {/* LEFT HISTORY PANEL */}
-        <aside className="w-72 border-r bg-white shrink-0 flex flex-col">
-          <HistorySidebar setComposeData={setComposeData} />
-        </aside>
+      {/* MAIN */}
+      <div className="flex flex-1 min-h-0 overflow-hidden">
+        {/* MOBILE OVERLAY */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
 
-        {/* RIGHT COMPOSE AREA */}
-        <main className="flex-1 flex flex-col bg-gray-50">
-          {/* EDITOR AREA */}
-          <div className="flex-1 overflow-y-auto px-6 py-8 flex justify-center items-start">
-            <div className="w-full max-w-5xl">
+        {/* MOBILE SIDEBAR */}
+        <div
+          className={`fixed lg:hidden z-50 top-0 left-0 h-full w-72 bg-white border-r transform transition ${
+            sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <div className="p-4 border-b flex justify-between">
+            <span>Email</span>
+            <button onClick={() => setSidebarOpen(false)}>✕</button>
+          </div>
+
+          <HistorySidebar
+            drafts={history.filter((x) => x.type === "draft")}
+            history={history.filter((x) => x.type === "history")}
+            setComposeData={(data) => {
+              setComposeData(data);
+              setSidebarOpen(false);
+            }}
+            deleteDraft={deleteDraft}
+          />
+        </div>
+
+        {/* DESKTOP SIDEBAR */}
+        <div className="hidden lg:flex w-64 sm:w-72 min-w-[16rem] border-r bg-white shrink-0">
+          <HistorySidebar
+            drafts={history.filter((x) => x.type === "draft")}
+            history={history.filter((x) => x.type === "history")}
+            setComposeData={setComposeData}
+            deleteDraft={deleteDraft}
+          />
+        </div>
+
+        {/* MAIN CONTENT */}
+        <main className="flex-1 flex flex-col bg-gray-50 min-w-0 overflow-hidden">
+          {/* EDITOR */}
+          <div className="flex-1 overflow-y-auto px-2 sm:px-6 py-4 sm:py-8 flex justify-center">
+            <div className="w-full max-w-5xl mx-auto min-w-0 px-1 sm:px-0">
               <EmailComposeCard
                 composeData={composeData}
                 setComposeData={setComposeData}
@@ -191,7 +259,7 @@ export default function EmailPage() {
           </div>
 
           {/* AI COMPOSER */}
-          <div className="bg-white px-6 py-4 shrink-0">
+          <div className="bg-white px-2 sm:px-6 py-3 sm:py-4 shrink-0 w-full min-w-0">
             <AIComposer onSend={handleSend} />
           </div>
         </main>

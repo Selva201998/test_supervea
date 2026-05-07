@@ -24,6 +24,7 @@ export default function CalendarView() {
 
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [events, setEvents] = useState([
     {
@@ -154,9 +155,12 @@ export default function CalendarView() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50">
+    <div className="h-full flex flex-col bg-gray-50">
       {/* 🔹 Topbar */}
       <div className="h-14 border-b bg-white flex items-center justify-between px-4">
+        <button className="lg:hidden mr-3" onClick={() => setSidebarOpen(true)}>
+          ☰
+        </button>
         <h1 className="font-semibold text-lg">Calendar</h1>
 
         <button
@@ -167,13 +171,55 @@ export default function CalendarView() {
         </button>
       </div>
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 min-h-0">
+        {/* 🔹 Mobile Sidebar Overlay */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
+        {/* 🔹 Mobile Sidebar Drawer */}
+        <div
+          className={`
+    fixed lg:hidden z-50
+    top-0 left-0 h-full w-64
+    bg-white border-r
+    transform transition-transform duration-200
+    ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+  `}
+        >
+          <div className="p-4 border-b flex justify-between items-center">
+            <span className="font-semibold">Calendar Menu</span>
+
+            <button onClick={() => setSidebarOpen(false)}>✕</button>
+          </div>
+
+          <div className="p-4 space-y-2 text-sm">
+            <div className="p-2 rounded hover:bg-gray-100 cursor-pointer">
+              Optimize Schedule
+            </div>
+
+            <div className="p-2 rounded hover:bg-gray-100 cursor-pointer">
+              Weekly Planning
+            </div>
+
+            <div className="p-2 rounded hover:bg-gray-100 cursor-pointer">
+              Review Tasks
+            </div>
+          </div>
+        </div>
+
         {/* 🔹 Left History Panel */}
-        <aside className="w-72 border-r bg-white p-4">
+        <aside className="hidden xl:block w-72 border-r bg-white p-4">
           <div className="font-semibold text-sm mb-4">Calendar History</div>
+
           <div className="space-y-2 text-sm">
             <div className="p-2 bg-gray-100 rounded">Optimize Schedule</div>
+
             <div className="p-2 bg-gray-100 rounded">Weekly Planning</div>
+
             <div className="p-2 bg-gray-100 rounded">Review Tasks</div>
           </div>
         </aside>
@@ -243,16 +289,16 @@ export default function CalendarView() {
                 ))}
               </div>
 
-              <div className="flex gap-2 mt-4">
+              <div className="flex flex-col sm:flex-row gap-2 mt-4">
                 <input
                   value={newTask}
                   onChange={(e) => setNewTask(e.target.value)}
                   placeholder="Add new task..."
-                  className="flex-1 border px-3 py-2 rounded-md text-sm"
+                  className="flex-1 min-w-0 border px-3 py-2 rounded-md text-sm"
                 />
                 <button
                   onClick={addTask}
-                  className="bg-black text-white px-4 py-2 rounded-md text-sm"
+                  className="w-full sm:w-auto sm:mt-0 mt-1 bg-black text-white px-4 py-2 rounded-md text-sm"
                 >
                   Add
                 </button>

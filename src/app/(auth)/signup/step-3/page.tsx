@@ -1,11 +1,9 @@
-// app/(auth)/signup/step-3/page.tsx
 "use client";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSignupStore } from "@/store/signup-store";
 import { MaxWidthWrapper } from "@/components/common/max-width-wrapper";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -18,21 +16,26 @@ import { Button } from "@/components/ui/button";
 export default function Step3Page() {
   const router = useRouter();
 
-  // Use individual primitive selectors — these are 100% safe with Turbopack
   const name = useSignupStore((s) => s.name);
   const goals = useSignupStore((s) => s.goals);
   const workFocus = useSignupStore((s) => s.workFocus);
   const tone = useSignupStore((s) => s.tone);
+
   const connectedTools = useSignupStore((s) => s.connectedTools);
+
   const connectedOptionalTools = useSignupStore(
     (s) => s.connectedOptionalTools,
   );
+
   const workingHours = useSignupStore((s) => s.workingHours);
+
   const briefingTime = useSignupStore((s) => s.briefingTime);
+
   const setField = useSignupStore((s) => s.setField);
   const reset = useSignupStore((s) => s.reset);
 
   const [loading, setLoading] = useState(false);
+
   const [error, setError] = useState<string | null>(null);
 
   const RECLAIM_REGEX = /reclaim\s*\d+\s*(?:[\-–]\s*\d+)?\s*hours?\/week/i;
@@ -47,7 +50,9 @@ export default function Step3Page() {
     return (
       <>
         {text.slice(0, match.index)}
+
         <span className="text-gray-400">{match[0]}</span>
+
         {text.slice(match.index + match[0].length)}
       </>
     );
@@ -58,24 +63,8 @@ export default function Step3Page() {
     setLoading(true);
 
     try {
-      /* const res = await fetch("/api/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          goals,
-          workFocus,
-          tone,
-          connectedTools,
-          connectedOptionalTools
-          workingHours,
-          briefingTime,
-        }),
-      });
-
-      if (!res.ok) throw new Error("Signup failed"); */
-
       router.push("/signup/success");
+
       reset();
     } catch (err: any) {
       setError(err?.message || "Something went wrong");
@@ -85,32 +74,41 @@ export default function Step3Page() {
   };
 
   return (
-    <MaxWidthWrapper className="mb-10 flex w-full items-center justify-center p-4">
-      <section className="bg-white w-full rounded-2xl px-8 py-10 shadow">
-        <h1 className="mx-auto text-balance font-medium text-2xl">
-          Activate Your Executive Assistant
-        </h1>
-        <p className="text-md text-gray-600 mb-8">
-          Review your configuration and launch Supervea.
-        </p>
-
+    <MaxWidthWrapper className="mb-10 flex w-full items-center justify-center p-3 sm:p-4">
+      <section className="w-full max-w-4xl bg-white rounded-2xl px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-10 shadow overflow-hidden">
+        {/* Header */}
         <div className="mb-8">
-          <h3 className="text-lg font-medium mb-1">Configuration Summary</h3>
-          <p className="text-gray-600 text-md mb-4">
+          <h1 className="text-2xl sm:text-3xl font-medium break-words">
+            Activate Your Executive Assistant
+          </h1>
+
+          <p className="text-sm sm:text-md text-gray-600 mt-2 break-words">
+            Review your configuration and launch Supervea.
+          </p>
+        </div>
+
+        {/* Summary */}
+        <div className="mb-8">
+          <h3 className="text-lg font-medium mb-2">Configuration Summary</h3>
+
+          <p className="text-gray-600 text-sm sm:text-md mb-4 break-words leading-6">
             Supervea is now configured to support your professional goals. You
             are moments away from reclaiming valuable time each week.
           </p>
-          <ul className="text-base mt-2 space-y-2">
-            <li>
+
+          <ul className="text-sm sm:text-base mt-2 space-y-3 break-words">
+            <li className="break-words">
               <strong>Full Name:</strong> {name || "—"}
             </li>
-            <li>
+
+            <li className="break-words">
               <strong>Primary Goals:</strong>{" "}
               {goals.length ? (
                 <span>
                   {goals.map((goal, index) => (
                     <span key={goal}>
                       {highlightReclaim(goal)}
+
                       {index < goals.length - 1 && ", "}
                     </span>
                   ))}
@@ -119,17 +117,21 @@ export default function Step3Page() {
                 "—"
               )}
             </li>
-            <li>
+
+            <li className="break-words">
               <strong>Work Focus:</strong> {workFocus || "—"}
             </li>
-            <li>
+
+            <li className="break-words">
               <strong>Tone:</strong> {tone || "—"}
             </li>
-            <li>
+
+            <li className="break-words">
               <strong>Connected Tools:</strong>{" "}
               {connectedTools.length ? connectedTools.join(", ") : "None"}
             </li>
-            <li>
+
+            <li className="break-words">
               <strong>Connected Optional Tools:</strong>{" "}
               {connectedOptionalTools && connectedOptionalTools.length
                 ? connectedOptionalTools.join(", ")
@@ -138,12 +140,18 @@ export default function Step3Page() {
           </ul>
         </div>
 
-        <div className="w-md mb-4">
-          <h3 className="font-medium">Final Setup (optional)</h3>
-          <p className="text-gray-600 text-md mb-3">
+        {/* Final Setup */}
+        <div className="w-full max-w-md mb-4">
+          <h3 className="font-medium text-base sm:text-lg">
+            Final Setup (optional)
+          </h3>
+
+          <p className="text-gray-600 text-sm sm:text-md mb-4 break-words">
             Define your standard working hours for optimized scheduling.
           </p>
-          <div className="grid grid-cols-2 gap-2 mt-2 mb-5">
+
+          {/* Working Hours */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 mb-6">
             <input
               type="time"
               value={workingHours.start}
@@ -153,8 +161,9 @@ export default function Step3Page() {
                   start: e.target.value,
                 })
               }
-              className="border rounded px-2 py-2"
+              className="border rounded px-3 py-2 w-full min-w-0"
             />
+
             <input
               type="time"
               value={workingHours.end}
@@ -164,28 +173,34 @@ export default function Step3Page() {
                   end: e.target.value,
                 })
               }
-              className="border rounded px-2 py-2"
+              className="border rounded px-3 py-2 w-full min-w-0"
             />
           </div>
 
+          {/* Briefing */}
           <div className="mt-6">
-            <label className="block-inline flex text-base mb-1">
+            <label className="flex text-base mb-1 font-medium">
               Daily Briefing
             </label>
-            <p className="text-gray-600 text-md mb-3">
+
+            <p className="text-gray-600 text-sm sm:text-md mb-4 break-words">
               When would you like to receive your daily summary?
             </p>
-            <div>
+
+            <div className="w-full">
               <Select
                 value={briefingTime}
                 onValueChange={(value) => setField("briefingTime", value)}
               >
-                <SelectTrigger className="w-[280px]">
+                <SelectTrigger className="w-full sm:w-[280px]">
                   <SelectValue placeholder="Select a focus" />
                 </SelectTrigger>
+
                 <SelectContent>
                   <SelectItem value="08:00">Morning (8 AM)</SelectItem>
+
                   <SelectItem value="12:00">Mid-day (12 PM)</SelectItem>
+
                   <SelectItem value="17:00">Evening (5 PM)</SelectItem>
                 </SelectContent>
               </Select>
@@ -193,19 +208,29 @@ export default function Step3Page() {
           </div>
         </div>
 
-        {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
+        {/* Error */}
+        {error && (
+          <p className="text-red-500 text-sm mb-2 break-words">{error}</p>
+        )}
 
-        <div className="flex justify-between items-center mt-10">
+        {/* Footer */}
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-8 sm:mt-10">
           <div className="text-sm text-gray-500">Step 3 of 3</div>
-          <div className="flex gap-6">
+
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
             <Button
               variant="outline"
-              className="px-4 py-2 border rounded"
+              className="w-full sm:w-auto px-4 py-2 border rounded"
               onClick={() => router.push("/signup/step-2")}
             >
               Back
             </Button>
-            <Button onClick={handleLaunch} disabled={loading}>
+
+            <Button
+              className="w-full sm:w-auto"
+              onClick={handleLaunch}
+              disabled={loading}
+            >
               {loading ? "Launching..." : "Launch Supervea"}
             </Button>
           </div>

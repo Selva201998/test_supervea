@@ -220,45 +220,43 @@ export default function EmailComposeCard({
 
       {/* CONTENT */}
 
-      <div className="px-6 py-5 space-y-4">
+      <div className="px-3 sm:px-6 py-4 sm:py-5 space-y-4">
         {/* TO FIELD */}
 
-        <div className="flex items-center gap-3">
-          <label className="text-sm w-16 text-gray-500">To</label>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
+          <label className="text-sm sm:w-16 shrink-0 text-gray-500">To</label>
 
-          <input
-            value={composeData.to}
-            onChange={(e) =>
-              setComposeData((prev) => ({
-                ...prev,
-                to: e.target.value,
-              }))
-            }
-            placeholder="recipient@example.com"
-            className="flex-1 border rounded-md px-3 py-2 text-sm"
-          />
+          <div className="flex-1 min-w-0 flex flex-col sm:flex-row gap-2 sm:gap-3">
+            <input
+              value={composeData.to}
+              onChange={(e) =>
+                setComposeData((prev) => ({ ...prev, to: e.target.value }))
+              }
+              placeholder="recipient@example.com"
+              className="w-full min-w-0 border rounded-md px-3 py-2 text-sm"
+            />
 
-          <div className="flex gap-3 text-xs text-gray-500">
-            <button
-              onClick={() => setShowCc(!showCc)}
-              className="hover:text-black"
-            >
-              Cc
-            </button>
-
-            <button
-              onClick={() => setShowBcc(!showBcc)}
-              className="hover:text-black"
-            >
-              Bcc
-            </button>
+            <div className="flex gap-3 text-xs text-gray-500 shrink-0">
+              <button
+                onClick={() => setShowCc(!showCc)}
+                className="hover:text-black"
+              >
+                Cc
+              </button>
+              <button
+                onClick={() => setShowBcc(!showBcc)}
+                className="hover:text-black"
+              >
+                Bcc
+              </button>
+            </div>
           </div>
         </div>
 
         {/* CC */}
 
         {showCc && (
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
             <label className="text-sm w-16 text-gray-500">Cc</label>
 
             <input
@@ -270,7 +268,7 @@ export default function EmailComposeCard({
                 }))
               }
               placeholder="cc@example.com"
-              className="flex-1 border rounded-md px-3 py-2 text-sm"
+              className="w-full min-w-0 border rounded-md px-3 py-2 text-sm"
             />
           </div>
         )}
@@ -278,7 +276,7 @@ export default function EmailComposeCard({
         {/* BCC */}
 
         {showBcc && (
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
             <label className="text-sm w-16 text-gray-500">Bcc</label>
 
             <input
@@ -290,14 +288,14 @@ export default function EmailComposeCard({
                 }))
               }
               placeholder="bcc@example.com"
-              className="flex-1 border rounded-md px-3 py-2 text-sm"
+              className="w-full min-w-0 border rounded-md px-3 py-2 text-sm"
             />
           </div>
         )}
 
         {/* SUBJECT */}
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
           <label className="text-sm w-16 text-gray-500">Subject</label>
 
           <input
@@ -309,13 +307,13 @@ export default function EmailComposeCard({
               }))
             }
             placeholder="Vacation request"
-            className="flex-1 border rounded-md px-3 py-2 text-sm"
+            className="w-full min-w-0 border rounded-md px-3 py-2 text-sm"
           />
         </div>
 
         {/* RESPONSE TIMELINE */}
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
           <label className="text-sm w-16 text-gray-500">Reply by</label>
 
           <select
@@ -326,7 +324,7 @@ export default function EmailComposeCard({
                 timeline: e.target.value as any,
               }))
             }
-            className="border rounded-md px-3 py-2 text-sm"
+            className="w-full sm:w-auto border rounded-md px-3 py-2 text-sm"
           >
             <option value="immediate">Immediate</option>
 
@@ -344,10 +342,10 @@ export default function EmailComposeCard({
 
         <EditorContent
           editor={editor}
-          className="border rounded-md px-3 py-3 text-sm min-h-[200px] focus:outline-none [&_.ProseMirror]:outline-none"
+          className="border rounded-md px-3 py-3 text-sm min-h-[180px] sm:min-h-[200px] w-full min-w-0 overflow-hidden"
         />
 
-        <div className="flex flex-wrap items-center gap-2 border rounded-md p-2">
+        <div className="flex flex-wrap items-center gap-2 border rounded-md p-2 w-full min-w-0">
           <button
             disabled={!editor?.can().undo()}
             onClick={() => editor?.chain().focus().undo().run()}
