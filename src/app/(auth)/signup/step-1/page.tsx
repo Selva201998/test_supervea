@@ -1,4 +1,3 @@
-// app/(auth)/signup/step-1/page.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -27,9 +26,11 @@ const GOALS = [
 
 export default function Step1Page() {
   const router = useRouter();
+
   const name = useSignupStore((s) => s.name);
   const goals = useSignupStore((s) => s.goals);
   const workFocus = useSignupStore((s) => s.workFocus);
+
   const setField = useSignupStore((s) => s.setField);
   const addGoal = useSignupStore((s) => s.addGoal);
   const removeGoal = useSignupStore((s) => s.removeGoal);
@@ -62,24 +63,34 @@ export default function Step1Page() {
 
   const validateAndContinue = () => {
     const err: typeof errors = {};
+
     if (!name.trim()) err.name = "Name is required";
+
     if (!goals.length) err.goals = "Select at least one primary goal";
+
     if (!workFocus.trim()) err.workFocus = "Select your work focus";
+
     setErrors(err);
+
     if (Object.keys(err).length === 0) {
       router.push("/signup/step-2");
     }
   };
 
   return (
-    <MaxWidthWrapper className="mb-10 flex w-full items-center justify-center p-4">
-      <section className="bg-white rounded-2xl px-8 py-10 shadow">
-        <div className="mb-10">
-          <h1 className="mx-auto text-balance font-medium text-5xl leading-12 text-center">
-            Welcome to Supervea - Your Virtual Executive Assistant that
-            Understands You.
+    <MaxWidthWrapper className="mb-10 flex w-full items-center justify-center p-3 sm:p-4">
+      <section className="w-full max-w-4xl bg-white rounded-2xl px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-10 shadow overflow-hidden">
+        {/* Header */}
+        <div className="mb-8 sm:mb-10">
+          <h1 className="mx-auto text-balance font-medium text-3xl sm:text-4xl md:text-5xl leading-tight text-center break-words">
+            Welcome to Supervea
           </h1>
-          <p className="text-gray-600 mt-8 text-center px-8">
+
+          <p className="mt-3 text-base sm:text-lg md:text-2xl text-center text-gray-600 px-2 break-words">
+            Your Virtual Executive Assistant that Understands You.
+          </p>
+
+          <p className="text-gray-600 mt-6 sm:mt-8 text-center px-1 sm:px-4 md:px-8 text-sm sm:text-base leading-6 break-words">
             Supervea is your intelligent executive assistant, designed to manage
             your administrative workload, strategic planning, and day-to-day
             coordination. Let’s begin by defining your objectives so Supervea
@@ -87,79 +98,120 @@ export default function Step1Page() {
           </p>
         </div>
 
-        <div className="mb-8 w-64">
-          <label className="block text-lg font-medium mb-3">Full Name</label>
+        {/* Name */}
+        <div className="mb-8 w-full max-w-sm">
+          <label className="block text-base sm:text-lg font-medium mb-3">
+            Full Name
+          </label>
+
           <input
             value={name}
-            onChange={(e) => setField("name", e.target.value)}
-            className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 pr-4 text-foreground text-md focus:outline-none focus:ring-2 focus:ring-primary/20"
+            maxLength={50}
+            onChange={(e) =>
+              setField("name", e.target.value.replace(/[^a-zA-Z\s'-]/g, ""))
+            }
+            className="w-full rounded-xl border border-border bg-muted/30 px-3 py-2.5 text-foreground text-sm sm:text-md focus:outline-none focus:ring-2 focus:ring-primary/20 min-w-0"
             placeholder="Your name"
           />
-          {errors.name && (
-            <p className="text-red-500 text-sm mt-1">{errors.name}</p>
-          )}
+
+          <div className="mt-1 flex justify-between items-center">
+            {errors.name ? (
+              <p className="text-red-500 text-sm">{errors.name}</p>
+            ) : (
+              <div />
+            )}
+
+            <p className="text-xs text-gray-500">{name.length}/50</p>
+          </div>
         </div>
 
-        <div className="mb-10">
-          <label className="block text-lg font-medium mb-1">
+        {/* Goals */}
+        <div className="mb-8 sm:mb-10">
+          <label className="block text-base sm:text-lg font-medium mb-1">
             Primary Goals{" "}
-            <span className="text-gray-600 text-sm"> (choose one or more)</span>
+            <span className="text-gray-600 text-sm">(choose one or more)</span>
           </label>
-          <p className="text-gray-600 text-md mb-3">
+
+          <p className="text-gray-600 text-sm sm:text-md mb-4 break-words">
             What is your main productivity objective and the time you would like
             to reclaim each week?
           </p>
-          <div className="grid gap-2">
+
+          <div className="grid gap-3">
             {GOALS.map((g) => (
-              <div className="flex items-center" key={g}>
+              <div className="flex items-start min-w-0" key={g}>
                 <Checkbox
                   id={g}
                   checked={goals.includes(g)}
                   onCheckedChange={() => toggleGoal(g)}
                 />
-                <Label htmlFor={g} className="pl-3 font-normal mt-0.5">
-                  <span className="text-base">{highlightReclaimText(g)}</span>
+
+                <Label
+                  htmlFor={g}
+                  className="pl-3 font-normal leading-6 cursor-pointer min-w-0"
+                >
+                  <span className="text-sm sm:text-base break-words">
+                    {highlightReclaimText(g)}
+                  </span>
                 </Label>
               </div>
             ))}
           </div>
+
           {errors.goals && (
-            <p className="text-red-500 text-sm mt-1">{errors.goals}</p>
+            <p className="text-red-500 text-sm mt-2">{errors.goals}</p>
           )}
         </div>
 
-        <div className="mb-6 w-90">
-          <label className="block text-lg font-medium mb-1">Work Focus </label>
-          <p className="text-gray-600 text-md mb-4">
+        {/* Work Focus */}
+        <div className="mb-6 w-full max-w-md">
+          <label className="block text-base sm:text-lg font-medium mb-1">
+            Work Focus
+          </label>
+
+          <p className="text-gray-600 text-sm sm:text-md mb-4">
             Which area best describes your role?
           </p>
+
           <Select
             value={workFocus}
             onValueChange={(value) => setField("workFocus", value)}
           >
-            <SelectTrigger className="w-[240px]">
+            <SelectTrigger className="w-full sm:w-[240px]">
               <SelectValue placeholder="Select a focus" />
             </SelectTrigger>
+
             <SelectContent>
               <SelectItem value="Business Operations">
                 Business Operations
               </SelectItem>
+
               <SelectItem value="Entrepreneurship">Entrepreneurship</SelectItem>
+
               <SelectItem value="Project Management">
                 Project Management
               </SelectItem>
+
               <SelectItem value="Executive Management">
                 Executive Management
               </SelectItem>
+
               <SelectItem value="Consulting">Consulting</SelectItem>
+
               <SelectItem value="Sales">Sales</SelectItem>
+
               <SelectItem value="Marketing">Marketing</SelectItem>
+
               <SelectItem value="Finance">Finance</SelectItem>
+
               <SelectItem value="IT">IT</SelectItem>
+
               <SelectItem value="Executive Assistant">
                 Executive Assistant
               </SelectItem>
+
               <SelectItem value="Chief of Staff">Chief of Staff</SelectItem>
+
               <SelectItem value="Other">Other</SelectItem>
             </SelectContent>
           </Select>
@@ -169,19 +221,22 @@ export default function Step1Page() {
           )}
         </div>
 
-        <div className="flex items-center justify-between mt-10">
+        {/* Footer */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-8 sm:mt-10">
           <div className="text-sm text-gray-500">Step 1 of 3</div>
-          <div className="flex gap-6">
+
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
             <Button
               variant="outline"
+              className="w-full sm:w-auto"
               onClick={() => {
-                // allow skipping personalization now
                 router.push("/workspace");
               }}
             >
               Personalise Later
             </Button>
-            <Button onClick={validateAndContinue}>
+
+            <Button className="w-full sm:w-auto" onClick={validateAndContinue}>
               Continue to Preferences
             </Button>
           </div>

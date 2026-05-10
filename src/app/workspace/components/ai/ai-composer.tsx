@@ -24,37 +24,32 @@ export default function AIComposer({
   }
 
   return (
-    <div className="border-t bg-white p-4">
-      <div className="flex items-end gap-3 rounded-xl border bg-gray-50 p-3 shadow-sm">
-        {/* Attach */}
-        <button className="p-2 hover:bg-gray-200 rounded-md">
+    <div className="border-t bg-white p-2 sm:p-4 w-full overflow-hidden">
+      <div className="flex items-end gap-2 sm:gap-3 flex-wrap w-full min-w-0 rounded-xl border bg-gray-50 p-2 sm:p-3 shadow-sm">
+        <button className="p-2 shrink-0 hover:bg-gray-200 rounded-md">
           <Paperclip size={18} />
         </button>
 
-        {/* Mention */}
-        <button className="p-2 hover:bg-gray-200 rounded-md">
+        <button className="p-2 shrink-0 hover:bg-gray-200 rounded-md">
           <AtSign size={18} />
         </button>
 
-        {/* Text Input */}
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Type your message..."
-          className="flex-1 p-1 resize-none bg-transparent outline-none text-sm"
+          placeholder="Type..."
           rows={1}
+          className="flex-1 min-w-0 w-full sm:w-auto p-1 resize-none bg-transparent outline-none text-sm"
         />
 
-        {/* Mic */}
-        <button className="p-2 hover:bg-gray-200 rounded-md">
+        <button className="p-2 shrink-0 hover:bg-gray-200 rounded-md">
           <Mic size={18} />
         </button>
 
-        {/* Send */}
         <button
           onClick={handleSend}
-          className="rounded-md bg-black p-2 text-white hover:bg-gray-800"
+          className="rounded-md bg-black p-2 text-white hover:bg-gray-800 shrink-0"
         >
           <Send size={18} />
         </button>

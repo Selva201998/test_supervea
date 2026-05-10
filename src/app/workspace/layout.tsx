@@ -1,10 +1,5 @@
 "use client";
 
-import Sidebar from "./components/sidebar";
-import TopBar from "./components/topbar";
-import AIPanel from "./components/ai/ai-panel";
-import WorkspaceAI from "./workspace-ai";
-
 export default function WorkspaceLayout({
   children,
 }: {
