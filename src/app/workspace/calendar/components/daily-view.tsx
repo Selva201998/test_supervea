@@ -13,6 +13,7 @@ type Props = {
   onPrev: () => void;
   onNext: () => void;
   onDayClick: (date: Date) => void;
+  onEventClick: (event: EventItem) => void;
 };
 
 export default function DailyView({
@@ -21,6 +22,7 @@ export default function DailyView({
   onPrev,
   onNext,
   onDayClick,
+  onEventClick,
 }: Props) {
   const today = new Date();
 
@@ -112,7 +114,10 @@ export default function DailyView({
                 {hourEvents.map((event) => (
                   <div
                     key={event.id}
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onEventClick(event);
+                    }}
                     className="bg-blue-100 px-2 py-1 rounded text-[10px] sm:text-xs mb-1 truncate"
                   >
                     <span className="font-medium">{event.time}</span>{" "}
