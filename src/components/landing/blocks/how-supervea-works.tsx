@@ -178,11 +178,26 @@ const slides = [
     ],
     closing:
       "No busywork. No overwhelm. Just a smarter way to work , with an AI executive assistant that truly understands you. Start free, no credit card required.",
-    img: "/assets/app-dashboard.png",
+    img: "/assets/app-dashboard-light.png",
     icon: <Goal size={14} />,
     objectPosition: "top center",
   },
 ];
+
+const ImagePreloader = () => (
+  <div aria-hidden="true" className="hidden">
+    {slides.map((s, i) => (
+      <Image
+        alt=""
+        height={520}
+        key={s.img}
+        loading={i === 0 ? "eager" : "lazy"}
+        src={s.img}
+        width={260}
+      />
+    ))}
+  </div>
+);
 
 const Indicators = ({
   textContentIndex,
@@ -226,47 +241,40 @@ const Sections = () => {
   const slide = slides[idx];
 
   return (
-    <section className="py-12 lg:py-20">
+    <section className="py-8 lg:py-20">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:items-start">
         {/* ── Col 1: Phone Mockup ── */}
         <div className="flex w-full justify-center md:w-5/12 md:justify-end">
-          {/* CHANGE 1: Preload all images to avoid black flash on first slide mount */}
-          <div className="hidden" aria-hidden="true">
-            {slides.map((slide) => (
-              <Image
-                key={slide.img}
-                src={slide.img}
-                alt=""
-                width={260}
-                height={520}
-                priority
-              />
-            ))}
-          </div>
+          <ImagePreloader />
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.05 }}
-              className="relative w-full max-w-[260px] rounded-[3rem] bg-neutral-900 p-2 shadow-[0_0_0_1px_rgba(0,0,0,0.1),0_20_50px_-12px_rgba(0,0,0,0.3)] ring-1 ring-white/10"
+          {/* Static phone frame — only the screen crossfades, so the device never jumps */}
+          <div className="relative w-full max-w-[260px] rounded-[3rem] bg-neutral-900 p-2 shadow-[0_0_0_1px_rgba(0,0,0,0.1),0_20px_50px_-12px_rgba(0,0,0,0.3)] ring-1 ring-white/10">
+            <div
+              className="relative overflow-hidden rounded-[2.5rem] bg-white ring-1 ring-white/5"
+              style={{ aspectRatio: "1206 / 2622" }}
             >
-              {/* CHANGE 2: bg-neutral-950 → bg-white so no black bleeds through before image loads */}
-              <div className="relative aspect-[9/18] overflow-hidden rounded-[2.5rem] bg-white ring-1 ring-white/5">
-                {/* CHANGE 3: removed priority (handled by preloader above) */}
-                {/* CHANGE 4: object-cover → object-contain so image is never cropped */}
-                <Image
-                  src={slide.img}
-                  alt="App Screenshot"
-                  fill
-                  className="object-contain transition-all duration-700 ease-in-out"
-                  style={{ objectPosition: slide.objectPosition }}
-                />
-                <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-white/5 to-transparent opacity-50" />
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              <AnimatePresence>
+                <motion.div
+                  animate={{ opacity: 1 }}
+                  className="absolute inset-0"
+                  exit={{ opacity: 0 }}
+                  initial={{ opacity: 0 }}
+                  key={idx}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                >
+                  <Image
+                    alt={`${slide.title} screen`}
+                    className="object-cover"
+                    fill
+                    sizes="(max-width: 768px) 80vw, 260px"
+                    src={slide.img}
+                    style={{ objectPosition: slide.objectPosition }}
+                  />
+                </motion.div>
+              </AnimatePresence>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent opacity-50" />
+            </div>
+          </div>
         </div>
 
         {/* ── Col 2: Description ── */}
@@ -298,7 +306,7 @@ const Sections = () => {
         </div>
       </div>
 
-      <div className="mx-auto mt-16 flex justify-center">
+      <div className="mx-auto mt-10 flex justify-center lg:mt-16">
         <Indicators setTextContentIndex={setIdx} textContentIndex={idx} />
       </div>
     </section>

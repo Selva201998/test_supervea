@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ElementType } from "react";
 import { useEffect, useState } from "react";
+import BrandLogo from "@/components/common/brand-logo";
 import { type ButtonVariant, buttonVariants } from "@/components/ui/button";
 import { useLoginModal } from "@/context/login-modal-context";
 import { cn } from "@/lib/utils";
@@ -26,8 +27,8 @@ const HeaderMobile = () => {
     /* CHANGE: Add w-full, justify-between, and relative positioning */
     <div className="relative flex w-full items-center justify-between p-3 lg:hidden bg-background">
       {/* ADD: A placeholder or Logo on the left so buttons stay on the right */}
-      <Link href="/" className="font-bold text-lg">
-        Supervea
+      <Link href="/" aria-label="home">
+        <BrandLogo />
       </Link>
 
       <div className="flex items-center gap-2">
@@ -115,6 +116,7 @@ const MobileNavItem = ({
   setOpen: (open: boolean) => void;
 }) => {
   const [expanded, setExpanded] = useState(false);
+  const accent = name === "Platform" ? "blue" : undefined;
 
   if (childItems) {
     if (disabled) {
@@ -156,6 +158,7 @@ const MobileNavItem = ({
                     </span>
                     {item.items.map((childItem, childIdx) => (
                       <ChildItem
+                        accent={accent}
                         item={childItem}
                         key={`${childIdx}-${childItem.title}`}
                         setOpen={setOpen}
@@ -165,6 +168,7 @@ const MobileNavItem = ({
                   </div>
                 ) : (
                   <ChildItem
+                    accent={accent}
                     item={item}
                     key={`${idx}-${item.title}`}
                     setOpen={setOpen}
@@ -205,14 +209,19 @@ const ChildItem = ({
   item: { title, description, href, icon: Icon },
   setOpen,
   size = "normal",
+  accent,
 }: {
   item: NavItemChild;
   setOpen: (open: boolean) => void;
   size?: "normal" | "small";
+  accent?: "blue";
 }) => {
   return (
     <Link
-      className="flex w-full items-center gap-3"
+      className={cn(
+        "group/child -mx-2 flex w-full items-center gap-3 rounded-lg px-2 py-1.5 transition-colors",
+        accent === "blue" && "active:bg-blue-100",
+      )}
       href={href}
       onClick={() => setOpen(false)}
     >
@@ -233,7 +242,14 @@ const ChildItem = ({
       </div>
       <div>
         <div className="flex items-center gap-2">
-          <h2 className="font-medium text-neutral-900 text-sm">{title}</h2>
+          <h2
+            className={cn(
+              "font-medium text-neutral-900 text-sm transition-colors",
+              accent === "blue" && "group-active/child:text-blue-600",
+            )}
+          >
+            {title}
+          </h2>
         </div>
         {description && (
           <p className="text-neutral-500 text-xs">{description}</p>

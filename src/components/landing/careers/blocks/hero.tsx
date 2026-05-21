@@ -1,39 +1,28 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { AnimatedGroup } from "@/components/ui/animated-group";
 
 const HeroSection = () => {
     return (
-        <section className="border-b pt-8">
-            <div className="mx-auto max-w-4xl border-r border-l px-4 lg:px-0">
-                <h1 className="mt-8 text-center font-bold text-3xl lg:text-4xl">Careers</h1>
-                <p className="text-center text-md text-muted-foreground leading-relaxed">
-                    Globally situated team, making wonders happen.
-                </p>
-                <section className="mt-8 border-t bg-secondary py-8 md:py-8 dark:bg-background">
-                    <div className="mx-auto max-w-4xl px-8 lg:px-0">
-                        <AnimatedGroup>
-                            <Link
-                                className="group mx-auto flex w-fit items-center gap-4 rounded-full border bg-muted-foreground/5 p-1 pl-4 shadow-md shadow-zinc-950/5 transition-colors duration-300 hover:bg-background dark:border-t-white/5 dark:shadow-zinc-950 dark:hover:border-t-border"
-                                href="/company/about"
-                            >
-                                <span className="text-foreground text-sm">About Supervea</span>
-                                <span className="block h-4 w-0.5 border-l bg-white dark:border-background dark:bg-zinc-700" />
-
-                                <div className="size-6 overflow-hidden rounded-full bg-background duration-500 group-hover:bg-muted-foreground/10">
-                                    <div className="-translate-x-1/2 flex w-12 duration-500 ease-in-out group-hover:translate-x-0">
-                                        <span className="flex size-6">
-                                            <ArrowRight className="m-auto size-3" />
-                                        </span>
-                                        <span className="flex size-6">
-                                            <ArrowRight className="m-auto size-3" />
-                                        </span>
-                                    </div>
-                                </div>
-                            </Link>
-                        </AnimatedGroup>
-                    </div>
-                </section>
+        <section className="border-b">
+            <div className="mx-auto flex max-w-6xl flex-col gap-4 border-r border-l px-6 py-6 sm:flex-row sm:items-center sm:justify-between lg:px-10 lg:py-8">
+                <div>
+                    <p className="font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">
+                        Careers
+                    </p>
+                    <h1 className="mt-2 font-bold text-2xl tracking-tight lg:text-3xl">
+                        Globally situated team, making wonders happen.
+                    </h1>
+                </div>
+                <Link
+                    className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full border bg-muted/40 py-1.5 pr-1.5 pl-4 transition-colors duration-300 hover:bg-muted"
+                    href="/company/about"
+                >
+                    <span className="text-foreground text-sm">About Supervea</span>
+                    <span className="block h-4 w-px bg-border" />
+                    <span className="flex size-6 items-center justify-center overflow-hidden rounded-full bg-background transition-colors duration-300 group-hover:bg-foreground group-hover:text-background">
+                        <ArrowRight className="size-3 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </span>
+                </Link>
             </div>
         </section>
     );

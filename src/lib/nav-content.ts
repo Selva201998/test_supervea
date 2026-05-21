@@ -28,32 +28,28 @@ export const PLATFORM_LIST = [
     },
     {
         icon: Briefcase,
-        iconClassName:
-            "py-0.5 [&_.snake]:transition-colors group-hover:[&_.snake1]:text-[#3776ab] group-hover:[&_.snake2]:text-[#ffd343]",
+        iconClassName: "py-0.5 group-hover:text-[#1E6FD9]",
         title: "For Executives",
         description: "Drive strategy and results without the full-time overhead.",
         href: "/entrepreneurs",
     },
     {
         icon: Clock,
-        iconClassName:
-            "py-[3px] grayscale brightness-150 transition-[filter] group-hover:grayscale-0 group-hover:brightness-100",
+        iconClassName: "py-0.5 group-hover:text-[#2563EB]",
         title: "For Busy Professionals",
         description: "Save time, stay organized, and focus on what matters most.",
         href: "/professionals",
     },
     {
         icon: InboxStack,
-        iconClassName:
-            "py-[3px] grayscale brightness-150 transition-[filter] group-hover:grayscale-0 group-hover:brightness-100",
+        iconClassName: "py-0.5 group-hover:text-[#3B82F6]",
         title: "For Consultants",
         description: "Deliver insights faster and collaborate seamlessly with clients.",
         href: "/consultants",
     },
     {
         icon: Globe,
-        iconClassName:
-            "py-[3px] grayscale brightness-150 transition-[filter] group-hover:grayscale-0 group-hover:brightness-100",
+        iconClassName: "py-0.5 group-hover:text-[#0EA5E9]",
         title: "For Chief of Staff",
         description: "Reclaim your strategic focus.",
         href: "/chief-of-staff",

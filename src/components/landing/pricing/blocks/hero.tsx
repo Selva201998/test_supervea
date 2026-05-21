@@ -1,7 +1,7 @@
 const PricingHeroSection = () => {
     return (
         <section className="border-b">
-            <div className="mx-auto max-w-4xl border-r border-l px-4 py-8 lg:px-0">
+            <div className="mx-auto max-w-4xl border-r border-l px-4 py-6 lg:px-0 lg:py-8">
                 <h1 className="text-center font-semibold text-4xl lg:text-4xl">
                     Simple Pricing For Smarter Productivity
                 </h1>

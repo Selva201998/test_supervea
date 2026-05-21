@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function CookiesPage() {
   return (
     <section>
-      <div className="mx-auto max-w-4xl border-r border-l p-8">
+      <div className="mx-auto max-w-4xl border-r border-l px-6 py-6 lg:p-8">
         <h1 className="font-bold text-3xl lg:text-4xl">
           SUPERVEA COOKIE POLICY
         </h1>

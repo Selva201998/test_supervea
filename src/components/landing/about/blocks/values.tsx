@@ -46,7 +46,7 @@ const VALUES = [
 ];
 
 const gridItemClass =
-    "bg-gradient-to-b from-muted/50 to-background p-12 space-y-2 rounded-md shadow-sm border transition-all duration-300 hover:shadow-md hover:-translate-y-1 hover:scale-[1.02]";
+    "bg-gradient-to-b from-muted/50 to-background p-6 space-y-2 rounded-md shadow-sm border transition-all duration-300 hover:shadow-md hover:-translate-y-1 hover:scale-[1.02]";
 
 function getIconComponent(iconName: string): LucideIcon | null {
     const IconComponent = ICON_MAP[iconName] as LucideIcon | undefined;
@@ -84,9 +84,9 @@ const transitionVariants = {
 const Values = () => {
     return (
         <section className="border-b">
-            <div className="relative mx-auto max-w-4xl border-r border-l px-8 py-8">
-                <h2 className="mb-8 font-bold text-3xl md:mb-8 lg:text-4xl">What we Value.</h2>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-1 lg:grid-cols-3">
+            <div className="relative mx-auto max-w-6xl border-r border-l px-6 py-6 lg:px-10 lg:py-8">
+                <h2 className="mb-8 font-bold text-3xl lg:text-4xl">What we Value.</h2>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {VALUES.map((benefit) => {
                         const IconComponent = getIconComponent(benefit.icon);
                         return (

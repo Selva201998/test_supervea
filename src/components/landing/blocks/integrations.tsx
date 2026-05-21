@@ -390,7 +390,7 @@ export function Integrations() {
     <section className="relative w-full overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-12">
       <MaxWidthWrapper className="relative border-r border-l pt-8 pb-8 lg:pt-10 lg:pb-12">
         {/* Section header */}
-        <div className="mb-12 flex flex-col items-center gap-3 text-center">
+        <div className="mb-8 flex flex-col items-center gap-3 text-center lg:mb-12">
           <div className="mb-2">
             <SectionBadge title="Integrations" />
           </div>

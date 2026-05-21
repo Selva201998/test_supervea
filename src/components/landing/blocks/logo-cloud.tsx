@@ -8,7 +8,7 @@ const LOGOS = [
   { name: "Nike", src: "https://cdn.simpleicons.org/nike" },
   { name: "Lemon Squeezy", src: "https://cdn.simpleicons.org/lemonsqueezy" },
   { name: "Laravel", src: "https://cdn.simpleicons.org/laravel" },
-  { name: "OpenAI", src: "https://cdn.simpleicons.org/openai" },
+  { name: "Anthropic", src: "https://cdn.simpleicons.org/anthropic" },
   { name: "Stripe", src: "https://cdn.simpleicons.org/stripe" },
   { name: "Vercel", src: "https://cdn.simpleicons.org/vercel" },
   { name: "Figma", src: "https://cdn.simpleicons.org/figma" },
@@ -17,7 +17,7 @@ const LOGOS = [
 
 export default function LogoCloud() {
   return (
-    <section className="overflow-hidden bg-secondary py-16 dark:bg-background">
+    <section className="overflow-hidden bg-secondary py-8 dark:bg-background lg:py-16">
       <div className="group relative m-auto max-w-7xl px-6">
         <div className="flex flex-col items-center md:flex-row">
           <div className="md:max-w-44 md:border-r md:pr-6">

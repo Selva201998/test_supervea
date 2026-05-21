@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { PropsWithChildren, SVGProps } from "react";
+import BrandLogo from "@/components/common/brand-logo";
 import { Button } from "@/components/ui/button";
 import { useLoginModal } from "@/context/login-modal-context";
 import { useScroll } from "@/hooks/use-scroll";
@@ -98,7 +99,7 @@ export const Header = () => {
                     className="flex items-center space-x-2"
                     href="/"
                   >
-                    <h1 className="font-bold text-xl md:text-2xl">Supervea</h1>
+                    <BrandLogo />
                   </Link>
                 </div>
 
