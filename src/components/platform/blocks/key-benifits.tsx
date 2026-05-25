@@ -115,7 +115,8 @@ export default function KeyBenifits({ BENEFITS = [] }: { BENEFITS?: BENEFIT[] })
                                 Your Supervea Advantage
                             </h2>
                             <p className="mt-2 text-muted-foreground">
-                                Practical improvements that save time, reduce stress, and boost operational efficiency.
+                                Intelligent workflow improvements that reduce operational friction and improve
+                                execution across your tools, teams, and systems.
                             </p>
                         </div>
 

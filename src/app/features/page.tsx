@@ -11,6 +11,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { motion } from "motion/react";
+import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
 import Container from "@/components/common/container";
@@ -387,11 +388,11 @@ export default function Features() {
             <SectionBadge title="Feature Benefits" />
           </Container>
           <Container animation="fadeUp" delay={0.3}>
-            <PageTitle title="Smarter Tools, Sharper Decisions" />
+            <PageTitle title="Smarter Workflows, Better Execution" />
           </Container>
           <Container animation="fadeUp" delay={0.4}>
             <p className="mt-3 text-center opacity-75 text-sm">
-              Your essential AI-powered features for enhanced productivity.
+              Your AI-native capabilities for intelligent coordination, automation, and operational clarity.
             </p>
           </Container>
         </div>
@@ -406,6 +407,21 @@ export default function Features() {
             />
           ))}
         </div>
+
+        <Container animation="fadeUp" delay={0.4}>
+          <div className="mt-12 flex flex-col items-center gap-3 text-center">
+            <p className="text-sm opacity-75">
+              Ready to see it in action? Build your first automation with
+              Instant Workflow.
+            </p>
+            <Link
+              className="rounded-md bg-foreground px-5 py-2.5 font-medium text-background text-sm transition-opacity hover:opacity-90"
+              href="/workspace/workflow"
+            >
+              Try Instant Workflow
+            </Link>
+          </div>
+        </Container>
       </MaxWidthWrapper>
 
       {/* Modal — completely unchanged */}

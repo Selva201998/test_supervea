@@ -18,12 +18,12 @@ function CTA() {
           </div>
           <div className="flex flex-col gap-2">
             <h1 className="text-center font-semibold text-4xl lg:text-5xl">
-              Try our Platform Today!
+              Try Supervea Today
             </h1>
             <p className="max-w-xl text-base text-muted-foreground leading-relaxed tracking-tight">
-              Running your business shouldn't feel like a full-time struggle.
-              Leave behind slow, manual processes and embrace tools that save
-              time, reduce stress, and help you grow faster.
+              Transform how work gets done with AI Workflow Intelligence that
+              streamlines execution, automates coordination, and improves
+              operational efficiency across your tools and systems.
             </p>
           </div>
           <div className="flex flex-row gap-4">

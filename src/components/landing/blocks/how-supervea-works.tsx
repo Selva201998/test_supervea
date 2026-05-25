@@ -95,7 +95,7 @@ const slides = [
     ],
     body: "It analyses emails, calendars, projects, and conversations continuously.",
     closing:
-      "This is where Supervea becomes your virtual executive assistant , not a generic AI.",
+      "This is where Supervea becomes your AI Workflow Intelligence layer , not a generic AI.",
     img: "/assets/app-config-light.png",
     icon: <HeartHandshake size={14} />,
     objectPosition: "top center",
@@ -177,7 +177,7 @@ const slides = [
       "Feel in control, even when things change",
     ],
     closing:
-      "No busywork. No overwhelm. Just a smarter way to work , with an AI executive assistant that truly understands you. Start free, no credit card required.",
+      "No busywork. No overwhelm. Just a smarter way to work , with AI Workflow Intelligence that truly understands you. Start free, no credit card required.",
     img: "/assets/app-dashboard-light.png",
     icon: <Goal size={14} />,
     objectPosition: "top center",

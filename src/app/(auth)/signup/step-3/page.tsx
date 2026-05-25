@@ -79,7 +79,7 @@ export default function Step3Page() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-medium break-words">
-            Activate Your Executive Assistant
+            Activate Your Workflow Intelligence
           </h1>
 
           <p className="text-sm sm:text-md text-gray-600 mt-2 break-words">

@@ -1,16 +1,16 @@
 import { UserGroup } from "@/components/icons/user-group";
-import { CUSTOMER_LIST } from "@/lib/nav-content";
+import { SOLUTIONS_LIST } from "@/lib/nav-content";
 import { cn } from "@/lib/utils";
 import { ContentLinkCard, contentTitleClassName } from "./shared";
 
-const CustomersContent = () => {
+const SolutionsContent = () => {
     return (
         <div className="flex w-[400px] flex-col">
             <div className="flex h-full flex-col px-6 py-4">
                 <ContentLinkCard
                     className="-mx-2"
-                    description={"Learn how our customers are using our platform."}
-                    href={"/"}
+                    description={"AI Workflow Intelligence built around how your business actually operates."}
+                    href={"#"}
                     icon={
                         <div className="shrink-0 rounded-[10px] border border-neutral-200 bg-white/50 p-1 dark:border-white/20 dark:bg-white/10">
                             <UserGroup
@@ -21,17 +21,17 @@ const CustomersContent = () => {
                             />
                         </div>
                     }
-                    key={"customer-stories"}
+                    key={"solutions-overview"}
                     showArrow
-                    title={"Customer Stories"}
+                    title={"Solutions Overview"}
                 />
             </div>
             <div className="px-4 pb-4">
                 <p className={cn(contentTitleClassName, "mb-2 border-black-100 border-b pb-2 pl-2")}>
-                    For every company size
+                    Explore by capability
                 </p>
                 <div className="grid grid-cols-1 gap-2">
-                    {CUSTOMER_LIST.map(({ icon: Icon, title, href, description }) => (
+                    {SOLUTIONS_LIST.map(({ icon: Icon, title, href, description }) => (
                         <ContentLinkCard
                             description={description}
                             href={href}
@@ -51,4 +51,4 @@ const CustomersContent = () => {
     );
 };
 
-export default CustomersContent;
+export default SolutionsContent;
