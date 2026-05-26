@@ -6,10 +6,9 @@ export type EventItem = {
   title: string;
   time: string;
   date: string;
-
-  // NEW
   description?: string;
   location?: string;
+  stakeHolders?: string;
   color?: string;
 };
 
