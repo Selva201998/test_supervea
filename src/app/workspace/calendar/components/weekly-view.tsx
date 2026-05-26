@@ -13,6 +13,9 @@ type Props = {
   onPrev: () => void;
   onNext: () => void;
   onDayClick: (date: Date) => void;
+
+  // Event details dialog
+  onEventClick: (event: EventItem) => void;
 };
 
 export default function WeeklyView({
@@ -21,19 +24,27 @@ export default function WeeklyView({
   onPrev,
   onNext,
   onDayClick,
+  onEventClick,
 }: Props) {
   const today = new Date();
 
   const startOfWeek = new Date(currentDate);
+
   startOfWeek.setDate(currentDate.getDate() - currentDate.getDay());
 
-  const weekDays = Array.from({ length: 7 }).map((_, i) => {
+  const weekDays = Array.from({
+    length: 7,
+  }).map((_, i) => {
     const date = new Date(startOfWeek);
+
     date.setDate(startOfWeek.getDate() + i);
+
     return date;
   });
 
-  const hours = Array.from({ length: 24 }).map((_, i) => i);
+  const hours = Array.from({
+    length: 24,
+  }).map((_, i) => i);
 
   const monthName = currentDate.toLocaleString("default", {
     month: "long",
@@ -41,8 +52,12 @@ export default function WeeklyView({
 
   const year = currentDate.getFullYear();
 
-  // ✅ SINGLE SOURCE OF TRUTH (CRITICAL)
-  const gridTemplate = "60px repeat(7, 120px)";
+  // ✅ Equal width columns
+  const timeColumnWidth = "60px";
+
+  const dayColumnWidth = "140px";
+
+  const gridTemplate = `${timeColumnWidth} repeat(7, ${dayColumnWidth})`;
 
   return (
     <div className="bg-white rounded-xl shadow-sm pt-4 px-3 sm:px-4 md:px-6 pb-4">
@@ -69,18 +84,27 @@ export default function WeeklyView({
 
       {/* Calendar */}
       <div className="border border-gray-200 rounded-md overflow-hidden">
-        {/* ✅ Horizontal Scroll */}
+        {/* Horizontal Scroll */}
         <div className="overflow-x-auto">
-          <div className="min-w-max">
+          {/* Fixed total width */}
+          <div
+            style={{
+              width: `calc(${timeColumnWidth} + (7 * ${dayColumnWidth}))`,
+            }}
+          >
             {/* Vertical Scroll */}
             <div className="overflow-y-auto h-[500px] sm:h-[600px]">
-              {/* Header Row */}
+              {/* Header */}
               <div
                 className="grid border-b border-gray-200 bg-white sticky top-0 z-10"
-                style={{ gridTemplateColumns: gridTemplate }}
+                style={{
+                  gridTemplateColumns: gridTemplate,
+                }}
               >
+                {/* Empty Corner */}
                 <div className="border-r border-gray-200 bg-gray-50" />
 
+                {/* Days */}
                 {weekDays.map((date, index) => {
                   const isToday =
                     today.getDate() === date.getDate() &&
@@ -90,7 +114,7 @@ export default function WeeklyView({
                   return (
                     <div
                       key={index}
-                      className="flex flex-col items-center py-2 sm:py-3 border-r border-gray-200 last:border-r-0"
+                      className="flex flex-col items-center py-2 sm:py-3 border-r border-gray-200"
                     >
                       <div className="text-[10px] sm:text-[11px] uppercase tracking-wide text-gray-500">
                         {date.toLocaleString("default", {
@@ -117,20 +141,56 @@ export default function WeeklyView({
                 <div
                   key={hour}
                   className="grid border-t border-gray-200"
-                  style={{ gridTemplateColumns: gridTemplate }}
+                  style={{
+                    gridTemplateColumns: gridTemplate,
+                  }}
                 >
                   {/* Time */}
                   <div className="h-[50px] sm:h-[60px] px-1 sm:px-2 pt-1 sm:pt-2 text-[10px] sm:text-xs text-gray-400 border-r border-gray-200 bg-gray-50">
-                    {hour.toString().padStart(2, "0")}:00
+                    {hour.toString().padStart(2, "0")}
+                    :00
                   </div>
 
-                  {/* Slots */}
-                  {weekDays.map((_, index) => (
-                    <div
-                      key={index}
-                      className="h-[50px] sm:h-[60px] border-r border-gray-200 last:border-r-0"
-                    />
-                  ))}
+                  {/* Day Slots */}
+                  {weekDays.map((date, index) => {
+                    const hourLabel = hour.toString().padStart(2, "0");
+
+                    // Match events
+                    const matchingEvents = events.filter((event) => {
+                      const eventDate = new Date(event.date);
+
+                      return (
+                        eventDate.getDate() === date.getDate() &&
+                        eventDate.getMonth() === date.getMonth() &&
+                        eventDate.getFullYear() === date.getFullYear() &&
+                        event.time.startsWith(hourLabel)
+                      );
+                    });
+
+                    return (
+                      <div
+                        key={index}
+                        onClick={() => onDayClick(date)}
+                        className="h-[50px] sm:h-[60px] border-r border-gray-200 p-1 overflow-hidden hover:bg-gray-50 cursor-pointer"
+                      >
+                        <div className="space-y-1">
+                          {matchingEvents.map((event) => (
+                            <div
+                              key={event.id}
+                              onClick={(e) => {
+                                e.stopPropagation();
+
+                                onEventClick(event);
+                              }}
+                              className="bg-blue-100 text-[10px] sm:text-xs px-1 py-[2px] rounded truncate cursor-pointer hover:bg-blue-200"
+                            >
+                              {event.time} {event.title}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               ))}
             </div>

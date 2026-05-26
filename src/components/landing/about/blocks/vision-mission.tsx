@@ -16,8 +16,8 @@ const ToggleVisionMission = () => {
     };
 
     return (
-        <section className="border-t border-b">
-            <div className="mx-auto max-w-4xl border-r border-l p-8">
+        <section className="border-b">
+            <div className="mx-auto max-w-6xl border-r border-l px-6 py-6 lg:px-10 lg:py-8">
                 <div className={cn("relative z-1 flex w-fit border-b bg-transparent")}>
                     {/* Vision */}
                     <button
@@ -56,15 +56,15 @@ const ToggleVisionMission = () => {
                 </div>
 
                 {/* Content */}
-                <div className="py-2">
+                <div className="pt-4">
                     {selected === "0" ? (
-                        <p className="mt-2 text-gray-600 dark:text-gray-300">
+                        <p className="text-muted-foreground">
                             A world that embraces a harmonious relationship between Agentic AI and humans, unburdened by
                             routine tasks, travel logistics, and administrative blockers, so people can focus on what
                             matters most.
                         </p>
                     ) : (
-                        <p className="mt-2 text-gray-600 dark:text-gray-300">
+                        <p className="text-muted-foreground">
                             To redefine how humans lead, work, and travel by delivering a trusted AI Executive Assistant
                             that eliminates chaos, enhances focus, and empowers users to prioritise what matters most.
                         </p>

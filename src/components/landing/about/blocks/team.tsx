@@ -31,9 +31,9 @@ const Team = () => {
     // ];
     return (
         <section className="border-b">
-            <div className="mx-auto max-w-4xl border-r border-l px-8 py-8">
-                <h2 className="mb-4 font-bold text-4xl md:mb-8 lg:text-3xl">Our Team</h2>
-                <div className="mb-8">
+            <div className="mx-auto max-w-6xl border-r border-l px-6 py-6 lg:px-10 lg:py-8">
+                <h2 className="mb-6 font-bold text-3xl lg:text-4xl">Our Team</h2>
+                <div>
                     <p className="mb-4 text-muted-foreground">
                         We are a globally distributed team of engineers, researchers, designers, and strategists based
                         across London, California, Washington, India, Germany, South Africa and Canada. Together, we are

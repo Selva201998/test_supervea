@@ -68,7 +68,7 @@ const PlatformContent = () => {
               <NavigationMenuLink asChild key={`${title}-${href}`}>
                 <Link
                   className={cn(
-                    "-mx-2 group rounded-[8px] p-2 transition-colors hover:bg-neutral-100/70 active:bg-neutral-100 dark:active:bg-white/20 dark:hover:bg-white/[0.15]",
+                    "-mx-2 group rounded-[8px] p-2 transition-colors hover:bg-blue-100 active:bg-blue-100 dark:active:bg-white/20 dark:hover:bg-white/[0.15]",
                   )}
                   href={href}
                 >
@@ -91,7 +91,7 @@ const PlatformContent = () => {
                         </p>
                       )}
                     </div>
-                    <ExpandingArrow className="-ml-6 invisible h-4 w-4 text-neutral-700 group-aria-selected:visible sm:group-hover:visible dark:text-white/80" />
+                    <ExpandingArrow className="-ml-6 invisible h-4 w-4 text-neutral-700 group-aria-selected:visible sm:group-hover:visible group-hover:text-blue-600 dark:text-white/80" />
                   </div>
                 </Link>
               </NavigationMenuLink>

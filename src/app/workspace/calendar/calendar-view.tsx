@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useProductivityStore } from "@/store/productivity-store";
 import UIRenderer from "../components/ai/renderer/ui-renderer";
-import { UIBlock, CalendarActionBlock } from "../components/ai/schema";
+import { UIBlock } from "../components/ai/schema";
 import AIComposer from "../components/ai/ai-composer";
 import { mutationRegistry } from "../lib/mutation-registry";
 import MonthlyView from "./components/monthly-view";
 import WeeklyView from "./components/weekly-view";
 import DailyView from "./components/daily-view";
 import EventModal from "./components/event-modal";
+import EventDetailsDialog from "./components/event-details-dialog";
 
 type ViewMode = "month" | "week" | "day";
 
@@ -24,9 +26,12 @@ export default function CalendarView() {
 
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState<any | null>(null);
+
+  const [isEventDialogOpen, setIsEventDialogOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const [events, setEvents] = useState([
+  /*   const [tasks, setTasks] = useState([
     {
       id: "1",
       title: "Planning",
@@ -39,18 +44,31 @@ export default function CalendarView() {
       time: "15:00",
       date: "2026-02-24",
     },
-  ]);
+  ]); */
 
-  const [tasks, setTasks] = useState([
-    { id: "t1", title: "Prepare weekly report" },
-  ]);
+  const { events, tasks, addEvent, addTask, toggleTask, updateEvent } =
+    useProductivityStore();
+
+  const recentEvents = [...events]
+    .sort((a, b) => {
+      const aDate = new Date(`${a.date}T${a.time}`).getTime();
+
+      const bDate = new Date(`${b.date}T${b.time}`).getTime();
+
+      return bDate - aDate;
+    })
+    .slice(0, 8);
 
   const [newTask, setNewTask] = useState("");
 
-  function addTask() {
+  function handleAddTask() {
     if (!newTask.trim()) return;
 
-    setTasks((prev) => [...prev, { id: crypto.randomUUID(), title: newTask }]);
+    addTask({
+      id: crypto.randomUUID(),
+      title: newTask,
+      completed: false,
+    });
 
     setNewTask("");
   }
@@ -113,17 +131,14 @@ export default function CalendarView() {
     }
 
     handler(payload, {
-      setEvents,
+      addEvent,
+      addTask,
+      toggleTask,
+      updateEvent,
     });
   }
 
   function handleDayClick(date: Date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    const formatted = `${year}-${month}-${day}`;
-
     setSelectedDate(date);
     setIsModalOpen(true);
   }
@@ -132,20 +147,19 @@ export default function CalendarView() {
     if (!selectedDate) return;
 
     const year = selectedDate.getFullYear();
+
     const month = String(selectedDate.getMonth() + 1).padStart(2, "0");
+
     const day = String(selectedDate.getDate()).padStart(2, "0");
 
     const formatted = `${year}-${month}-${day}`;
 
-    setEvents((prev) => [
-      ...prev,
-      {
-        id: crypto.randomUUID(),
-        title,
-        time,
-        date: formatted,
-      },
-    ]);
+    addEvent({
+      id: crypto.randomUUID(),
+      title,
+      time,
+      date: formatted,
+    });
 
     setIsModalOpen(false);
   }
@@ -183,12 +197,12 @@ export default function CalendarView() {
         {/* 🔹 Mobile Sidebar Drawer */}
         <div
           className={`
-    fixed lg:hidden z-50
-    top-0 left-0 h-full w-64
-    bg-white border-r
-    transform transition-transform duration-200
-    ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-  `}
+            fixed lg:hidden z-50
+            top-0 left-0 h-full w-64
+            bg-white border-r
+            transform transition-transform duration-200
+            ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+          `}
         >
           <div className="p-4 border-b flex justify-between items-center">
             <span className="font-semibold">Calendar Menu</span>
@@ -197,17 +211,28 @@ export default function CalendarView() {
           </div>
 
           <div className="p-4 space-y-2 text-sm">
-            <div className="p-2 rounded hover:bg-gray-100 cursor-pointer">
-              Optimize Schedule
-            </div>
+            {recentEvents.length > 0 ? (
+              recentEvents.map((event) => (
+                <button
+                  key={event.id}
+                  onClick={() => {
+                    setSelectedEvent(event);
+                    setIsEventDialogOpen(true);
 
-            <div className="p-2 rounded hover:bg-gray-100 cursor-pointer">
-              Weekly Planning
-            </div>
+                    setSidebarOpen(false);
+                  }}
+                  className="w-full text-left p-3 rounded bg-gray-100 hover:bg-gray-200 transition"
+                >
+                  <div className="font-medium truncate">{event.title}</div>
 
-            <div className="p-2 rounded hover:bg-gray-100 cursor-pointer">
-              Review Tasks
-            </div>
+                  <div className="text-xs text-gray-500 mt-1">
+                    {event.date} • {event.time}
+                  </div>
+                </button>
+              ))
+            ) : (
+              <div className="text-gray-400 text-sm">No recent events</div>
+            )}
           </div>
         </div>
 
@@ -216,11 +241,26 @@ export default function CalendarView() {
           <div className="font-semibold text-sm mb-4">Calendar History</div>
 
           <div className="space-y-2 text-sm">
-            <div className="p-2 bg-gray-100 rounded">Optimize Schedule</div>
+            {recentEvents.length > 0 ? (
+              recentEvents.map((event) => (
+                <button
+                  key={event.id}
+                  onClick={() => {
+                    setSelectedEvent(event);
+                    setIsEventDialogOpen(true);
+                  }}
+                  className="w-full text-left p-3 bg-gray-100 rounded hover:bg-gray-200 transition"
+                >
+                  <div className="font-medium truncate">{event.title}</div>
 
-            <div className="p-2 bg-gray-100 rounded">Weekly Planning</div>
-
-            <div className="p-2 bg-gray-100 rounded">Review Tasks</div>
+                  <div className="text-xs text-gray-500 mt-1">
+                    {event.date} • {event.time}
+                  </div>
+                </button>
+              ))
+            ) : (
+              <div className="text-gray-400 text-sm">No recent events</div>
+            )}
           </div>
         </aside>
 
@@ -251,6 +291,10 @@ export default function CalendarView() {
                   onPrev={goToPreviousMonth}
                   onNext={goToNextMonth}
                   onDayClick={handleDayClick}
+                  onEventClick={(event) => {
+                    setSelectedEvent(event);
+                    setIsEventDialogOpen(true);
+                  }}
                 />
               )}
 
@@ -261,6 +305,10 @@ export default function CalendarView() {
                   onPrev={goToPreviousWeek}
                   onNext={goToNextWeek}
                   onDayClick={handleDayClick}
+                  onEventClick={(event) => {
+                    setSelectedEvent(event);
+                    setIsEventDialogOpen(true);
+                  }}
                 />
               )}
 
@@ -271,6 +319,10 @@ export default function CalendarView() {
                   onPrev={goToPreviousDay}
                   onNext={goToNextDay}
                   onDayClick={handleDayClick}
+                  onEventClick={(event) => {
+                    setSelectedEvent(event);
+                    setIsEventDialogOpen(true);
+                  }}
                 />
               )}
             </div>
@@ -297,7 +349,7 @@ export default function CalendarView() {
                   className="flex-1 min-w-0 border px-3 py-2 rounded-md text-sm"
                 />
                 <button
-                  onClick={addTask}
+                  onClick={handleAddTask}
                   className="w-full sm:w-auto sm:mt-0 mt-1 bg-black text-white px-4 py-2 rounded-md text-sm"
                 >
                   Add
@@ -322,6 +374,11 @@ export default function CalendarView() {
           onCreate={handleCreateEvent}
         />
       )}
+      <EventDetailsDialog
+        event={selectedEvent}
+        open={isEventDialogOpen}
+        onClose={() => setIsEventDialogOpen(false)}
+      />
     </div>
   );
 }

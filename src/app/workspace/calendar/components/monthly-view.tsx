@@ -13,12 +13,14 @@ export default function MonthlyView({
   onPrev,
   onNext,
   onDayClick,
+  onEventClick,
 }: {
   events: any[];
   currentDate: Date;
   onPrev: () => void;
   onNext: () => void;
   onDayClick: (date: Date) => void;
+  onEventClick: (event: EventItem) => void;
 }) {
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
@@ -130,8 +132,12 @@ export default function MonthlyView({
                         .map((e) => (
                           <div
                             key={e.id}
-                            onClick={(ev) => ev.stopPropagation()}
-                            className="bg-blue-100 px-1 py-[2px] rounded truncate"
+                            onClick={(ev) => {
+                              ev.stopPropagation();
+
+                              onEventClick(e);
+                            }}
+                            className="bg-blue-100 px-1 py-[2px] rounded truncate cursor-pointer hover:bg-blue-200"
                           >
                             {e.time} {e.title}
                           </div>

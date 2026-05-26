@@ -61,16 +61,16 @@ import Container from "@/components/common/container";
 const TestimonialsSection = () => {
     return (
         <section className="overflow-hidden border-b bg-background">
-            <div className="mx-auto max-w-4xl border-r border-l">
-                <div className="grid grid-cols-1 items-start md:grid-cols-2 lg:grid-cols-2">
-                    <Container animation="fadeUp" delay={1.8}>
-                        <TestimonialCard
-                            {...testimonials[0]}
-                            className="border-b sm:border-b md:border-r md:border-b-0"
-                        />
+            <div className="mx-auto max-w-6xl border-r border-l px-6 py-6 lg:px-10 lg:py-8">
+                <p className="mb-6 font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">
+                    From the team
+                </p>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <Container animation="fadeUp" delay={0.4}>
+                        <TestimonialCard {...testimonials[0]} />
                     </Container>
-                    <Container animation="fadeUp" delay={2.2}>
-                        <TestimonialCard {...testimonials[1]} className="" />
+                    <Container animation="fadeUp" delay={0.6}>
+                        <TestimonialCard {...testimonials[1]} />
                     </Container>
                 </div>
             </div>
@@ -83,24 +83,24 @@ const TestimonialCard = ({
     image,
     name,
     role,
-    className,
 }: {
     text: string;
     image: string;
     name: string;
     role: string;
-    className?: string;
 }) => (
-    <div className={`p-10 ${className}`}>
-        <p className="mb-4 text-muted-foreground leading-relaxed">"{text}"</p>
-        <div className="flex items-center gap-3">
-            <Image alt={name} className="h-10 w-10 rounded-full" height={40} src={image} width={40} />
+    <figure className="flex h-full flex-col justify-between rounded-xl border bg-gradient-to-b from-muted/20 to-background p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-sm">
+        <blockquote>
+            <p className="text-foreground leading-relaxed">&ldquo;{text}&rdquo;</p>
+        </blockquote>
+        <figcaption className="mt-6 flex items-center gap-3">
+            <Image alt={name} className="h-10 w-10 rounded-full object-cover" height={40} src={image} width={40} />
             <div>
-                <h4 className="font-medium text-sm">{name}</h4>
+                <h4 className="font-medium text-foreground text-sm">{name}</h4>
                 <p className="text-muted-foreground text-xs">{role}</p>
             </div>
-        </div>
-    </div>
+        </figcaption>
+    </figure>
 );
 
 export default TestimonialsSection;

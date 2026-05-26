@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BrandLogo from "@/components/common/brand-logo";
 import DownloadFromAppStore from "@/components/icons/download-from-app-store";
 import { Github } from "@/components/icons/github";
 import { LinkedIn } from "@/components/icons/linkedin";
@@ -18,14 +19,17 @@ const socials = [
   },
 ];
 
-const footerSections = [
+type FooterLink = { name: string; href: string; disabled?: boolean; external?: boolean };
+type FooterSection = { title: string; links: FooterLink[] };
+
+const footerSections: FooterSection[] = [
   {
     title: "Resources",
     links: [
       { name: "FAQ", href: "/#faq" },
       { name: "Integration", href: "/integration-details" },
       // { name: "Pricing", href: "/pricing" },
-      { name: "Get Started", href: "/" },
+      { name: "Get Started", href: "/", disabled: true },
     ],
   },
   {
@@ -45,7 +49,7 @@ const footerSections = [
     links: [
       { name: "About", href: "/company/about" },
       { name: "Careers", href: "/company/careers" },
-      { name: "Contact", href: "/company/contact" },
+      { name: "Contact", href: "mailto:support@supervea.com", external: true },
       //{ name: "Status", href: "/company/status" },
       { name: "Terms of Use", href: "/legal/terms" },
       { name: "Privacy Policy", href: "/legal/privacy" },
@@ -61,7 +65,7 @@ const Footer = () => {
         <div className="col-span-2 flex flex-col justify-between gap-6 md:col-span-1">
           <div className="flex flex-col gap-2">
             <div className="flex items-center space-x-2">
-              <h2 className="font-bold text-2xl">Supervea</h2>
+              <BrandLogo />
             </div>
             <div className="flex items-center gap-3">
               {socials.map(({ name, icon: Icon, href }) => (
@@ -99,12 +103,29 @@ const Footer = () => {
                 <ul className="space-y-2">
                   {section.links.map((link) => (
                     <li key={link.name}>
-                      <Link
-                        className="text-gray-400 text-xs transition-colors hover:text-white"
-                        href={link.href}
-                      >
-                        {link.name}
-                      </Link>
+                      {link.disabled ? (
+                        <span
+                          aria-disabled="true"
+                          className="cursor-not-allowed text-gray-600 text-xs"
+                          title="Coming soon"
+                        >
+                          {link.name}
+                        </span>
+                      ) : link.external ? (
+                        <a
+                          className="text-gray-400 text-xs transition-colors hover:text-white"
+                          href={link.href}
+                        >
+                          {link.name}
+                        </a>
+                      ) : (
+                        <Link
+                          className="text-gray-400 text-xs transition-colors hover:text-white"
+                          href={link.href}
+                        >
+                          {link.name}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

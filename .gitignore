@@ -51,3 +51,7 @@ next-env.d.ts
 next/
 FETCH_HEAD
 node_modules/
+
+# Local reference docs (not committed)
+SUPERVEA_UX_OVERVIEW.html
+SUPERVEA_UX_OVERVIEW.pdf

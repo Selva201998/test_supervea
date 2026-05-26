@@ -27,9 +27,15 @@ function CTA() {
             </p>
           </div>
           <div className="flex flex-row gap-4">
-            <Button className="gap-4" onClick={openSignup} disabled>
-              Sign up here <MoveRight className="h-4 w-4" />
-            </Button>
+            <div className="group relative w-fit rounded-full bg-gradient-to-b from-neutral-400/30 to-neutral-700/10 p-[1px] shadow-sm transition-shadow hover:shadow-[0_0_20px_-4px_rgba(0,0,0,0.35)]">
+              <Button
+                className="relative h-10 gap-2 rounded-full bg-neutral-950 px-7 font-medium text-[13px] text-white tracking-tight ring-1 ring-inset ring-white/10 transition-colors hover:bg-neutral-800 hover:text-white"
+                disabled
+                onClick={openSignup}
+              >
+                Sign up here <MoveRight className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
         </div>
       </Container>

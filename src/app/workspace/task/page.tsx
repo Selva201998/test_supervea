@@ -2,17 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useProductivityStore } from "@/store/productivity-store";
+
 import TaskHistorySidebar from "../components/task/task-history-sidebar";
 import AIComposer from "../components/ai/ai-composer";
-
-type Task = {
-  id: string;
-  title: string;
-  completed: boolean;
-  priority: "low" | "medium" | "high";
-  date?: string;
-  time?: string;
-};
 
 type TaskForm = {
   title: string;
@@ -22,9 +15,24 @@ type TaskForm = {
 };
 
 const TASK_TEMPLATES: TaskForm[] = [
-  { title: "Weekly Planning", priority: "high", date: "", time: "" },
-  { title: "Prioritize Tasks", priority: "medium", date: "", time: "" },
-  { title: "Clean Backlog", priority: "low", date: "", time: "" },
+  {
+    title: "Weekly Planning",
+    priority: "high",
+    date: "",
+    time: "",
+  },
+  {
+    title: "Prioritize Tasks",
+    priority: "medium",
+    date: "",
+    time: "",
+  },
+  {
+    title: "Clean Backlog",
+    priority: "low",
+    date: "",
+    time: "",
+  },
 ];
 
 export default function TasksPage() {
@@ -45,7 +53,8 @@ export default function TasksPage() {
     time: "",
   });
 
-  const [tasks, setTasks] = useState<Task[]>([]);
+  // ✅ Zustand Store
+  const { tasks, addTask, toggleTask, deleteTask } = useProductivityStore();
 
   const [activeTab, setActiveTab] = useState<
     "today" | "upcoming" | "completed"
@@ -65,30 +74,39 @@ export default function TasksPage() {
     return true;
   });
 
-  function addTask() {
+  // ✅ Add Task
+  function handleAddTask() {
     if (!taskForm.title.trim()) return;
 
-    setTasks((prev) => [
-      ...prev,
-      {
-        id: crypto.randomUUID(),
-        title: taskForm.title,
-        completed: false,
-        priority: taskForm.priority,
-        date: taskForm.date,
-        time: taskForm.time,
-      },
-    ]);
+    addTask({
+      id: crypto.randomUUID(),
+      title: taskForm.title,
+      completed: false,
+      priority: taskForm.priority,
+      date: taskForm.date,
+      time: taskForm.time,
+    });
+
+    // Reset form
+    setTaskForm({
+      title: "",
+      priority: "medium",
+      date: "",
+      time: "",
+    });
   }
 
   function openHistoryTemplate(template: TaskForm) {
     setPreviousForm(taskForm);
+
     setTaskForm(template);
+
     setInputMode("historyPreview");
   }
 
   function restorePreviousForm() {
     if (previousForm) setTaskForm(previousForm);
+
     setInputMode("default");
   }
 
@@ -101,7 +119,7 @@ export default function TasksPage() {
       {/* HEADER */}
       <div className="h-14 border-b bg-white flex items-center justify-between px-6">
         <div className="flex items-center gap-3">
-          {/* MOBILE MENU BUTTON */}
+          {/* MOBILE MENU */}
           <button className="lg:hidden" onClick={() => setSidebarOpen(true)}>
             ☰
           </button>
@@ -146,6 +164,7 @@ export default function TasksPage() {
             templates={TASK_TEMPLATES}
             onSelectTemplate={(template) => {
               openHistoryTemplate(template);
+
               setSidebarOpen(false);
             }}
           />
@@ -159,7 +178,7 @@ export default function TasksPage() {
           />
         </div>
 
-        {/* MAIN WORKSPACE */}
+        {/* MAIN */}
         <div className="flex-1 flex flex-col overflow-hidden">
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             {/* TABS */}
@@ -232,12 +251,14 @@ export default function TasksPage() {
                   className="border px-3 py-2 rounded-md text-sm"
                 >
                   <option value="low">Low</option>
+
                   <option value="medium">Medium</option>
+
                   <option value="high">High</option>
                 </select>
 
                 <button
-                  onClick={addTask}
+                  onClick={handleAddTask}
                   className="bg-black text-white px-4 py-2 rounded-md text-sm"
                 >
                   Add
@@ -245,7 +266,7 @@ export default function TasksPage() {
               </div>
             )}
 
-            {/* HISTORY PREVIEW MODE */}
+            {/* HISTORY PREVIEW */}
             {inputMode === "historyPreview" && (
               <div className="bg-white rounded-lg shadow-sm p-6">
                 <div className="text-lg font-semibold mb-4">
@@ -272,30 +293,30 @@ export default function TasksPage() {
             {/* TASK TABLE */}
             <div className="bg-white rounded-lg shadow-sm p-6">
               <div className="border rounded-md overflow-hidden">
+                {/* HEADER */}
                 <div className="grid grid-cols-6 text-xs font-semibold text-gray-500 border-b p-3 bg-gray-50">
-                  <div></div>
+                  <div />
+
                   <div>Task</div>
+
                   <div>Time</div>
+
                   <div>Date</div>
+
                   <div>Priority</div>
-                  <div></div>
+
+                  <div />
                 </div>
 
+                {/* ROWS */}
                 {filteredTasks.map((task) => (
                   <div
                     key={task.id}
                     className="grid grid-cols-6 items-center border-b p-3 text-sm hover:bg-gray-50"
                   >
+                    {/* TOGGLE */}
                     <button
-                      onClick={() =>
-                        setTasks((prev) =>
-                          prev.map((t) =>
-                            t.id === task.id
-                              ? { ...t, completed: !t.completed }
-                              : t,
-                          ),
-                        )
-                      }
+                      onClick={() => toggleTask(task.id)}
                       className={`w-5 h-5 rounded-full border ${
                         task.completed
                           ? "bg-black border-black"
@@ -303,6 +324,7 @@ export default function TasksPage() {
                       }`}
                     />
 
+                    {/* TITLE */}
                     <div
                       className={
                         task.completed ? "line-through text-gray-400" : ""
@@ -311,10 +333,13 @@ export default function TasksPage() {
                       {task.title}
                     </div>
 
+                    {/* TIME */}
                     <div className="text-gray-600">{task.time || "-"}</div>
 
+                    {/* DATE */}
                     <div className="text-gray-600">{task.date || "-"}</div>
 
+                    {/* PRIORITY */}
                     <div>
                       <span
                         className={`px-2 py-1 text-xs rounded ${
@@ -329,10 +354,9 @@ export default function TasksPage() {
                       </span>
                     </div>
 
+                    {/* DELETE */}
                     <button
-                      onClick={() =>
-                        setTasks((prev) => prev.filter((t) => t.id !== task.id))
-                      }
+                      onClick={() => deleteTask(task.id)}
                       className="text-xs text-red-500"
                     >
                       Delete
@@ -340,6 +364,7 @@ export default function TasksPage() {
                   </div>
                 ))}
 
+                {/* EMPTY */}
                 {filteredTasks.length === 0 && (
                   <div className="p-4 text-sm text-gray-400">No tasks.</div>
                 )}
@@ -357,7 +382,7 @@ export default function TasksPage() {
             </div>
           </div>
 
-          {/* AI COMPOSER */}
+          {/* AI */}
           <AIComposer onSend={handleSend} />
         </div>
       </div>

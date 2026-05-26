@@ -29,22 +29,19 @@ const CareersPage = () => {
 
     return (
         <main>
-            <Container animation="fadeUp" delay={0.8}>
+            <Container animation="fadeUp" delay={0.2}>
                 <HeroSection />
             </Container>
-            <Container animation="fadeUp" delay={0.8}>
+            <Container animation="fadeUp" delay={0.3}>
                 <QuoteSection scrollToOpenRoles={scrollToSection} />
             </Container>
-            <Container animation="fadeUp" delay={0.8}>
+            <Container animation="fadeUp" delay={0.3}>
                 <TestimonialsSection />
             </Container>
-            <Container animation="fadeUp" delay={1}>
+            <Container animation="fadeUp" delay={0.3}>
                 <ProductNucleusSection />
             </Container>
-            {/* <Container animation="fadeUp" delay={1}>
-                <ProductsSection />
-            </Container> */}
-            <Container animation="fadeUp" delay={1.2}>
+            <Container animation="fadeUp" delay={0.3}>
                 <WhyJoinUsSection />
             </Container>
             {/* <JobsSection ref={openRolesSectionRef} /> */}

@@ -2,197 +2,186 @@
 
 import type { Variants } from "motion/react";
 import Link from "next/link";
-import IntegrationIllustration1 from "@/components/platform/assets/integration-illustration1";
 import IntegrationIllustration2 from "@/components/platform/assets/integration-illustration2";
-import IntegrationIllustration3 from "@/components/platform/assets/integration-illustration3";
 import IntegrationIllustration4 from "@/components/platform/assets/integration-illustration4";
-import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const transitionVariants = {
-  item: {
-    hidden: {
-      opacity: 0,
-      filter: "blur(12px)",
-      y: 12,
+    item: {
+        hidden: {
+            opacity: 0,
+            filter: "blur(12px)",
+            y: 12,
+        },
+        visible: {
+            opacity: 1,
+            filter: "blur(0px)",
+            y: 0,
+            transition: {
+                type: "spring",
+                bounce: 0.3,
+                duration: 1.5,
+            },
+        },
     },
-    visible: {
-      opacity: 1,
-      filter: "blur(0px)",
-      y: 0,
-      transition: {
-        type: "spring",
-        bounce: 0.3,
-        duration: 1.5,
-      },
-    },
-  },
 };
 
+type Persona = {
+    title: string;
+    tagline: string;
+    description: string;
+    href: string;
+    illustration?: React.ReactNode;
+};
+
+const FEATURED_PERSONAS: Persona[] = [
+    {
+        title: "Executive Assistants",
+        tagline: "Simplify how you handle schedules, messages, and tasks.",
+        description:
+            "Eliminate administrative blockers, handling repeat duties via AI so you can spend time on important work, like building relationships and making key decisions.",
+        href: "/executive-assistants",
+        illustration: <IntegrationIllustration4 />,
+    },
+    {
+        title: "Professionals",
+        tagline: "Save time, stay organized, and focus on what matters most.",
+        description:
+            "Keep yourself organised and in control. Save time on repetitive tasks, expedite decision making and reduce your workload.",
+        href: "/professionals",
+        illustration: <IntegrationIllustration2 />,
+    },
+];
+
+const COMPACT_PERSONAS: Persona[] = [
+    {
+        title: "Fractional Executives and Entrepreneurs",
+        tagline: "Drive strategy and results without the full-time overhead.",
+        description:
+            "Stay stress-free. Let AI take care of tasks like analysis, planning and approvals for all your engagements. No more getting stuck or missing opportunities, just get more done.",
+        href: "/entrepreneurs",
+    },
+    {
+        title: "Consultants",
+        tagline: "Deliver insights faster and collaborate seamlessly with clients.",
+        description:
+            "Save time and effort automating mundane tasks like client coordination, meeting prep, and report drafting. Concentrate on solving problems, delivering insights, and building client trust.",
+        href: "/consultants",
+    },
+];
+
 export default function PlatformPage() {
-  return (
-    <main>
-      <section className="relative overflow-hidden border-b">
-        <AnimatedGridPattern
-          className={cn(
-            "[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]",
-            "inset-x-0 inset-y-[30%] skew-y-12",
-          )}
-          duration={3}
-          maxOpacity={0.1}
-          numSquares={30}
-        />
-        <div className="relative pt-20">
-          <div
-            aria-hidden
-            className="absolute inset-0 size-full [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--color-background)_75%)]"
-          />
-
-          <div className="mx-auto max-w-7xl px-6">
-            <AnimatedGroup variants={transitionVariants as Variants}>
-              <div className="max-w-xl">
-                <h2 className="text-balance font-semibold text-3xl text-foreground md:text-4xl">
-                  <span className="font-medium text-muted-foreground">
-                    Work Smarter Not Harder,
-                  </span>{" "}
-                  With Agentic AI By Your Side
-                </h2>
-              </div>
-              <p className="mt-4 mb-8 text-lg text-muted-foreground">
-                Supervea is your intelligent partner that automates scheduling,
-                coordination, and admin work — helping you focus on what truly
-                moves the needle.
-              </p>
-            </AnimatedGroup>
-          </div>
-        </div>
-      </section>
-      <section className="border-b">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="space-y-6 border-foreground/5 [--color-border:color-mix(in_oklab,var(--color-foreground)10%,transparent)] sm:space-y-0 sm:divide-y">
-            <div className="grid sm:grid-cols-5 sm:divide-x">
-              <div className="row-start-1 flex items-center justify-center sm:col-span-2 sm:row-start-auto">
-                <IntegrationIllustration4 />
-              </div>
-              <div className="mt-6 flex py-2 align-center sm:col-span-3 sm:mt-0 sm:border-l sm:pl-12">
-                <div className="m-auto">
-                  <h3 className="font-semibold text-foreground text-xl">
-                    Executive Assistants
-                  </h3>
-                  <p className="mt-4 text-lg text-muted-foreground">
-                    Simplify how you handle schedules, messages, and tasks.
-                  </p>
-                  <p>
-                    Eliminate administrative blockers, handling repeat duties
-                    via AI so you can spend time on important work, like
-                    building relationships and making key decisions.
-                  </p>
-                  <Link href="/executive-assistants">
-                    <Button className="mt-4" variant={"outline"}>
-                      Learn More
-                    </Button>
-                  </Link>
+    return (
+        <main>
+            <section className="relative overflow-hidden border-b">
+                <div
+                    aria-hidden
+                    className="absolute inset-0 [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--color-background)_75%)]"
+                />
+                <div
+                    aria-hidden
+                    className="absolute inset-0 opacity-[0.04] [background-image:linear-gradient(to_right,var(--color-foreground)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-foreground)_1px,transparent_1px)] [background-size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black_0%,transparent_70%)]"
+                />
+                <div className="relative mx-auto max-w-7xl px-6 py-16 md:py-20">
+                    <AnimatedGroup variants={transitionVariants as Variants}>
+                        <p className="mb-4 font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">
+                            The Platform
+                        </p>
+                        <h1 className="max-w-3xl text-balance font-semibold text-3xl text-foreground tracking-tight md:text-5xl">
+                            <span className="font-medium text-muted-foreground">Work Smarter, Not Harder —</span> With
+                            Agentic AI By Your Side
+                        </h1>
+                        <p className="mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
+                            Supervea is your intelligent partner that automates scheduling, coordination, and admin
+                            work — helping you focus on what truly moves the needle.
+                        </p>
+                    </AnimatedGroup>
                 </div>
-              </div>
-            </div>
+            </section>
 
-            <div className="grid sm:grid-cols-5 sm:divide-x">
-              <div className="flex py-2 align-center sm:col-span-3 sm:border-r sm:pr-12">
-                <div className="m-auto">
-                  <h3 className="font-semibold text-foreground text-xl">
-                    Fractional Executives and Entrepreneurs
-                  </h3>
-                  <p className="mt-4 text-lg text-muted-foreground">
-                    Drive strategy and results without the full-time overhead.
-                  </p>
-                  <p>
-                    Stay stress-free. Let AI take care of tasks like analysis,
-                    planning and approvals for all your engagements. No more
-                    getting stuck or missing opportunities, just get more done.
-                  </p>
-                  <Link href="/entrepreneurs">
-                    <Button className="mt-4" variant={"outline"}>
-                      Learn More
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-              {/* <div className="row-start-1 flex items-center justify-center sm:col-span-2 sm:row-start-auto">
-                                <IntegrationIllustration1 />
-                            </div> */}
-            </div>
+            <section className="border-b">
+                <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+                    <div className="mb-12 max-w-2xl">
+                        <p className="mb-3 font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">
+                            Built for every role
+                        </p>
+                        <h2 className="font-semibold text-2xl text-foreground tracking-tight md:text-3xl">
+                            Built for the people who run the work.
+                        </h2>
+                        <p className="mt-3 text-muted-foreground">
+                            Purpose-built workflows for every role that depends on clarity, focus, and momentum.
+                        </p>
+                    </div>
 
-            <div className="grid sm:grid-cols-5 sm:divide-x">
-              <div
-                className="row-start-1 flex items-center justify-center sm:col-span-2 sm:row-start-auto"
-                style={{
-                  maskImage: "linear-gradient(#000 50%,transparent)",
-                  width: "100%",
-                }}
-              >
-                <IntegrationIllustration2 />
-              </div>
-              <div className="mt-6 flex py-2 align-center sm:col-span-3 sm:mt-0 sm:border-l sm:pl-12">
-                <div className="m-auto">
-                  <h3 className="font-semibold text-foreground text-xl">
-                    Professionals
-                  </h3>
-                  <p className="mt-4 text-lg text-muted-foreground">
-                    Save time, stay organized, and focus on what matters most.
-                  </p>
-                  <p>
-                    Keep yourself organised and in control. Save time on
-                    repetitive tasks, expedite decision making and reduce your
-                    workload.
-                  </p>
-                  <Link href="/professionals">
-                    <Button className="mt-4" variant={"outline"}>
-                      Learn More
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </div>
+                    <div className="space-y-16 md:space-y-24">
+                        {FEATURED_PERSONAS.map((persona, index) => (
+                            <FeaturedPersonaRow
+                                key={persona.title}
+                                persona={persona}
+                                reverse={index % 2 === 1}
+                            />
+                        ))}
+                    </div>
 
-            <div className="grid sm:grid-cols-5 sm:divide-x">
-              <div className="flex py-2 align-center sm:col-span-3 sm:border-r sm:pr-12">
-                <div className="m-auto">
-                  <h3 className="font-semibold text-foreground text-xl">
-                    Consultants
-                  </h3>
-                  <p className="mt-4 text-lg text-muted-foreground">
-                    Deliver insights faster and collaborate seamlessly with
-                    clients.
-                  </p>
-                  <p>
-                    Save time and effort automating mundane tasks like client
-                    coordination, meeting prep, and report drafting. Concentrate
-                    on solving problems, delivering insights, and building
-                    client trust.
-                  </p>
-                  <Link href="/consultants">
-                    <Button className="mt-4" variant={"outline"}>
-                      Learn More
-                    </Button>
-                  </Link>
+                    <div className="mt-16 grid gap-6 border-t pt-16 md:grid-cols-2 md:gap-8">
+                        {COMPACT_PERSONAS.map((persona) => (
+                            <CompactPersonaCard key={persona.title} persona={persona} />
+                        ))}
+                    </div>
                 </div>
-              </div>
-              {/* <div
-                className="row-start-1 flex items-center justify-center sm:col-span-2 sm:row-start-auto"
-                style={{
-                  maskImage:
-                    "radial-gradient(circle at center, #F8F8F8 30%, transparent 45%)",
-                  width: "100%",
-                }}
-              >
-                <IntegrationIllustration3 />
-              </div> */}
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+            </section>
+        </main>
+    );
 }
+
+const FeaturedPersonaRow = ({ persona, reverse }: { persona: Persona; reverse: boolean }) => {
+    return (
+        <article className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <div
+                className={cn(
+                    "relative overflow-hidden rounded-xl border bg-gradient-to-b from-muted/30 to-background",
+                    reverse && "md:order-2"
+                )}
+            >
+                {persona.illustration}
+            </div>
+            <div className={cn("flex flex-col", reverse && "md:order-1")}>
+                <p className="mb-3 font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">
+                    {persona.title}
+                </p>
+                <h3 className="font-semibold text-2xl text-foreground tracking-tight md:text-3xl">
+                    {persona.tagline}
+                </h3>
+                <p className="mt-4 text-muted-foreground leading-relaxed">{persona.description}</p>
+                <div className="mt-6">
+                    <Link href={persona.href}>
+                        <Button type="button" variant="outline">
+                            Learn more
+                        </Button>
+                    </Link>
+                </div>
+            </div>
+        </article>
+    );
+};
+
+const CompactPersonaCard = ({ persona }: { persona: Persona }) => {
+    return (
+        <article className="group flex flex-col rounded-xl border bg-gradient-to-b from-muted/20 to-background p-8 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-sm">
+            <h3 className="font-semibold text-foreground text-xl tracking-tight">{persona.title}</h3>
+            <p className="mt-2 font-medium text-foreground/80">{persona.tagline}</p>
+            <p className="mt-3 text-muted-foreground text-sm leading-relaxed">{persona.description}</p>
+            <Link className="mt-auto pt-6" href={persona.href}>
+                <Button
+                    className="px-0 text-foreground hover:bg-transparent hover:underline"
+                    type="button"
+                    variant="ghost"
+                >
+                    Learn more →
+                </Button>
+            </Link>
+        </article>
+    );
+};

@@ -43,7 +43,7 @@ export default function HeroSection() {
 
   return (
     // <main className="overflow-hidden relative pt-12 md:pt-20">
-    <MaxWidthWrapper className="border-r border-l  pb-12 lg:pt-2 lg:pb-32">
+    <MaxWidthWrapper className="border-r border-l pt-4 pb-8 lg:pt-2 lg:pb-20">
       <section className="flex flex-col items-center text-center">
         {/* 1. THE BADGE - Clean, No Focus, Dot-to-Arrow Style */}
         <AnimatedGroup
@@ -115,11 +115,11 @@ export default function HeroSection() {
             } as Variants
           }
         >
-          <div className="group relative w-fit rounded-xl bg-gradient-to-b from-neutral-400/20 to-neutral-600/10 p-[1px] shadow-sm transition-all hover:shadow-md">
+          <div className="group relative w-fit rounded-full bg-gradient-to-b from-neutral-400/30 to-neutral-700/10 p-[1px] shadow-sm transition-shadow hover:shadow-[0_0_20px_-4px_rgba(0,0,0,0.35)]">
             <Button
               onClick={openSignup}
               size="lg"
-              className="relative h-11 rounded-[11px] bg-neutral-900 px-8 text-sm font-medium text-white ring-1 ring-inset ring-white/10 hover:bg-neutral-800 hover:text-white"
+              className="relative h-10 rounded-full bg-neutral-950 px-7 font-medium text-[13px] text-white tracking-tight ring-1 ring-inset ring-white/10 transition-colors hover:bg-neutral-800 hover:text-white"
               disabled
             >
               Get Started
