@@ -87,14 +87,14 @@ export default function Step1Page() {
           </h1>
 
           <p className="mt-3 text-base sm:text-lg md:text-2xl text-center text-gray-600 px-2 break-words">
-            Your Virtual Executive Assistant that Understands You.
+            Your AI Workflow Intelligence Platform that Understands You.
           </p>
 
           <p className="text-gray-600 mt-6 sm:mt-8 text-center px-1 sm:px-4 md:px-8 text-sm sm:text-base leading-6 break-words">
-            Supervea is your intelligent executive assistant, designed to manage
-            your administrative workload, strategic planning, and day-to-day
-            coordination. Let’s begin by defining your objectives so Supervea
-            can deliver measurable results.
+            Supervea turns intent into intelligent execution, helping you
+            streamline workflows, automate operations, and coordinate work
+            across your tools, teams, and AI systems. Let’s begin by defining
+            your objectives so Supervea can deliver measurable results.
           </p>
         </div>
 

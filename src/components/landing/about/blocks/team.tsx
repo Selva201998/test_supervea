@@ -35,34 +35,33 @@ const Team = () => {
                 <h2 className="mb-6 font-bold text-3xl lg:text-4xl">Our Team</h2>
                 <div>
                     <p className="mb-4 text-muted-foreground">
-                        We are a globally distributed team of engineers, researchers, designers, and strategists based
-                        across London, California, Washington, India, Germany, South Africa and Canada. Together, we are
-                        building an AI-native virtual executive assistant product that is engineered to elevate how
-                        users analyse information, make decisions, and create value.
+                        We are a globally distributed team of engineers, researchers, designers, and operators based
+                        across London, US - California, India, Germany, South Africa, and Canada. Together, we are
+                        building an AI native Workflow Intelligence platform designed to improve how people and
+                        organisations operate, coordinate work, and execute at scale.
                     </p>
 
                     <p className="mb-4 text-muted-foreground">
-                        Our collective expertise combines advanced academic backgrounds in computer science, electrical
-                        engineering, data science, and business administration with industry-proven experience at
-                        leading organisations including Amazon Web Services, Uber, Fox Corporation, PwC, Deloitte, TCS,
-                        Cognizant, Zensar, British Telecom, and Vodafone. This diverse foundation enables us to design
-                        and deploy highly scalable systems while maintaining commercial and user-centric focus.
+                        Our collective experience spans cloud infrastructure, AI systems, enterprise software,
+                        workflow automation, product design, and operational systems engineering. Team members have
+                        contributed to leading organisations including Amazon Web Services, Uber, Fox Corporation,
+                        PwC, Deloitte, TCS, Cognizant, Zensar, British Telecom, and Vodafone. We combine deep
+                        technical expertise with practical operational experience to build systems that are scalable,
+                        reliable, and designed around real world workflows.
                     </p>
 
                     <p className="mb-4 text-muted-foreground">
-                        We bring deep engineering capability across full-stack development, backend systems, cloud
-                        architecture, and modern frontend engineering. Our team works proficiently across Python,
-                        JavaScript/TypeScript, Java, C#, and frameworks such as React, Next.js, Angular, Node.js,
-                        FastAPI, Django, .NET, and Spring Boot. With strong cloud and DevOps expertise—spanning AWS,
-                        GCP, Docker, Kubernetes, and CI/CD, we build robust and high-performance software from the
-                        ground up.
+                        Our engineering capabilities span backend systems, cloud infrastructure, frontend
+                        engineering, workflow orchestration, distributed systems, and modern AI development across
+                        technologies including Python, JavaScript, TypeScript, Java, React, Next.js, Node.js,
+                        FastAPI, Django, .NET, Kubernetes, AWS, and GCP.
                     </p>
 
                     <p className="mb-4 text-muted-foreground">
-                        Our AI/ML strengths include NLP, RAG systems, transformer-based models, computer vision, and
-                        end-to-end evaluation pipelines. Team members have developed and deployed research-grade and
-                        production-ready solutions using PyTorch, TensorFlow, LangChain, Chroma, and other modern AI
-                        tooling to solve real-world problems in healthcare, automation, and digital platforms.
+                        Our AI expertise includes natural language systems, intelligent workflow orchestration,
+                        retrieval systems, transformer based architectures, evaluation pipelines, and production
+                        grade AI deployment. We are building Supervea for a future where intelligent systems reduce
+                        operational complexity instead of adding to it.
                     </p>
                 </div>
 

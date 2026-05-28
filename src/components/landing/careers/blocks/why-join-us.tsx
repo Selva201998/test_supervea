@@ -4,25 +4,26 @@ const BENEFITS = [
     {
         icon: Lightbulb,
         title: "Solve Meaningful Problems",
-        description: "Tackle deep challenges in productivity, AI agency and human-computer interaction",
+        description:
+            "Work on deep challenges spanning workflow intelligence, AI systems, operational orchestration, governance, and human computer interaction. Build systems that improve how people and organisations operate every day.",
     },
     {
         icon: BadgeCheck,
-        title: "Ship with Gravitas",
+        title: "Build With Impact",
         description:
-            "Build a product that delivers tangible, life-changing value, akin to reclaiming 5+hours a week for our users",
+            "Create products that deliver measurable value by helping users reduce operational complexity, reclaim time, and execute more effectively. We care deeply about building systems that genuinely improve the way people work.",
     },
     {
         icon: Compass,
         title: "Mission and Purpose Aligned",
         description:
-            "Join a team that values transparent collaboration, relentless impact, and continuous learning from day one",
+            "Join a team that values thoughtful execution, transparency, ownership, continuous learning, and long term thinking. We believe meaningful innovation happens through focused collaboration and relentless improvement.",
     },
     {
         icon: Repeat,
-        title: "Work on a Product we Use Daily",
+        title: "Build Products We Use Ourselves",
         description:
-            "We are our own most demanding customers. We feel every improvement and every pain point deeply.",
+            "We are deeply connected to the problems we are solving. We use Supervea daily and experience every improvement, workflow, and operational challenge firsthand. This keeps us grounded in building practical systems that solve real world problems.",
     },
 ];
 
@@ -35,8 +36,9 @@ const WhyJoinUsSection = () => {
                 </p>
                 <h2 className="font-semibold text-2xl tracking-tight lg:text-3xl">Why Join Us</h2>
                 <p className="mt-4 max-w-2xl text-muted-foreground leading-relaxed">
-                    Supervea is a company that is passionate about AI and is committed to making AI accessible to
-                    everyone. We are a company that is committed to making AI accessible to everyone.
+                    We are building for everyone who has ever felt buried beneath operational complexity and thought
+                    there must be a better way to work. If that resonates with you, you will feel at home here. Come
+                    build the future of intelligent work with us.
                 </p>
                 <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {BENEFITS.map(({ icon: Icon, title, description }) => (

@@ -3,10 +3,11 @@ import { z } from "zod";
 
 export const env = createEnv({
     server: {
-       
+
         RESEND_API_KEY: z.string().optional(),
         RESEND_FROM_EMAIL: z.string().email().optional(),
         SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
+        OPENAI_API_KEY: z.string().optional(),
     },
     client: {
         

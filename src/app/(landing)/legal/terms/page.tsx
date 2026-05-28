@@ -54,15 +54,16 @@ export default function TermsPage() {
           2. Description of the Service
         </h2>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          Supervea provides an AI-powered executive assistant platform designed
-          to support productivity, coordination, planning, communication, and
+          Supervea provides an AI Workflow Intelligence platform designed to
+          support productivity, coordination, planning, communication, and
           automation across email, calendar, collaboration tools, and other
           third-party services.
         </p>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          Features may include, without limitation, drafting and summarization,
-          scheduling assistance, task automation, delegation workflows,
-          integrations, and related AI-assisted functionality.
+          Features may include, without limitation, intelligent workflow
+          generation, workflow orchestration, drafting and summarization,
+          scheduling assistance, task automation, governance and approval
+          controls, integrations, and related AI-assisted functionality.
         </p>
 
         {/* 3 */}

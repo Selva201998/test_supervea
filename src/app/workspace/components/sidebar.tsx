@@ -8,6 +8,7 @@ export default function Sidebar() {
 
   const navItems = [
     { label: "Dashboard", href: "/workspace" },
+    { label: "Instant Workflow", href: "/workspace/workflow" },
     { label: "Calendar", href: "/workspace/calendar" },
     { label: "Tasks", href: "/workspace/task" },
     { label: "Email", href: "/workspace/email" },

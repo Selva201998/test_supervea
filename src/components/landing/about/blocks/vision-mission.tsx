@@ -59,14 +59,15 @@ const ToggleVisionMission = () => {
                 <div className="pt-4">
                     {selected === "0" ? (
                         <p className="text-muted-foreground">
-                            A world that embraces a harmonious relationship between Agentic AI and humans, unburdened by
-                            routine tasks, travel logistics, and administrative blockers, so people can focus on what
-                            matters most.
+                            A world where humans and AI work together seamlessly through intelligent, governed systems
+                            that eliminate operational friction, reduce complexity, and give people back the time and
+                            focus to do meaningful work.
                         </p>
                     ) : (
                         <p className="text-muted-foreground">
-                            To redefine how humans lead, work, and travel by delivering a trusted AI Executive Assistant
-                            that eliminates chaos, enhances focus, and empowers users to prioritise what matters most.
+                            To redefine how people and organisations operate through AI Workflow Intelligence that
+                            transforms fragmented tasks, workflows, and systems into coordinated, intelligent
+                            execution.
                         </p>
                     )}
                 </div>

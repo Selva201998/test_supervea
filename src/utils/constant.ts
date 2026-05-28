@@ -45,63 +45,97 @@ export type FAQItem = {
 export const FAQS: FAQItem[] = [
     {
         question: "What exactly does Supervea do?",
-        answer: "Supervea is an AI-powered virtual executive assistant that intelligently manages your admin, coordination, and scheduling tasks. It handles emails, travel planning, project organization, and reminders through simple natural language commands. Acting as your smart co-pilot, Supervea learns your work habits, anticipates needs, and automates repetitive actions. It operates quietly in the background to keep your day organized and stress-free. You stay in complete control while Supervea reduces your workload. By turning fragmented tasks into structured outcomes, it helps you save time and increase productivity every week.",
+        answer: `Supervea is an AI Workflow Intelligence platform that helps individuals and organisations streamline work, automate operations, and coordinate tasks across tools, teams, and systems.
+
+Using natural language, users can create intelligent workflows, automate repetitive processes, manage scheduling, coordinate communications, and execute operational tasks through a unified experience.
+
+Supervea transforms fragmented tasks into structured execution while keeping users in control. The platform continuously improves workflow efficiency, reduces operational overhead, and helps teams focus on higher value work.`,
     },
     {
-        question: "How is Supervea different from other AI assistants or tools?",
-        answer: `Supervea is not just a digital helper , it’s a strategic partner built to enhance your efficiency and decision-making. While other assistants only perform basic tasks, Supervea integrates with your existing tools such as Google Workspace, Notion, Slack, and Pipedrive. It understands context and executes commands like “Plan my client visit next Friday” or “Summarize unread emails.”
+        question: "How is Supervea different from other AI assistants or automation tools?",
+        answer: `Supervea goes beyond basic task automation or assistant style interactions.
+
+The platform combines workflow intelligence, operational coordination, intelligent execution, and governed automation within one unified system. Supervea integrates across existing tools and workflows while helping organisations reduce fragmentation and operational complexity.
 
 Key advantages include:
-•	Learns and adapts to your workflow patterns.
-•	Provides proactive insights and smart reminders.
-•	Centralizes work across all tools for better control.`,
+•	Intelligent workflow generation through natural language
+•	Unified coordination across tools and systems
+•	Workflow governance and approval controls
+•	Context aware execution and operational visibility
+•	Continuous optimisation and performance improvement
+
+Rather than simply responding to commands, Supervea helps orchestrate how work gets done.`,
     },
     {
         question: "Do I need technical skills to use Supervea?",
-        answer: "Not at all. Supervea is designed for anyone who values simplicity and productivity, regardless of technical expertise. You can start in less than 3 minutes , no installation or setup hassle. Commands can be given by voice or text, and Supervea understands natural language just like a real assistant. The clean interface makes it easy to use on both desktop and mobile. Over time, it learns your preferences and becomes even more intuitive. No training or configuration is required , simply connect, command, and relax.",
+        answer: `No.
+
+Supervea is designed to be accessible to both technical and non technical users. Workflows can be created using plain language without coding or complex setup processes. Users can describe what they want to achieve, review generated workflows visually, and publish automations in minutes. The platform is designed to simplify complexity rather than introduce it.`,
     },
     {
         question: "Can Supervea connect with the tools I already use?",
-        answer: `Yes, Supervea integrates seamlessly with all your favorite productivity platforms. It syncs your data automatically and brings everything into a unified dashboard.
-Supported tools include:
-•	Google Workspace (Gmail, Calendar, Meet)
-•	Slack for communication
-•	Notion, Asana, and Trello for project management`,
-    },
-    {
-        question: "How secure is my data with Supervea?",
-        answer: "Your data security and privacy are our top priorities. Supervea uses AES-256 encryption, secure APIs, and adheres to international compliance standards like GDPR and SOC 2. You have complete control over what information is shared and can revoke access anytime. No data is ever sold or shared with third parties. All sensitive details , including emails, travel information, and preferences , are end-to-end encrypted. We also run regular audits and AI safety checks to ensure maximum protection.",
+        answer: `Yes.
+
+Supervea integrates with modern productivity, communication, operational, and business platforms to create one coordinated workflow environment.
+
+Supported integrations include:
+•	Google Workspace
+•	Slack
+•	Notion
+•	Asana
+•	Trello
+•	CRM and operational platforms
+•	Communication and collaboration tools
+
+Supervea helps unify workflows across disconnected systems without requiring teams to replace their existing tools.`,
     },
     {
         question: "Who benefits most from using Supervea?",
-        answer: `Supervea is built for professionals and teams who want to save time and focus on high-impact work.
-It’s especially useful for:
-•	Executives & Entrepreneurs: Manage multiple projects and make faster decisions.
-•	Executive Assistants: Automate repetitive admin work and amplify strategic value.
-•	Consultants & Professionals: Stay organized and achieve work-life balance.
-Essentially, if you manage people, projects, or deadlines, Supervea helps you streamline your day.`,
+        answer: `Supervea is designed for individuals, operators, teams, and organisations that want to reduce operational friction and improve execution.
+
+This includes:
+•	Founders and executives managing complex priorities
+•	Teams coordinating workflows across multiple systems
+•	Operators automating repeatable business processes
+•	Organisations implementing AI enabled operations
+•	Professionals seeking greater focus and efficiency
+
+Anyone managing workflows, approvals, projects, communication, or operational coordination can benefit from Supervea.`,
     },
     {
-        question: "What kind of tasks can I delegate to Supervea?",
-        answer: `Supervea can take care of a wide variety of repetitive or time-consuming tasks, including:
-•	Summarizing and drafting emails.
-•	Scheduling meetings and managing follow-ups.
-•	Booking travel and automating expense reports.
-•	Tracking KPIs and progress across multiple tools.
-•	Planning team meals or coordinating logistics.
-You can even say commands like “Plan my team’s lunch on Friday near the office” , Supervea executes instantly. It learns your preferences to make each interaction faster and smarter.`,
+        question: "What kind of tasks and workflows can Supervea manage?",
+        answer: `Supervea can coordinate a wide range of operational and workflow driven activities, including:
+•	Scheduling and coordination
+•	Email summarisation and drafting
+•	Approval routing and follow ups
+•	Reporting and KPI tracking
+•	Workflow automation across systems
+•	Operational task orchestration
+•	Team coordination and planning
+•	Process execution and monitoring
+
+Users can create workflows using natural language and refine them visually before execution.`,
     },
     {
         question: "How much does Supervea cost?",
-        answer: "You can start using Supervea for free , no credit card required. The Free Plan includes essential productivity and automation tools. Paid plans unlock additional features such as workflow analytics, deeper integrations, and premium support. Pricing is transparent, with no hidden costs or contracts. You can upgrade, pause, or cancel anytime with a single click. Most users recover their investment within weeks through saved hours and higher productivity.",
+        answer: `Supervea offers flexible plans for individuals, teams, and enterprises.
+
+The Free Plan provides access to foundational workflow and productivity capabilities with no credit card required. Paid plans unlock additional features including intelligent workflow orchestration, advanced integrations, governance controls, analytics, operational insights, and enterprise capabilities.
+
+Enterprise deployments also include pilot based onboarding and outcome aligned commercial models.`,
     },
     {
         question: "How quickly can I see results after using Supervea?",
-        answer: "You’ll notice results almost immediately , typically within the first week of use. Supervea helps reduce email clutter, simplifies scheduling, and keeps your projects on track. Users report saving up to 5 hours per week and achieving up to 80% of their weekly goals more consistently. As Supervea learns from your workflow, it becomes more personalized and efficient. Over time, you’ll experience smoother operations, better focus, and less decision fatigue.",
-    },
-    {
-        question: "What happens if I stop using Supervea?",
-        answer: "If you ever decide to pause or cancel your plan, your data remains safe and easily exportable. You can resume your account anytime without losing your preferences, settings, or AI learning history. There are no penalties or hidden fees for stopping your subscription. Even after cancellation, your encrypted data remains protected under our security framework. You’re always in full control of your information.",
+        answer: `Most users begin seeing value within the first few days. Supervea quickly reduces operational friction by simplifying scheduling, coordination, repetitive tasks, and workflow management.
+
+As workflows mature and the platform adapts to organisational processes, teams typically experience:
+•	Faster execution cycles
+•	Reduced manual coordination
+•	Improved operational visibility
+•	Lower administrative overhead
+•	Greater focus and productivity
+
+Over time, the benefits compound as workflows become more intelligent and operational processes become increasingly streamlined.`,
     },
 ];
 

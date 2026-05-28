@@ -16,13 +16,13 @@ import { useLoginModal } from "@/context/login-modal-context";
 import { useScroll } from "@/hooks/use-scroll";
 import {
   COMPANY_LIST,
-  CUSTOMER_LIST,
   FEATURES_LIST,
   PLATFORM_LIST,
+  SOLUTIONS_LIST,
 } from "@/lib/nav-content";
 import { cn } from "@/lib/utils";
 import CompanyContent from "./content/company-content";
-import CustomersContent from "./content/customers-content";
+import SolutionsContent from "./content/customers-content";
 import FeaturesContent from "./content/features-content";
 import PlatformContent from "./content/platform-content";
 
@@ -40,10 +40,10 @@ export const navItems = [
     childItems: FEATURES_LIST,
   },
   {
-    name: "Customers",
-    content: CustomersContent,
-    segments: ["/customers/customers"],
-    childItems: CUSTOMER_LIST,
+    name: "Solutions",
+    content: SolutionsContent,
+    segments: ["/solutions"],
+    childItems: SOLUTIONS_LIST,
     disabled: true,
   },
   {
