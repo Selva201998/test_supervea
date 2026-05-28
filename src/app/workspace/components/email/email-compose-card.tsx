@@ -503,6 +503,235 @@ export default function EmailComposeCard({
           </div>
         </div>
 
+        {/* ATTENDEE + ROOM MANAGEMENT */}
+        <div className="mt-8 border rounded-xl p-4 sm:p-6 bg-gray-50 space-y-6">
+          {/* HEADER */}
+          <div>
+            <h2 className="text-lg font-semibold">
+              Attendee Availability & Meeting Resources
+            </h2>
+
+            <p className="text-sm text-gray-500 mt-1">
+              Manage attendee availability, room allocation, and meeting
+              resources.
+            </p>
+          </div>
+
+          {/* AVAILABILITY */}
+          <div>
+            <label className="block text-sm font-medium mb-3">
+              Availability Status
+            </label>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                {
+                  value: "available",
+                  label: "✅ Available",
+                  styles: "bg-green-50 border-green-300 text-green-700",
+                },
+                {
+                  value: "conflict",
+                  label: "❌ Conflict",
+                  styles: "bg-red-50 border-red-300 text-red-700",
+                },
+                {
+                  value: "unknown",
+                  label: "⚠ Unknown",
+                  styles: "bg-yellow-50 border-yellow-300 text-yellow-700",
+                },
+                {
+                  value: "mixed",
+                  label: "👥 Mixed",
+                  styles: "bg-blue-50 border-blue-300 text-blue-700",
+                },
+              ].map((item) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  onClick={() =>
+                    setComposeData({
+                      ...composeData,
+                      availabilityStatus: item.value,
+                    })
+                  }
+                  className={`
+    border rounded-md px-4 py-3 text-sm transition-all duration-200
+    hover:scale-[1.02]
+    ${item.styles}
+
+    ${
+      composeData.availabilityStatus === item.value
+        ? "ring-2 ring-black shadow-md scale-[1.02]"
+        : "opacity-80 hover:opacity-100"
+    }
+  `}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* ATTENDEES */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Attendees
+              </label>
+
+              <textarea
+                value={composeData.attendees || ""}
+                onChange={(e) =>
+                  setComposeData({
+                    ...composeData,
+                    attendees: e.target.value,
+                  })
+                }
+                placeholder="Enter attendee emails"
+                className="w-full border rounded-md px-3 py-2 text-sm min-h-[120px]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Required Attendees
+              </label>
+
+              <textarea
+                value={composeData.requiredAttendees || ""}
+                onChange={(e) =>
+                  setComposeData({
+                    ...composeData,
+                    requiredAttendees: e.target.value,
+                  })
+                }
+                placeholder="Required attendees"
+                className="w-full border rounded-md px-3 py-2 text-sm min-h-[120px]"
+              />
+            </div>
+          </div>
+
+          {/* DEPARTMENTS */}
+          <div>
+            <label className="block text-sm font-medium mb-2">
+              Departments / Business Units
+            </label>
+
+            <input
+              value={composeData.departments || ""}
+              onChange={(e) =>
+                setComposeData({
+                  ...composeData,
+                  departments: e.target.value,
+                })
+              }
+              type="text"
+              placeholder="Engineering, Finance..."
+              className="w-full border rounded-md px-3 py-2 text-sm"
+            />
+          </div>
+
+          {/* ROOM */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Meeting Room
+              </label>
+
+              <select
+                value={composeData.meetingRoom || ""}
+                onChange={(e) =>
+                  setComposeData({
+                    ...composeData,
+                    meetingRoom: e.target.value,
+                  })
+                }
+                className="w-full border rounded-md px-3 py-2 text-sm"
+              >
+                <option value="">Select Meeting Room</option>
+
+                <option>Room A - Executive Board Room</option>
+
+                <option>Room B - Innovation Lab</option>
+
+                <option>Room C - Collaboration Space</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Room Capacity
+              </label>
+
+              <select
+                value={composeData.roomCapacity || ""}
+                onChange={(e) =>
+                  setComposeData({
+                    ...composeData,
+                    roomCapacity: e.target.value,
+                  })
+                }
+                className="w-full border rounded-md px-3 py-2 text-sm"
+              >
+                <option value="">Select Capacity</option>
+
+                <option>4 Seater</option>
+
+                <option>6 Seater</option>
+
+                <option>8 Seater</option>
+
+                <option>12 Seater</option>
+
+                <option>20+ Conference Hall</option>
+              </select>
+            </div>
+          </div>
+
+          {/* RESOURCES */}
+          <div>
+            <label className="block text-sm font-medium mb-3">
+              Meeting Room Resources
+            </label>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                "Audio System",
+                "Projector",
+                "Screens",
+                "Conference Facilities",
+                "Video Conferencing",
+                "Whiteboard",
+                "Recording Setup",
+                "Catering",
+              ].map((resource) => (
+                <label
+                  key={resource}
+                  className="flex items-center gap-2 border rounded-md px-3 py-2 text-sm cursor-pointer hover:bg-white"
+                >
+                  <input
+                    type="checkbox"
+                    checked={composeData.resources?.includes(resource) || false}
+                    onChange={(e) => {
+                      const current = composeData.resources || [];
+
+                      setComposeData({
+                        ...composeData,
+                        resources: e.target.checked
+                          ? [...current, resource]
+                          : current.filter((r) => r !== resource),
+                      });
+                    }}
+                  />
+
+                  {resource}
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {/* AI REWRITE BUTTONS */}
 
         <div className="flex gap-2 flex-wrap pt-2">

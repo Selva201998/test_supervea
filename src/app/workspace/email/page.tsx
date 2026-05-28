@@ -16,6 +16,17 @@ type ComposeData = {
   message: string;
   attachments?: File[];
   timeline: ResponseTimeline;
+  availabilityStatus?: string;
+
+  attendees?: string;
+  requiredAttendees?: string;
+
+  departments?: string;
+
+  meetingRoom?: string;
+  roomCapacity?: string;
+
+  resources?: string[];
 };
 
 type Draft = ComposeData & {

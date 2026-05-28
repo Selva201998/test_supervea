@@ -31,21 +31,6 @@ export default function CalendarView() {
   const [isEventDialogOpen, setIsEventDialogOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  /*   const [tasks, setTasks] = useState([
-    {
-      id: "1",
-      title: "Planning",
-      time: "09:00",
-      date: "2026-02-03",
-    },
-    {
-      id: "2",
-      title: "Review",
-      time: "15:00",
-      date: "2026-02-24",
-    },
-  ]); */
-
   const { events, tasks, addEvent, addTask, toggleTask, updateEvent } =
     useProductivityStore();
 
