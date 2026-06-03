@@ -53,8 +53,13 @@ export default function WorkflowCanvas({
       {/* Trigger card — styled like a step but flagged as the starting event */}
       {trigger ? (
         <>
-          <div className="flex items-center gap-3 rounded-2xl bg-gray-100/70 px-3 py-2.5">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gray-200/80 text-gray-700">
+          <div className="flex items-center gap-3 rounded-2xl border border-transparent bg-gray-100/70 px-3 py-2.5">
+            <div
+              className={cn(
+                "flex size-11 shrink-0 items-center justify-center rounded-xl",
+                triggerMeta.className
+              )}
+            >
               <TriggerIcon size={20} />
             </div>
             <div className="min-w-0 flex-1">

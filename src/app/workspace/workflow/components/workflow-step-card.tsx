@@ -15,6 +15,20 @@ type WorkflowStepCardProps = {
   onOpenMenu?: (index: number) => void;
 };
 
+/** Sub-label under the title: type for trigger/condition, otherwise the app. */
+function stepSubLabel(step: Partial<WorkflowStep>, integrationLabel: string) {
+  if (step.kind === "trigger") {
+    return "Trigger";
+  }
+  if (step.kind === "condition") {
+    return "Condition";
+  }
+  if (step.kind === "delay") {
+    return "Delay";
+  }
+  return integrationLabel;
+}
+
 export default function WorkflowStepCard({
   step,
   index,
@@ -25,31 +39,43 @@ export default function WorkflowStepCard({
   const Icon = meta.icon;
   const isActive = state === "active";
   const isDone = state === "done";
+  const subLabel = stepSubLabel(step, meta.label);
 
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-all",
+        "flex items-center gap-3 rounded-2xl border px-3 py-2.5 transition-all duration-200",
         isActive
-          ? "bg-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.18)] ring-1 ring-black/5"
-          : "bg-gray-100/70"
+          ? "border-black/5 bg-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.18)]"
+          : isDone
+            ? "border-green-100 bg-green-50/40"
+            : "border-transparent bg-gray-100/70"
       )}
     >
-      {/* Icon tile */}
-      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gray-200/80 text-gray-700">
+      {/* Brand-colored icon tile */}
+      <div
+        className={cn(
+          "flex size-11 shrink-0 items-center justify-center rounded-xl",
+          meta.className
+        )}
+      >
         <Icon size={20} />
       </div>
 
-      {/* Title (+ optional description on the active card) */}
+      {/* Title + integration/type sub-label */}
       <div className="min-w-0 flex-1">
-        <h4 className="line-clamp-2 font-semibold text-[15px] text-gray-900 leading-snug sm:text-[16px]">
+        <h4 className="line-clamp-1 font-semibold text-[15px] text-gray-900 leading-snug sm:text-[16px]">
           {step.title ?? "…"}
         </h4>
         {isActive && step.description ? (
           <p className="mt-0.5 line-clamp-2 text-gray-500 text-xs">
             {step.description}
           </p>
-        ) : null}
+        ) : (
+          <p className="mt-0.5 font-medium text-[11px] text-gray-400 uppercase tracking-wide">
+            {subLabel}
+          </p>
+        )}
       </div>
 
       {/* Trailing slot: check when done, menu otherwise */}

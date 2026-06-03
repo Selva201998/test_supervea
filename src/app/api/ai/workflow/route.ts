@@ -12,13 +12,14 @@ export const maxDuration = 30;
 
 const requestSchema = z.object({
   prompt: z.string().min(1).max(2000),
+  mode: z.enum(["instant", "policy"]).optional().default("instant"),
 });
 
 const SYSTEM_PROMPT = `You are Supervea's Workflow Assistant. You turn a user's plain-language request into a concrete, runnable automation.
 
 Rules:
 - Produce a single workflow with one trigger and an ordered list of steps.
-- Only use these integrations: gmail, google_calendar, slack, notion, jira, supervea.
+- Only use these integrations: gmail, google_calendar, slack, notion, jira, supervea, webhook, database, resend, ai_gateway.
 - Prefer the fewest steps that fully accomplish the request (typically 2-6).
 - Each step's "kind" must be one of: trigger, action, condition, delay, ai.
 - Use "ai" steps for summarizing, drafting, classifying, or extracting.
@@ -34,7 +35,77 @@ Rules:
  * render steps that actually match the request. Streamed in partial frames so
  * the client renders identically to live mode.
  */
-function buildMockWorkflow(prompt: string): Workflow {
+function buildPolicyWorkflow(): Workflow {
+  return {
+    name: "Policy Governed Workflows",
+    summary:
+      "Evaluates every incoming request against your defined policies, alerts on compliant requests, restricts access and notifies stakeholders when a policy is violated.",
+    trigger: {
+      title: "Incoming request",
+      description: "Fires when an external system calls the workflow webhook.",
+      integration: "webhook",
+      type: "webhook",
+    },
+    steps: [
+      {
+        title: "Policy Engine",
+        description:
+          "Evaluate the incoming request against your defined policies.",
+        kind: "ai",
+        integration: "ai_gateway",
+        config: { evaluate: "policies" },
+      },
+      {
+        title: "Compliant",
+        description: "Continue when the request complies with policy.",
+        kind: "condition",
+        integration: "supervea",
+        config: { when: "compliant" },
+      },
+      {
+        title: "Send Alert",
+        description: "Notify the compliance channel that the request passed.",
+        kind: "action",
+        integration: "slack",
+        config: { channel: "#compliance" },
+      },
+      {
+        title: "Violates Policy",
+        description: "Branch when the request violates a policy.",
+        kind: "condition",
+        integration: "supervea",
+        config: { when: "violation" },
+      },
+      {
+        title: "Restrict Access",
+        description: "Restrict database access for the flagged request.",
+        kind: "action",
+        integration: "database",
+        config: { action: "restrict" },
+      },
+      {
+        title: "Write Email",
+        description: "Draft a compliance notification email for stakeholders.",
+        kind: "ai",
+        integration: "ai_gateway",
+        config: { format: "email" },
+      },
+      {
+        title: "Send Email",
+        description: "Send the compliance notification to the stakeholder.",
+        kind: "action",
+        integration: "resend",
+        config: { to: "stakeholder" },
+      },
+    ],
+  };
+}
+
+function buildMockWorkflow(prompt: string, mode: "instant" | "policy"): Workflow {
+  if (mode === "policy") {
+    return buildPolicyWorkflow();
+  }
+
   const p = prompt.toLowerCase();
 
   if (p.includes("meeting") || p.includes("agenda")) {
@@ -179,8 +250,11 @@ function buildMockWorkflow(prompt: string): Workflow {
   };
 }
 
-async function streamMock(prompt: string): Promise<Response> {
-  const workflow = buildMockWorkflow(prompt);
+async function streamMock(
+  prompt: string,
+  mode: "instant" | "policy"
+): Promise<Response> {
+  const workflow = buildMockWorkflow(prompt, mode);
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({
@@ -232,16 +306,22 @@ export async function POST(req: Request) {
     );
   }
 
-  const { prompt } = parsed.data;
+  const { prompt, mode } = parsed.data;
 
   if (!process.env.OPENAI_API_KEY) {
-    return streamMock(prompt);
+    return streamMock(prompt, mode);
   }
+
+  // In policy mode, steer the model toward secure, governed automations.
+  const system =
+    mode === "policy"
+      ? `${SYSTEM_PROMPT}\n\nThis is a POLICY-GOVERNED workflow. Always include a policy-evaluation step, condition branches for compliant vs. violating requests, access restrictions for violations, and human/stakeholder notifications. Prefer the webhook, ai_gateway, database, slack and resend integrations.`
+      : SYSTEM_PROMPT;
 
   const result = streamObject({
     model: openai("gpt-4o-mini"),
     schema: workflowSchema,
-    system: SYSTEM_PROMPT,
+    system,
     prompt,
   });
 
