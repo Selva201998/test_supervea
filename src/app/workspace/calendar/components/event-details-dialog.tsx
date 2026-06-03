@@ -27,16 +27,12 @@ export default function EventDetailsDialog({ event, open, onClose }: Props) {
   const deleteEvent = useProductivityStore((s) => s.deleteEvent);
 
   const [isEditing, setIsEditing] = useState(false);
-
   const [title, setTitle] = useState(event?.title || "");
-
   const [date, setDate] = useState(event?.date || "");
-
   const [time, setTime] = useState(event?.time || "");
-
   const [description, setDescription] = useState(event?.description || "");
-
   const [location, setLocation] = useState(event?.location || "");
+  const [stakeHolders, setstakeHolders] = useState(event?.stakeHolders || "");
 
   useEffect(() => {
     if (!event) return;
@@ -50,6 +46,7 @@ export default function EventDetailsDialog({ event, open, onClose }: Props) {
     setDescription(event.description || "");
 
     setLocation(event.location || "");
+    setstakeHolders(event.stakeHolders || "");
 
     // reset edit mode every open
     setIsEditing(false);
@@ -64,6 +61,7 @@ export default function EventDetailsDialog({ event, open, onClose }: Props) {
       time,
       description,
       location,
+      stakeHolders,
     });
 
     setIsEditing(false);
@@ -128,6 +126,18 @@ export default function EventDetailsDialog({ event, open, onClose }: Props) {
             <input
               value={location}
               onChange={(e) => setLocation(e.target.value)}
+              disabled={!isEditing}
+              placeholder="Optional"
+              className="w-full mt-1 border rounded-md px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="text-sm font-medium">Stake holders</label>
+
+            <input
+              value={stakeHolders}
+              onChange={(e) => setstakeHolders(e.target.value)}
               disabled={!isEditing}
               placeholder="Optional"
               className="w-full mt-1 border rounded-md px-3 py-2 text-sm"

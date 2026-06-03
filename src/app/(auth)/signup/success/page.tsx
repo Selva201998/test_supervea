@@ -14,10 +14,10 @@ const SignupSuccess = () => {
 
         {/* Description */}
         <p className="mx-auto max-w-2xl text-center text-sm sm:text-base text-gray-600 leading-6 break-words">
-          Your executive assistant is active. You are now positioned to reclaim
-          approximately <span className="font-medium">3+ hours each week</span>{" "}
-          with Supervea’s intelligent task management and strategic
-          coordination.
+          Your AI Workflow Intelligence is active. You are now positioned to
+          reclaim approximately{" "}
+          <span className="font-medium">3+ hours each week</span> with
+          Supervea’s intelligent workflows and operational coordination.
         </p>
 
         {/* Button */}

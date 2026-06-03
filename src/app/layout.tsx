@@ -13,23 +13,23 @@ const InterFont = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Supervea - AI-Powered Virtual Executive Assistant",
+    default: "Supervea - AI Workflow Intelligence Platform",
     template: "%s | Supervea",
   },
   description:
-    "Meet Supervea - Your trusted AI-powered virtual executive assistant that smartly manages your daily fragmented tasks. Reduce admin by 50%, reclaim 5 hours weekly, and achieve 80% of your goals with intelligent task management, strategic insights, and seamless scheduling.",
+    "Supervea is an AI-Native Workflow Intelligence platform. Streamline workflows, automate operations, and coordinate intelligent execution across your tools, teams, and AI systems.",
 
   keywords: [
-    "AI assistant",
-    "virtual assistant",
-    "executive assistant",
-    "productivity",
-    "task management",
-    "calendar scheduling",
-    "email management",
-    "travel planning",
-    "goal tracking",
-    "automation",
+    "AI workflow intelligence",
+    "workflow automation",
+    "intelligent execution",
+    "AI orchestration",
+    "managed AI agents",
+    "workflow governance",
+    "process automation",
+    "operational coordination",
+    "unified AI runtime",
+    "AI engineering workflows",
   ],
 
   authors: [{ name: "Supervea Team" }],
@@ -39,17 +39,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://supervea.com",
-    title: "Supervea - AI-Powered Virtual Executive Assistant",
+    title: "Supervea - AI Workflow Intelligence Platform",
     description:
-      "Reduce your admin by up to 50% and reclaim 5 hours of your time every week with Supervea's intelligent AI assistant.",
+      "Turn complexity into intelligent execution. Streamline workflows, automate operations, and coordinate work across your tools, teams, and AI systems.",
     siteName: "Supervea",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Supervea - AI-Powered Virtual Executive Assistant",
+    title: "Supervea - AI Workflow Intelligence Platform",
     description:
-      "Reduce your admin by up to 50% and reclaim 5 hours of your time every week with Supervea's intelligent AI assistant.",
+      "Turn complexity into intelligent execution. Streamline workflows, automate operations, and coordinate work across your tools, teams, and AI systems.",
     creator: "@supervea",
   },
 

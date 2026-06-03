@@ -56,27 +56,69 @@ export const PLATFORM_LIST = [
     },
 ];
 
-export const CUSTOMER_LIST = [
+export const SOLUTIONS_LIST = [
     {
-        icon: ArrowTrendingUp,
-        title: "Scale-ups",
-        description: "Supervea for Scale-ups",
+        icon: Rocket,
+        title: "Workflow Intelligence",
+        description: "Your AI workflow assistant for business systems.",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        href: "/",
+        href: "#",
     },
     {
-        icon: Globe,
-        title: "Mid Market",
-        description: "Supervea for Mid Market",
+        icon: ChatBubble,
+        title: "Workflow Composer",
+        description: "Create, manage, and rapidly build tailored workflows.",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        href: "/",
+        href: "#",
+    },
+    {
+        icon: Briefcase,
+        title: "Workflows by Role",
+        description: "Built for HR, Finance, Sales, Engineering, and more.",
+        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+        href: "#",
     },
     {
         icon: ShieldCheck,
-        title: "Enterprise",
-        description: "Supervea for Enterprise",
+        title: "Mission-Critical Workflows",
+        description: "Governance, guardrails, compliance, and security.",
         iconClassName: "py-0.5 group-hover:text-[#3178C6]",
-        href: "/",
+        href: "#",
+    },
+    {
+        icon: CheckSquare,
+        title: "AI Engineering Workflows",
+        description: "Developer infrastructure, PR automation, deterministic execution.",
+        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+        href: "#",
+    },
+    {
+        icon: Globe,
+        title: "Unified AI Runtime",
+        description: "One intelligent layer over all your tools.",
+        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+        href: "#",
+    },
+    {
+        icon: Bell,
+        title: "Managed AI Agents",
+        description: "Policy-governed orchestration for your AI workforce.",
+        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+        href: "#",
+    },
+    {
+        icon: ArrowTrendingUp,
+        title: "Optimisation & Insights",
+        description: "Performance, metrics, and strategic insights on demand.",
+        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+        href: "#",
+    },
+    {
+        icon: Target,
+        title: "Why Supervea",
+        description: "Differentiation, eliminating automation debt and black boxes.",
+        iconClassName: "py-0.5 group-hover:text-[#3178C6]",
+        href: "#",
     },
 ];
 
@@ -107,9 +149,9 @@ export const COMPANY_LIST = [
 export const FEATURES_LIST = [
   {
     icon: ChatBubble,
-    title: "AI Workflow Assistant",
-    description: "Intelligent daily support for everyone on your team.",
-    href: "#features",
+    title: "Instant Workflow",
+    description: "Describe what you need and Supervea builds the workflow.",
+    href: "/features",
     iconClassName: "py-0.5 group-hover:text-[#3178C6]",
     size: "large" as const,
     isHero: true,

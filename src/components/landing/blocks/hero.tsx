@@ -13,11 +13,11 @@ import { useLoginModal } from "@/context/login-modal-context";
 import AppShowcase from "@/components/Animation/page";
 
 const SUPERVEA_ADVANTAGES = [
-  "Unify your tools. Reclaim 3+ hours of your time.",
-  "Work without switching tabs.",
-  "Control your entire workflow from a single workspace.",
-  "Sync every task, tool and team effortlessly.",
-  "Get instant AI insights for faster, smarter decisions.",
+  "Turn plain language into intelligent workflows.",
+  "Unify execution across your tools, teams, and AI systems.",
+  "Automate operations with built-in governance.",
+  "Run intelligent workflows in one coordinated runtime.",
+  "Continuously optimise performance and reduce operational drag.",
 ];
 
 const transitionVariants = {
@@ -55,7 +55,7 @@ export default function HeroSection() {
             href="#link"
           >
             <span className="font-mono text-xs md:text-sm  tracking-tight">
-              AI Virtual Executive Assistant
+              AI Workflow Intelligence Platform
             </span>
 
             {/* Minimal vertical separator */}
@@ -75,17 +75,17 @@ export default function HeroSection() {
           preset="fade-in-blur"
           speedSegment={0.3}
         >
-          Turn Complexity into Clarity
+          Turn Complexity Into Intelligent Execution
         </TextEffect>
 
         <div className="mx-auto mt-8 max-w-4xl flex flex-col items-center gap-4">
           <p className="font-mono text-xs md:text-sm uppercase tracking-[0.2em] text-muted-foreground/80">
-            Enterprise-Grade AI Virtual Executive Assistant
+            AI-Native Workflow Intelligence Platform
           </p>
 
           <p className="max-w-2xl font-mono text-sm sm:text-base leading-relaxed tracking-tight text-muted-foreground/80 antialiased">
-            Streamlining task management, strategic planning, and intelligent
-            co-ordination, so you can focus on high-impact work.
+            Streamline workflows, automate operations, and coordinate
+            intelligent execution across your tools, teams, and AI systems.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export default function HeroSection() {
               className="relative h-10 rounded-full bg-neutral-950 px-7 font-medium text-[13px] text-white tracking-tight ring-1 ring-inset ring-white/10 transition-colors hover:bg-neutral-800 hover:text-white"
               disabled
             >
-              Get Started
+              Get Started Free
             </Button>
           </div>
 
@@ -132,7 +132,7 @@ export default function HeroSection() {
             size="lg"
             className="h-12 rounded-xl px-8 text-base font-medium transition-colors hover:bg-muted-foreground/10"
           >
-            Join the Waitlist
+            Join Waitlist
           </Button>
         </AnimatedGroup>
 

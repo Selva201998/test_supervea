@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
     /* config options here */
+    // Move the dev-only Next.js indicator badge out of the bottom-left so it
+    // doesn't overlap the workflow cards. (Dev only — never ships to prod.)
+    devIndicators: {
+        position: "bottom-right",
+    },
     // remove console in production
     compiler: {
         removeConsole: process.env.NODE_ENV !== "development",

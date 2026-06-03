@@ -108,7 +108,7 @@ export default function Step2Page() {
           </h1>
 
           <p className="text-sm sm:text-md text-gray-600 mt-2 break-words">
-            Define how you prefer to interact with your executive assistant.
+            Define how you prefer to interact with Supervea.
           </p>
         </div>
 
@@ -147,9 +147,9 @@ export default function Step2Page() {
           </label>
 
           <p className="text-gray-600 text-sm sm:text-md mb-4 break-words">
-            Define how you prefer to interact with your executive assistant. You
-            can connect essential tools now or complete these configurations
-            later in your dashboard.
+            Define how you prefer to interact with Supervea. You can connect
+            essential tools now or complete these configurations later in your
+            dashboard.
           </p>
 
           <div className="grid gap-3">
