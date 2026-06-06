@@ -6,6 +6,12 @@
 import type { IntegrationConfig, IntegrationType } from "./types/integration";
 import type { WorkflowEdge, WorkflowNode } from "./workflow-store";
 
+type ApiErrorBody = {
+  error?: string;
+  details?: string;
+  message?: string;
+};
+
 // Workflow data types
 export type WorkflowVisibility = "private" | "public";
 
@@ -52,8 +58,12 @@ async function apiCall<T>(endpoint: string, options?: RequestInit): Promise<T> {
   if (!response.ok) {
     const error = await response
       .json()
-      .catch(() => ({ error: "Unknown error" }));
-    throw new ApiError(response.status, error.error || "Request failed");
+      .catch((): ApiErrorBody => ({ error: "Unknown error" }));
+    const message = error.error || error.message || "Request failed";
+    const details =
+      error.details && error.details !== message ? `: ${error.details}` : "";
+
+    throw new ApiError(response.status, `${message}${details}`);
   }
 
   return response.json();

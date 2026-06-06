@@ -8,6 +8,7 @@ import {
   Copy,
   Download,
   Globe,
+  LayoutTemplate,
   Loader2,
   Lock,
   Play,
@@ -15,6 +16,7 @@ import {
   Redo2,
   Save,
   Settings2,
+  Share2,
   Trash2,
   Undo2,
 } from "lucide-react";
@@ -36,6 +38,7 @@ import { authClient, useSession } from "@/lib/auth-client";
 import { integrationsAtom } from "@/lib/integrations-store";
 import { isOpenRouterEnabled } from "@/lib/openrouter";
 import type { IntegrationType } from "@/lib/types/integration";
+import { cn } from "@/lib/utils";
 import {
   addNodeAtom,
   canRedoAtom,
@@ -50,6 +53,7 @@ import {
   hasUnsavedChangesAtom,
   isExecutingAtom,
   isGeneratingAtom,
+  isTemplatePanelOpenAtom,
   isSavingAtom,
   isWorkflowOwnerAtom,
   nodesAtom,
@@ -77,6 +81,7 @@ import { ConfirmOverlay } from "../overlays/confirm-overlay";
 import { ExportWorkflowOverlay } from "../overlays/export-workflow-overlay";
 import { MakePublicOverlay } from "../overlays/make-public-overlay";
 import { useOverlay } from "../overlays/overlay-provider";
+import { ShareWorkflowOverlay } from "../overlays/share-workflow-overlay";
 import { WorkflowIssuesOverlay } from "../overlays/workflow-issues-overlay";
 import { WorkflowIcon } from "../ui/workflow-icon";
 import { UserMenu } from "../workflows/user-menu";
@@ -92,7 +97,7 @@ function updateNodesStatus(
     id: string;
     data: { status?: "idle" | "running" | "success" | "error" };
   }) => void,
-  status: "idle" | "running" | "success" | "error"
+  status: "idle" | "running" | "success" | "error",
 ) {
   for (const node of nodes) {
     updateNodeData({ id: node.id, data: { status } });
@@ -129,7 +134,7 @@ type BrokenTemplateReferenceInfo = {
 
 // Extract template variables from a string and check if they reference existing nodes
 function extractTemplateReferences(
-  value: unknown
+  value: unknown,
 ): Array<{ nodeId: string; displayText: string }> {
   if (typeof value !== "string") {
     return [];
@@ -147,7 +152,7 @@ function extractTemplateReferences(
 // Recursively extract all template references from a config object
 function extractAllTemplateReferences(
   config: Record<string, unknown>,
-  prefix = ""
+  prefix = "",
 ): Array<{ field: string; nodeId: string; displayText: string }> {
   const results: Array<{ field: string; nodeId: string; displayText: string }> =
     [];
@@ -168,8 +173,8 @@ function extractAllTemplateReferences(
       results.push(
         ...extractAllTemplateReferences(
           value as Record<string, unknown>,
-          fieldPath
-        )
+          fieldPath,
+        ),
       );
     }
   }
@@ -179,7 +184,7 @@ function extractAllTemplateReferences(
 
 // Get broken template references for workflow nodes
 function getBrokenTemplateReferences(
-  nodes: WorkflowNode[]
+  nodes: WorkflowNode[],
 ): BrokenTemplateReferenceInfo[] {
   const nodeIds = new Set(nodes.map((n) => n.id));
   const brokenByNode: BrokenTemplateReferenceInfo[] = [];
@@ -248,7 +253,7 @@ function isFieldEmpty(value: unknown): boolean {
 // Check if a conditional field should be shown based on current config
 function shouldShowField(
   field: { showWhen?: { field: string; equals: string } },
-  config: Record<string, unknown>
+  config: Record<string, unknown>,
 ): boolean {
   if (!field.showWhen) {
     return true;
@@ -258,7 +263,7 @@ function shouldShowField(
 
 // Get missing required fields for a single node
 function getNodeMissingFields(
-  node: WorkflowNode
+  node: WorkflowNode,
 ): MissingRequiredFieldInfo | null {
   if (node.data.enabled === false) {
     return null;
@@ -283,7 +288,7 @@ function getNodeMissingFields(
       (field) =>
         field.required &&
         shouldShowField(field, config || {}) &&
-        isFieldEmpty(config?.[field.key])
+        isFieldEmpty(config?.[field.key]),
     )
     .map((field) => ({
       fieldKey: field.key,
@@ -303,7 +308,7 @@ function getNodeMissingFields(
 
 // Get missing required fields for workflow nodes
 function getMissingRequiredFields(
-  nodes: WorkflowNode[]
+  nodes: WorkflowNode[],
 ): MissingRequiredFieldInfo[] {
   return nodes
     .map(getNodeMissingFields)
@@ -315,7 +320,7 @@ function getMissingRequiredFields(
 // Also handles built-in actions that aren't in the plugin registry
 function getMissingIntegrations(
   nodes: WorkflowNode[],
-  userIntegrations: Array<{ id: string; type: IntegrationType }>
+  userIntegrations: Array<{ id: string; type: IntegrationType }>,
 ): MissingIntegrationInfo[] {
   const userIntegrationTypes = new Set(userIntegrations.map((i) => i.type));
   const userIntegrationIds = new Set(userIntegrations.map((i) => i.id));
@@ -379,7 +384,7 @@ function getMissingIntegrations(
         BUILTIN_INTEGRATION_LABELS[integrationType] ||
         integrationType,
       nodeNames,
-    })
+    }),
   );
 }
 
@@ -436,7 +441,7 @@ async function executeTestWorkflow({
     const pollInterval = setInterval(async () => {
       try {
         const statusData = await api.workflow.getExecutionStatus(
-          result.executionId
+          result.executionId,
         );
 
         // Update node statuses based on the execution logs
@@ -474,7 +479,7 @@ async function executeTestWorkflow({
   } catch (error) {
     console.error("Failed to execute workflow:", error);
     toast.error(
-      error instanceof Error ? error.message : "Failed to execute workflow"
+      error instanceof Error ? error.message : "Failed to execute workflow",
     );
     updateNodesStatus(nodes, updateNodeData, "error");
     setIsExecuting(false);
@@ -528,7 +533,7 @@ function useWorkflowHandlers({
         clearInterval(pollingIntervalRef.current);
       }
     },
-    []
+    [],
   );
 
   const handleSave = async () => {
@@ -638,16 +643,16 @@ function useWorkflowState() {
   const updateNodeData = useSetAtom(updateNodeDataAtom);
   const [currentWorkflowId] = useAtom(currentWorkflowIdAtom);
   const [workflowName, setCurrentWorkflowName] = useAtom(
-    currentWorkflowNameAtom
+    currentWorkflowNameAtom,
   );
   const [workflowVisibility, setWorkflowVisibility] = useAtom(
-    currentWorkflowVisibilityAtom
+    currentWorkflowVisibilityAtom,
   );
   const isOwner = useAtomValue(isWorkflowOwnerAtom);
   const router = useRouter();
   const [isSaving, setIsSaving] = useAtom(isSavingAtom);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useAtom(
-    hasUnsavedChangesAtom
+    hasUnsavedChangesAtom,
   );
   const undo = useSetAtom(undoAtom);
   const redo = useSetAtom(redoAtom);
@@ -861,7 +866,7 @@ function useWorkflowActions(state: ReturnType<typeof useWorkflowState>) {
       toast.success("Workflow downloaded successfully!");
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to download workflow"
+        error instanceof Error ? error.message : "Failed to download workflow",
       );
     } finally {
       setIsDownloading(false);
@@ -1175,12 +1180,14 @@ function ToolbarActions({
       <ButtonGroup className="flex lg:hidden" orientation="vertical">
         <SaveButton handleSave={actions.handleSave} state={state} />
         <DownloadButton actions={actions} state={state} />
+        <ShareButton state={state} />
       </ButtonGroup>
 
       {/* Save/Download - Desktop Horizontal */}
       <ButtonGroup className="hidden lg:flex" orientation="horizontal">
         <SaveButton handleSave={actions.handleSave} state={state} />
         <DownloadButton actions={actions} state={state} />
+        <ShareButton state={state} />
       </ButtonGroup>
 
       {/* Visibility Toggle */}
@@ -1262,6 +1269,41 @@ function DownloadButton({
       ) : (
         <Download className="size-4" />
       )}
+    </Button>
+  );
+}
+
+// Share Button Component
+function ShareButton({
+  state,
+}: {
+  state: ReturnType<typeof useWorkflowState>;
+}) {
+  const { open: openOverlay } = useOverlay();
+
+  const handleClick = () => {
+    openOverlay(
+      ShareWorkflowOverlay,
+      { workflowName: state.workflowName },
+      { size: "wide" },
+    );
+  };
+
+  return (
+    <Button
+      className="border hover:bg-black/5 disabled:opacity-100 dark:hover:bg-white/5 disabled:[&>svg]:text-muted-foreground"
+      disabled={
+        state.nodes.length === 0 ||
+        state.isGenerating ||
+        !state.currentWorkflowId
+      }
+      onClick={handleClick}
+      size="icon"
+      title="Share workflow"
+      type="button"
+      variant="secondary"
+    >
+      <Share2 className="size-4" />
     </Button>
   );
 }
@@ -1380,57 +1422,70 @@ function WorkflowMenuComponent({
   state: ReturnType<typeof useWorkflowState>;
   actions: ReturnType<typeof useWorkflowActions>;
 }) {
+  const isCustomerExperienceWorkflow =
+    workflowId &&
+    state.workflowName.toLowerCase().includes("customer experience enhancer");
+
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex h-9 max-w-[160px] items-center overflow-hidden rounded-md border bg-secondary text-secondary-foreground sm:max-w-none">
-        <DropdownMenu onOpenChange={(open) => open && actions.loadWorkflows()}>
-          <DropdownMenuTrigger className="flex h-full cursor-pointer items-center gap-2 px-3 font-medium text-sm transition-all hover:bg-black/5 dark:hover:bg-white/5">
-            <WorkflowIcon className="size-4 shrink-0" />
-            <p className="truncate font-medium text-sm">
-              {workflowId ? (
-                state.workflowName
+      <div className="flex items-center gap-2">
+        <div className="flex h-9 max-w-[160px] items-center overflow-hidden rounded-md border bg-secondary text-secondary-foreground sm:max-w-[18rem] 2xl:max-w-[22rem]">
+          <DropdownMenu
+            onOpenChange={(open) => open && actions.loadWorkflows()}
+          >
+            <DropdownMenuTrigger className="flex h-full cursor-pointer items-center gap-2 px-3 font-medium text-sm transition-all hover:bg-black/5 dark:hover:bg-white/5">
+              <WorkflowIcon className="size-4 shrink-0" />
+              <p className="truncate font-medium text-sm">
+                {workflowId ? (
+                  state.workflowName
+                ) : (
+                  <>
+                    <span className="sm:hidden">New</span>
+                    <span className="hidden sm:inline">New Workflow</span>
+                  </>
+                )}
+              </p>
+              <ChevronDown className="size-3 shrink-0 opacity-50" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-64">
+              <DropdownMenuItem
+                asChild
+                className="flex items-center justify-between"
+              >
+                <a href="/">
+                  New Workflow{" "}
+                  {!workflowId && <Check className="size-4 shrink-0" />}
+                </a>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              {state.allWorkflows.length === 0 ? (
+                <DropdownMenuItem disabled>No workflows found</DropdownMenuItem>
               ) : (
-                <>
-                  <span className="sm:hidden">New</span>
-                  <span className="hidden sm:inline">New Workflow</span>
-                </>
+                state.allWorkflows
+                  .filter((w) => w.name !== "__current__")
+                  .map((workflow) => (
+                    <DropdownMenuItem
+                      className="flex items-center justify-between"
+                      key={workflow.id}
+                      onClick={() =>
+                        state.router.push(`/workflows/${workflow.id}`)
+                      }
+                    >
+                      <span className="truncate">{workflow.name}</span>
+                      {workflow.id === state.currentWorkflowId && (
+                        <Check className="size-4 shrink-0" />
+                      )}
+                    </DropdownMenuItem>
+                  ))
               )}
-            </p>
-            <ChevronDown className="size-3 shrink-0 opacity-50" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-64">
-            <DropdownMenuItem
-              asChild
-              className="flex items-center justify-between"
-            >
-              <a href="/">
-                New Workflow{" "}
-                {!workflowId && <Check className="size-4 shrink-0" />}
-              </a>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            {state.allWorkflows.length === 0 ? (
-              <DropdownMenuItem disabled>No workflows found</DropdownMenuItem>
-            ) : (
-              state.allWorkflows
-                .filter((w) => w.name !== "__current__")
-                .map((workflow) => (
-                  <DropdownMenuItem
-                    className="flex items-center justify-between"
-                    key={workflow.id}
-                    onClick={() =>
-                      state.router.push(`/workflows/${workflow.id}`)
-                    }
-                  >
-                    <span className="truncate">{workflow.name}</span>
-                    {workflow.id === state.currentWorkflowId && (
-                      <Check className="size-4 shrink-0" />
-                    )}
-                  </DropdownMenuItem>
-                ))
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        {isCustomerExperienceWorkflow && (
+          <span className="hidden rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 font-medium text-[11px] text-emerald-700 2xl:inline dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+            Status: Active
+          </span>
+        )}
       </div>
       {workflowId && !state.isOwner && (
         <span className="text-muted-foreground text-xs uppercase lg:hidden">
@@ -1444,6 +1499,9 @@ function WorkflowMenuComponent({
 export const WorkflowToolbar = ({ workflowId }: WorkflowToolbarProps) => {
   const state = useWorkflowState();
   const actions = useWorkflowActions(state);
+  const [isTemplatePanelOpen, setIsTemplatePanelOpen] = useAtom(
+    isTemplatePanelOpenAtom,
+  );
 
   return (
     <>
@@ -1451,7 +1509,7 @@ export const WorkflowToolbar = ({ workflowId }: WorkflowToolbarProps) => {
         className="flex flex-col gap-2 rounded-none border-none bg-transparent p-0 lg:flex-row lg:items-center"
         position="top-left"
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5" data-toolbar-left>
           <span
             className="hidden select-none px-1 font-medium text-[15px] text-foreground sm:inline"
             style={{ letterSpacing: "-0.5px" }}
@@ -1463,6 +1521,24 @@ export const WorkflowToolbar = ({ workflowId }: WorkflowToolbarProps) => {
             state={state}
             workflowId={workflowId}
           />
+          <Button
+            aria-pressed={isTemplatePanelOpen}
+            className={cn(
+              "hidden h-9 border px-3 hover:bg-black/5 dark:hover:bg-white/5 sm:inline-flex",
+              isTemplatePanelOpen &&
+                "border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-50 dark:border-blue-500/50 dark:bg-blue-500/10 dark:text-blue-300",
+            )}
+            onClick={() => setIsTemplatePanelOpen((open) => !open)}
+            size="sm"
+            title="Browse workflow templates"
+            type="button"
+            variant="secondary"
+          >
+            <LayoutTemplate aria-hidden="true" className="size-4" />
+            <span className={workflowId ? "hidden 2xl:inline" : ""}>
+              Templates
+            </span>
+          </Button>
           {workflowId && !state.isOwner && (
             <span className="hidden text-muted-foreground text-xs uppercase lg:inline">
               Read-only
@@ -1472,19 +1548,27 @@ export const WorkflowToolbar = ({ workflowId }: WorkflowToolbarProps) => {
       </Panel>
 
       {/* Center nav */}
-      <nav className="pointer-events-auto absolute top-4 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-6 lg:flex">
-        <span className="cursor-pointer font-medium text-[13px] text-foreground">
-          Workflows
-        </span>
-        <span className="cursor-pointer font-medium text-[13px] text-muted-foreground/60 transition-colors hover:text-muted-foreground">
-          Governance
-        </span>
-        <span className="cursor-pointer font-medium text-[13px] text-muted-foreground/60 transition-colors hover:text-muted-foreground">
-          Observability
-        </span>
-      </nav>
+      {!workflowId && (
+        <nav
+          className="pointer-events-auto absolute top-4 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-6 xl:flex"
+          data-toolbar-center-nav
+        >
+          <span className="cursor-pointer font-medium text-[13px] text-foreground">
+            Workflows
+          </span>
+          <span className="cursor-pointer font-medium text-[13px] text-muted-foreground/60 transition-colors hover:text-muted-foreground">
+            Governance
+          </span>
+          <span className="cursor-pointer font-medium text-[13px] text-muted-foreground/60 transition-colors hover:text-muted-foreground">
+            Observability
+          </span>
+        </nav>
+      )}
 
-      <div className="pointer-events-auto absolute top-4 right-4 z-10">
+      <div
+        className="pointer-events-auto absolute top-4 right-4 z-10"
+        data-toolbar-right
+      >
         <div className="flex flex-col-reverse items-end gap-2 lg:flex-row lg:items-center">
           <ToolbarActions
             actions={actions}

@@ -1,5 +1,6 @@
 import {
   BaseEdge,
+  EdgeLabelRenderer,
   type EdgeProps,
   getBezierPath,
   getSimpleBezierPath,
@@ -43,13 +44,13 @@ const Temporary = ({
 
 const getHandleCoordsByPosition = (
   node: InternalNode<Node>,
-  handlePosition: Position
+  handlePosition: Position,
 ) => {
   // Choose the handle type based on position - Left is for target, Right is for source
   const handleType = handlePosition === Position.Left ? "target" : "source";
 
   const handle = node.internals.handleBounds?.[handleType]?.find(
-    (h) => h.position === handlePosition
+    (h) => h.position === handlePosition,
   );
 
   if (!handle) {
@@ -87,7 +88,7 @@ const getHandleCoordsByPosition = (
 
 const getEdgeParams = (
   source: InternalNode<Node>,
-  target: InternalNode<Node>
+  target: InternalNode<Node>,
 ) => {
   const sourcePos = Position.Right;
   const [sx, sy] = getHandleCoordsByPosition(source, sourcePos);
@@ -104,7 +105,15 @@ const getEdgeParams = (
   };
 };
 
-const Animated = ({ id, source, target, style, selected }: EdgeProps) => {
+const Animated = ({
+  id,
+  source,
+  target,
+  style,
+  selected,
+  label,
+  markerEnd,
+}: EdgeProps) => {
   const sourceNode = useInternalNode(source);
   const targetNode = useInternalNode(target);
 
@@ -114,10 +123,10 @@ const Animated = ({ id, source, target, style, selected }: EdgeProps) => {
 
   const { sx, sy, tx, ty, sourcePos, targetPos } = getEdgeParams(
     sourceNode,
-    targetNode
+    targetNode,
   );
 
-  const [edgePath] = getBezierPath({
+  const [edgePath, labelX, labelY] = getBezierPath({
     sourceX: sx,
     sourceY: sy,
     sourcePosition: sourcePos,
@@ -125,19 +134,35 @@ const Animated = ({ id, source, target, style, selected }: EdgeProps) => {
     targetY: ty,
     targetPosition: targetPos,
   });
+  const defaultStroke = selected ? "var(--muted-foreground)" : "var(--border)";
 
   return (
-    <BaseEdge 
-      id={id} 
-      path={edgePath} 
-      style={{
-        ...style,
-        stroke: selected ? "var(--muted-foreground)" : "var(--border)",
-        strokeWidth: 2,
-        animation: "dashdraw 0.5s linear infinite",
-        strokeDasharray: 5,
-      }}
-    />
+    <>
+      <BaseEdge
+        id={id}
+        markerEnd={markerEnd}
+        path={edgePath}
+        style={{
+          ...style,
+          stroke: style?.stroke || defaultStroke,
+          strokeWidth: style?.strokeWidth || 2,
+          animation: "dashdraw 0.5s linear infinite",
+          strokeDasharray: 5,
+        }}
+      />
+      {label && (
+        <EdgeLabelRenderer>
+          <div
+            className="nodrag nopan absolute rounded-full border bg-background px-2 py-0.5 font-medium text-[11px] text-muted-foreground shadow-sm"
+            style={{
+              transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
+            }}
+          >
+            {label}
+          </div>
+        </EdgeLabelRenderer>
+      )}
+    </>
   );
 };
 

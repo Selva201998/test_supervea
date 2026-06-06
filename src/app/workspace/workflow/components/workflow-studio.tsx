@@ -1,11 +1,18 @@
 "use client";
 
-import { AlertTriangle, Loader2, Play } from "lucide-react";
-import { ArrowLeft } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle2,
+  ExternalLink,
+  Loader2,
+  Play,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import type { WorkflowActivation } from "../schema/activation.schema";
 import { useWorkflowGenerator } from "../hooks/use-workflow-generator";
 import type { WorkflowMode } from "../hooks/use-workflow-generator";
 import WorkflowCanvas from "./workflow-canvas";
@@ -29,7 +36,9 @@ export type WorkflowStudioConfig = {
   connectedApps: readonly ConnectedApp[];
   /** Subtitle inside the builder card. */
   builderSubtitle: string;
-  /** Generation mode — selects the backend template. */
+  /** Placeholder shown in the generation prompt. */
+  promptPlaceholder: string;
+  /** Generation mode - selects the backend template. */
   mode: WorkflowMode;
 };
 
@@ -45,10 +54,11 @@ export default function WorkflowStudio({
 }) {
   const router = useRouter();
   const { status, workflow, error, generate, reset } = useWorkflowGenerator(
-    config.mode
+    config.mode,
   );
   const [prompt, setPrompt] = useState("");
   const [activating, setActivating] = useState(false);
+  const [activation, setActivation] = useState<WorkflowActivation | null>(null);
   // Marks how many leading steps have run; drives the green checkmarks.
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -58,7 +68,14 @@ export default function WorkflowStudio({
 
   function handleReset() {
     setActiveIndex(0);
+    setActivation(null);
     reset();
+  }
+
+  function handleGenerate(nextPrompt: string) {
+    setActiveIndex(0);
+    setActivation(null);
+    generate(nextPrompt);
   }
 
   async function handleActivate() {
@@ -70,17 +87,38 @@ export default function WorkflowStudio({
       const res = await fetch("/api/ai/workflow/activate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ workflow }),
+        body: JSON.stringify({ workflow, mode: config.mode }),
       }).catch(() => null);
 
-      if (res && !res.ok) {
-        throw new Error(`Activation failed (${res.status})`);
+      if (!res) {
+        throw new Error("Activation service is unavailable");
       }
+
+      const result = (await res.json()) as
+        | WorkflowActivation
+        | { error?: string };
+
+      if (!res.ok) {
+        throw new Error(
+          "error" in result && result.error
+            ? result.error
+            : `Activation failed (${res.status})`,
+        );
+      }
+
+      const activationResult = result as WorkflowActivation;
+      setActivation(activationResult);
+
+      if (activationResult.status === "blocked") {
+        toast.error("Policy checks need attention before activation");
+        return;
+      }
+
       setActiveIndex(stepCount);
       toast.success(`"${workflow.name}" activated`);
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Could not activate workflow"
+        err instanceof Error ? err.message : "Could not activate workflow",
       );
     } finally {
       setActivating(false);
@@ -165,8 +203,9 @@ export default function WorkflowStudio({
               <div className="mt-3 sm:mt-4">
                 <WorkflowPromptPanel
                   onChange={setPrompt}
-                  onGenerate={generate}
+                  onGenerate={handleGenerate}
                   onReset={handleReset}
+                  placeholder={config.promptPlaceholder}
                   status={status}
                   value={prompt}
                 />
@@ -183,17 +222,17 @@ export default function WorkflowStudio({
                 <>
                   <div className="mt-4 flex items-center justify-between gap-2 sm:mt-5">
                     <p className="min-w-0 truncate font-semibold text-base text-gray-900">
-                      {workflow?.name ?? "Generating workflow…"}
+                      {workflow?.name ?? "Generating workflow..."}
                     </p>
                     {canActivate ? (
                       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-green-50 px-2.5 py-1 font-medium text-[11px] text-green-700">
                         <span className="size-1.5 rounded-full bg-green-500" />
-                        Ready · {stepCount} steps
+                        Ready - {stepCount} steps
                       </span>
                     ) : status === "streaming" ? (
                       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 font-medium text-[11px] text-amber-700">
                         <span className="size-1.5 animate-pulse rounded-full bg-amber-500" />
-                        Generating…
+                        Generating...
                       </span>
                     ) : null}
                   </div>
@@ -208,7 +247,11 @@ export default function WorkflowStudio({
                   {canActivate ? (
                     <button
                       className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 py-3.5 font-semibold text-base text-white shadow-sm transition-colors hover:bg-green-700 disabled:opacity-70"
-                      disabled={activating || activeIndex >= stepCount}
+                      disabled={
+                        activating ||
+                        activation?.status === "activated" ||
+                        activeIndex >= stepCount
+                      }
                       onClick={handleActivate}
                       type="button"
                     >
@@ -220,9 +263,71 @@ export default function WorkflowStudio({
                       {activeIndex >= stepCount
                         ? "Activated"
                         : activating
-                          ? "Activating…"
+                          ? "Activating..."
                           : "Activate"}
                     </button>
+                  ) : null}
+
+                  {activation ? (
+                    <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-3">
+                      <div className="flex items-start gap-2">
+                        {activation.status === "activated" ? (
+                          <CheckCircle2
+                            aria-hidden="true"
+                            className="mt-0.5 size-4 shrink-0 text-green-600"
+                          />
+                        ) : (
+                          <AlertTriangle
+                            aria-hidden="true"
+                            className="mt-0.5 size-4 shrink-0 text-amber-600"
+                          />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="font-semibold text-gray-900 text-sm">
+                            {activation.status === "activated"
+                              ? "Workflow activated"
+                              : "Activation blocked"}
+                          </p>
+                          <p className="mt-0.5 text-gray-500 text-xs">
+                            Run ID {activation.id}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 space-y-1.5">
+                        {activation.checks.map((check) => (
+                          <div
+                            className="flex items-start gap-2 text-xs"
+                            key={check.id}
+                          >
+                            <span
+                              className={cn(
+                                "mt-1 size-1.5 shrink-0 rounded-full",
+                                check.status === "passed" && "bg-green-500",
+                                check.status === "warning" && "bg-amber-500",
+                                check.status === "failed" && "bg-red-500",
+                              )}
+                            />
+                            <p className="min-w-0 text-gray-600">
+                              <span className="font-medium text-gray-800">
+                                {check.label}:
+                              </span>{" "}
+                              {check.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <a
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 font-medium text-gray-700 text-xs transition-colors hover:bg-gray-100"
+                        href={activation.handoff.href}
+                        rel="noopener"
+                        target="_blank"
+                      >
+                        {activation.handoff.label}
+                        <ExternalLink aria-hidden="true" className="size-3.5" />
+                      </a>
+                    </div>
                   ) : null}
                 </>
               ) : (

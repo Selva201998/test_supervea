@@ -24,6 +24,10 @@ export const TriggerNode = memo(({ data, selected }: TriggerNodeProps) => {
   const displayTitle = data.label || triggerType;
   const displayDescription = data.description || "Trigger";
   const status = data.status;
+  const stepNumber =
+    typeof data.config?.stepNumber === "string"
+      ? data.config.stepNumber
+      : undefined;
 
   // Select icon based on trigger type
   let TriggerIcon = Play;
@@ -36,19 +40,25 @@ export const TriggerNode = memo(({ data, selected }: TriggerNodeProps) => {
   return (
     <Node
       className={cn(
-        "flex h-48 w-48 flex-col items-center justify-center shadow-none transition-all duration-150 ease-out",
-        selected && "border-ring"
+        "relative flex h-48 w-48 flex-col items-center justify-center shadow-none transition-all duration-150 ease-out",
+        selected && "border-ring",
       )}
       handles={{ target: false, source: true }}
       status={status}
     >
+      {stepNumber && (
+        <div className="-top-3 -left-3 absolute flex size-7 items-center justify-center rounded-full bg-emerald-500 font-semibold text-white text-xs shadow-sm ring-2 ring-background">
+          {stepNumber}
+        </div>
+      )}
+
       {/* Status indicator badge in top right */}
       {status && status !== "idle" && status !== "running" && (
         <div
           className={cn(
             "absolute top-2 right-2 rounded-full p-1",
             status === "success" && "bg-green-500/50",
-            status === "error" && "bg-red-500/50"
+            status === "error" && "bg-red-500/50",
           )}
         >
           {status === "success" && (

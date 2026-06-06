@@ -1,14 +1,16 @@
 "use client";
 
 import { useReactFlow } from "@xyflow/react";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { ArrowUp } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Button } from "@/components/ui/button";
 import { ApiError, api } from "@/lib/api-client";
+import { cn } from "@/lib/utils";
 import {
+  aiPromptDraftAtom,
   currentWorkflowIdAtom,
   currentWorkflowNameAtom,
   edgesAtom,
@@ -20,6 +22,7 @@ import {
 type AIPromptProps = {
   workflowId?: string;
   onWorkflowCreated?: (workflowId: string) => void;
+  leftInset?: number;
 };
 
 /** Derive a readable workflow name from the prompt when the model omits one. */
@@ -30,35 +33,35 @@ function deriveWorkflowName(text: string): string {
   return titled.slice(0, 48) || "New Workflow";
 }
 
-/** One-click sample prompts shown on an empty canvas (generate live, no seed). */
-const EXAMPLE_PROMPTS = [
-  "Analyze a customer message and route good vs bad sentiment",
-  "When a webhook fires, post a summary to Slack",
-  "Summarize new emails and save notes to a database",
-] as const;
-
-export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
+export function AIPrompt({
+  workflowId,
+  onWorkflowCreated,
+  leftInset = 0,
+}: AIPromptProps) {
   const [isGenerating, setIsGenerating] = useAtom(isGeneratingAtom);
   const [prompt, setPrompt] = useState("");
-  const [isExpanded, setIsExpanded] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-  // Set when an example chip is clicked, so it auto-generates once prompt updates.
-  const [autoSubmit, setAutoSubmit] = useState(false);
   // In-bar error toast (e.g. when the AI key is missing/unauthorized).
   const [barError, setBarError] = useState<string | null>(null);
   const barErrorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [draftPrompt, setDraftPrompt] = useAtom(aiPromptDraftAtom);
   const nodes = useAtomValue(nodesAtom);
   const [edges, setEdges] = useAtom(edgesAtom);
-  const [_nodes, setNodes] = useAtom(nodesAtom);
-  const [_currentWorkflowId, setCurrentWorkflowId] = useAtom(currentWorkflowIdAtom);
-  const [_currentWorkflowName, setCurrentWorkflowName] = useAtom(currentWorkflowNameAtom);
-  const [_selectedNodeId, setSelectedNodeId] = useAtom(selectedNodeAtom);
+  const setNodes = useSetAtom(nodesAtom);
+  const setCurrentWorkflowId = useSetAtom(currentWorkflowIdAtom);
+  const [currentWorkflowName, setCurrentWorkflowName] = useAtom(
+    currentWorkflowNameAtom,
+  );
+  const setSelectedNodeId = useSetAtom(selectedNodeAtom);
   const { fitView } = useReactFlow();
 
   // Filter out placeholder "add" nodes to get real nodes
-  const realNodes = nodes.filter((node) => node.type !== "add");
+  const realNodes = useMemo(
+    () => nodes.filter((node) => node.type !== "add"),
+    [nodes],
+  );
   const hasNodes = realNodes.length > 0;
 
   // Focus input when Cmd/Ctrl + K is pressed
@@ -68,7 +71,7 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
         e.preventDefault();
         inputRef.current?.focus();
       }
-    }
+    };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -83,27 +86,46 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
         clearTimeout(barErrorTimeoutRef.current);
       }
     },
-    []
+    [],
   );
 
+  useEffect(() => {
+    if (!draftPrompt) {
+      return;
+    }
+
+    setPrompt(draftPrompt);
+    setBarError(null);
+    setDraftPrompt("");
+    requestAnimationFrame(() => {
+      inputRef.current?.focus();
+    });
+  }, [draftPrompt, setDraftPrompt]);
+
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) {
+      return;
+    }
+
+    input.style.height = "auto";
+    input.style.height = `${input.scrollHeight}px`;
+  }, [prompt]);
+
   const handleFocus = () => {
-    setIsExpanded(true);
     setIsFocused(true);
   };
 
-  const handleBlur = (e: React.FocusEvent) => {
+  const handleBlur = (e: React.FocusEvent<HTMLTextAreaElement>) => {
     // Don't collapse if focus is moving to another element within the container
     if (containerRef.current?.contains(e.relatedTarget as Node)) {
       return;
     }
     setIsFocused(false);
-    if (!prompt.trim()) {
-      setIsExpanded(false);
-    }
   };
 
   const handleGenerate = useCallback(
-    async (e: React.FormEvent) => {
+    async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
 
       if (!prompt.trim() || isGenerating) {
@@ -115,19 +137,22 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
       try {
         // Send existing workflow data for context when modifying
         const existingWorkflow = hasNodes
-          ? { nodes: realNodes, edges, name: _currentWorkflowName }
+          ? { nodes: realNodes, edges, name: currentWorkflowName }
           : undefined;
 
         console.log("[AI Prompt] Generating workflow");
         console.log("[AI Prompt] Has nodes:", hasNodes);
-        console.log("[AI Prompt] Sending existing workflow:", !!existingWorkflow);
+        console.log(
+          "[AI Prompt] Sending existing workflow:",
+          !!existingWorkflow,
+        );
         if (existingWorkflow) {
           console.log(
             "[AI Prompt] Existing workflow:",
             existingWorkflow.nodes.length,
             "nodes,",
             existingWorkflow.edges.length,
-            "edges"
+            "edges",
           );
         }
 
@@ -136,14 +161,16 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
           prompt,
           (partialData) => {
             // Update UI incrementally with animated edges
-            const edgesWithAnimatedType = (partialData.edges || []).map((edge) => ({
-              ...edge,
-              type: "animated",
-            }));
+            const edgesWithAnimatedType = (partialData.edges || []).map(
+              (edge) => ({
+                ...edge,
+                type: "animated",
+              }),
+            );
 
             // Validate: ensure only ONE trigger node exists
             const triggerNodes = (partialData.nodes || []).filter(
-              (node) => node.data?.type === "trigger"
+              (node) => node.data?.type === "trigger",
             );
 
             let validEdges = edgesWithAnimatedType;
@@ -152,7 +179,7 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
               // Keep only the first trigger and all non-trigger nodes
               const firstTrigger = triggerNodes[0];
               const nonTriggerNodes = (partialData.nodes || []).filter(
-                (node) => node.data?.type !== "trigger"
+                (node) => node.data?.type !== "trigger",
               );
               partialData.nodes = [firstTrigger, ...nonTriggerNodes];
 
@@ -161,7 +188,7 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
               validEdges = edgesWithAnimatedType.filter(
                 (edge) =>
                   !removedTriggerIds.includes(edge.source) &&
-                  !removedTriggerIds.includes(edge.target)
+                  !removedTriggerIds.includes(edge.target),
               );
             }
 
@@ -173,10 +200,15 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
             }
             // Fit view after each update to keep all nodes visible
             setTimeout(() => {
-              fitView({ padding: 0.2, duration: 200 });
+              fitView({
+                maxZoom: 1,
+                minZoom: 0.15,
+                padding: 0.2,
+                duration: 200,
+              });
             }, 0);
           },
-          existingWorkflow
+          existingWorkflow,
         );
 
         console.log("[AI Prompt] Received final workflow data");
@@ -219,14 +251,14 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
         if (incompleteNodes.length > 0) {
           console.error(
             "[AI Prompt] AI generated incomplete nodes:",
-            incompleteNodes
+            incompleteNodes,
           );
           console.error(
             "[AI Prompt] Full workflow data:",
-            JSON.stringify(workflowData, null, 2)
+            JSON.stringify(workflowData, null, 2),
           );
           throw new Error(
-            `Cannot create workflow: The AI tried to create ${incompleteNodes.length} incomplete node(s). The requested action type may not be supported. Please try a different description using supported actions: Send Email, Send Slack Message, Create Ticket, Database Query, HTTP Request, Generate Text, Generate Image, Scrape, or Search.`
+            `Cannot create workflow: The AI tried to create ${incompleteNodes.length} incomplete node(s). The requested action type may not be supported. Please try a different description using supported actions: Send Email, Send Slack Message, Create Ticket, Database Query, HTTP Request, Generate Text, Generate Image, Scrape, or Search.`,
           );
         }
 
@@ -252,7 +284,10 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
           setCurrentWorkflowId(workflowId);
 
           console.log("[AI Prompt] Updating existing workflow:", workflowId);
-          console.log("[AI Prompt] Has existingWorkflow context:", !!existingWorkflow);
+          console.log(
+            "[AI Prompt] Has existingWorkflow context:",
+            !!existingWorkflow,
+          );
 
           // State already updated by streaming callback
           if (existingWorkflow) {
@@ -262,7 +297,7 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
               realNodes.length,
               "nodes with",
               workflowData.nodes?.length || 0,
-              "nodes"
+              "nodes",
             );
           } else {
             console.log("[AI Prompt] Setting workflow for empty canvas");
@@ -271,7 +306,7 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
           }
 
           const selectedNode = workflowData.nodes?.find(
-            (n: { selected?: boolean }) => n.selected
+            (n: { selected?: boolean }) => n.selected,
           );
           if (selectedNode) {
             setSelectedNodeId(selectedNode.id);
@@ -288,7 +323,6 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
 
         // Clear and close
         setPrompt("");
-        setIsExpanded(false);
         setIsFocused(false);
         inputRef.current?.blur();
       } catch (error) {
@@ -303,7 +337,7 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
           setBarError("AI generation unavailable — add an AI key to enable");
           barErrorTimeoutRef.current = setTimeout(
             () => setBarError(null),
-            4000
+            4000,
           );
         } else {
           toast.error("Failed to generate workflow");
@@ -317,8 +351,9 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
       isGenerating,
       workflowId,
       hasNodes,
-      nodes,
+      realNodes,
       edges,
+      currentWorkflowName,
       setIsGenerating,
       setCurrentWorkflowId,
       setNodes,
@@ -327,52 +362,15 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
       setSelectedNodeId,
       onWorkflowCreated,
       fitView,
-    ]
+    ],
   );
 
-  // When an example chip sets the prompt, fire generation once state is updated.
-  useEffect(() => {
-    if (autoSubmit && prompt.trim() && !isGenerating) {
-      setAutoSubmit(false);
-      handleGenerate({
-        preventDefault: () => undefined,
-      } as unknown as React.FormEvent);
-    }
-  }, [autoSubmit, prompt, isGenerating, handleGenerate]);
-
-  const handleExampleClick = (example: string) => {
-    setPrompt(example);
-    setIsExpanded(true);
-    setAutoSubmit(true);
-  };
-
   return (
-    <>
-      {/* Always visible prompt input */}
-      <div
-        ref={containerRef}
-        className="pointer-events-auto absolute bottom-4 left-1/2 z-10 -translate-x-1/2 px-4"
-        style={{
-          width: isExpanded ? "min(100%, 42rem)" : "20rem",
-          transition: "width 150ms ease-out",
-        }}
-      >
-        {/* One-click example prompts — only on an empty canvas. Generates live. */}
-        {!(hasNodes || isGenerating) && (
-          <div className="mb-2 flex flex-wrap justify-center gap-1.5">
-            {EXAMPLE_PROMPTS.map((example) => (
-              <button
-                className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[11px] text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-foreground"
-                key={example}
-                onClick={() => handleExampleClick(example)}
-                type="button"
-              >
-                {example}
-              </button>
-            ))}
-          </div>
-        )}
-
+    <div
+      className="pointer-events-none absolute right-0 bottom-4 z-10 flex justify-center px-3 sm:px-4"
+      style={{ left: leftInset }}
+    >
+      <div className="pointer-events-auto w-full max-w-3xl" ref={containerRef}>
         {/* In-bar error toast (auto-dismiss). */}
         {barError && (
           <div className="mb-2 rounded-lg border border-border bg-card px-3 py-2 text-muted-foreground text-xs shadow-lg">
@@ -382,51 +380,37 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
         <form
           aria-busy={isGenerating}
           aria-label="AI workflow prompt"
-          className="relative flex items-center gap-2 rounded-lg border border-border bg-secondary pl-3 pr-2 py-2 shadow-lg cursor-text"
-          onClick={(e) => {
-            // Focus textarea when clicking anywhere in the form (including padding)
-            if (e.target === e.currentTarget || (e.target as HTMLElement).tagName !== 'BUTTON') {
-              inputRef.current?.focus();
-            }
-          }}
-          onMouseDown={(e) => {
-            // Prevent textarea from losing focus when clicking form padding
-            if (e.target === e.currentTarget) {
-              e.preventDefault();
-            }
-          }}
+          className={cn(
+            "relative flex items-end gap-2 rounded-xl border border-border bg-background/95 py-2 pr-2 pl-3 shadow-2xl shadow-black/10 backdrop-blur-md transition-[border-color,box-shadow]",
+            isFocused && "border-ring/60 shadow-black/15 ring-2 ring-ring/10",
+          )}
           onSubmit={handleGenerate}
-          role="search"
         >
           {isGenerating && prompt ? (
-            <Shimmer className="flex-1 text-sm whitespace-pre-wrap" duration={2}>
+            <Shimmer className="min-h-7 flex-1 whitespace-pre-wrap py-1 text-sm leading-6">
               {prompt}
             </Shimmer>
           ) : (
             <textarea
               aria-label="Describe your workflow"
-              className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground resize-none h-[22px] min-h-[22px] max-h-[200px] py-0 leading-[22px]"
+              className="max-h-40 min-h-7 flex-1 resize-none bg-transparent py-1 text-foreground text-sm leading-6 outline-none placeholder:text-muted-foreground"
               disabled={isGenerating}
+              id="ai-workflow-prompt"
               onBlur={handleBlur}
-              onChange={(e) => {
-                setPrompt(e.target.value);
-                e.target.style.height = 'auto';
-                e.target.style.height = `${e.target.scrollHeight}px`;
-              }}
+              onChange={(e) => setPrompt(e.target.value)}
               onFocus={handleFocus}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
+                if (e.key === "Enter" && !e.shiftKey) {
                   e.preventDefault();
-                  handleGenerate(e as any);
-                } else if (e.key === 'Escape') {
+                  e.currentTarget.form?.requestSubmit();
+                } else if (e.key === "Escape") {
                   e.preventDefault();
                   setPrompt("");
-                  setIsExpanded(false);
                   setIsFocused(false);
                   inputRef.current?.blur();
                 }
               }}
-              placeholder={isFocused ? "Describe your workflow with natural language..." : "Ask AI..."}
+              placeholder="Describe your workflow, e.g. When a webhook arrives, summarize it and send to Slack"
               ref={inputRef}
               rows={1}
               value={prompt}
@@ -435,41 +419,22 @@ export function AIPrompt({ workflowId, onWorkflowCreated }: AIPromptProps) {
           <div className="sr-only">
             {isGenerating ? "Generating workflow, please wait..." : ""}
           </div>
-          <div className="relative size-8 shrink-0 self-end">
-            <Button
-              aria-label="Focus prompt input (⌘K)"
-              className="absolute inset-0 h-8 px-0 text-xs text-muted-foreground hover:bg-transparent transition-[opacity,filter] ease-out"
-              onClick={() => inputRef.current?.focus()}
-              style={
-                !prompt.trim() && !isGenerating && !isFocused
-                  ? { opacity: 1, filter: "blur(0px)", pointerEvents: "auto", visibility: "visible" }
-                  : { opacity: 0, filter: "blur(2px)", pointerEvents: "none", visibility: "hidden" }
-              }
-              type="button"
-              variant="ghost"
-            >
-              <kbd aria-hidden="true" className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground/60 opacity-100">
-                <span className="text-xs">⌘</span>K
-              </kbd>
-            </Button>
-            <Button
-              aria-label={isGenerating ? "Generating workflow..." : "Generate workflow"}
-              className="size-8 shrink-0 rounded-lg transition-[opacity,filter] ease-out"
-              disabled={!prompt.trim() || isGenerating}
-              size="sm"
-              style={
-                !prompt.trim() && !isGenerating && !isFocused
-                  ? { opacity: 0, filter: "blur(2px)", pointerEvents: "none", visibility: "hidden" }
-                  : { opacity: 1, filter: "blur(0px)", pointerEvents: "auto", visibility: "visible" }
-              }
-              type="submit"
-            >
-              <ArrowUp aria-hidden="true" className="size-4" />
-            </Button>
-          </div>
+          <Button
+            aria-label={
+              isGenerating ? "Generating workflow..." : "Generate workflow"
+            }
+            className="size-9 shrink-0 rounded-lg disabled:bg-muted disabled:text-muted-foreground"
+            disabled={!prompt.trim() || isGenerating}
+            size="icon-sm"
+            title={
+              isGenerating ? "Generating workflow..." : "Generate workflow"
+            }
+            type="submit"
+          >
+            <ArrowUp aria-hidden="true" className="size-4" />
+          </Button>
         </form>
       </div>
-    </>
+    </div>
   );
 }
-

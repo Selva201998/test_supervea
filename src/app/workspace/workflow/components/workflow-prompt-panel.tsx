@@ -6,6 +6,7 @@ import type { GenerationStatus } from "../hooks/use-workflow-generator";
 type WorkflowPromptPanelProps = {
   status: GenerationStatus;
   value: string;
+  placeholder: string;
   onChange: (value: string) => void;
   onGenerate: (prompt: string) => void;
   onReset: () => void;
@@ -14,6 +15,7 @@ type WorkflowPromptPanelProps = {
 export default function WorkflowPromptPanel({
   status,
   value,
+  placeholder,
   onChange,
   onGenerate,
   onReset,
@@ -42,7 +44,7 @@ export default function WorkflowPromptPanel({
         disabled={isStreaming}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Describe what you need…"
+        placeholder={placeholder}
         rows={1}
         value={value}
       />

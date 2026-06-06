@@ -5,9 +5,14 @@ import { nanoid } from "nanoid";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import { toast } from "sonner";
+import {
+  createTemplateWorkflow,
+  getWorkflowTemplateBySlug,
+} from "@/components/workflow/workflow-templates-panel";
 import { api } from "@/lib/api-client";
 import { authClient } from "@/lib/auth-client";
 import {
+  aiPromptDraftAtom,
   currentWorkflowNameAtom,
   edgesAtom,
   hasSidebarBeenShownAtom,
@@ -39,10 +44,11 @@ const Home = () => {
   const edges = useAtomValue(edgesAtom);
   const setNodes = useSetAtom(nodesAtom);
   const setEdges = useSetAtom(edgesAtom);
+  const setAiPromptDraft = useSetAtom(aiPromptDraftAtom);
   const setCurrentWorkflowName = useSetAtom(currentWorkflowNameAtom);
   const setHasSidebarBeenShown = useSetAtom(hasSidebarBeenShownAtom);
   const setIsTransitioningFromHomepage = useSetAtom(
-    isTransitioningFromHomepageAtom
+    isTransitioningFromHomepageAtom,
   );
   const hasCreatedWorkflowRef = useRef(false);
   const currentWorkflowName = useAtomValue(currentWorkflowNameAtom);
@@ -72,7 +78,7 @@ const Home = () => {
     const result = await authClient.signIn.anonymous();
     if (result.error) {
       throw new Error(
-        result.error.message || "Failed to start anonymous session"
+        result.error.message || "Failed to start anonymous session",
       );
     }
   }, []);
@@ -86,6 +92,25 @@ const Home = () => {
 
   // Initialize with a temporary "add" node on mount
   useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const templateSlug = searchParams.get("template");
+    const promptDraft = searchParams.get("prompt");
+
+    if (templateSlug) {
+      const template = getWorkflowTemplateBySlug(templateSlug);
+
+      if (template) {
+        const workflow = createTemplateWorkflow(template);
+
+        setNodes(workflow.nodes);
+        setEdges(workflow.edges);
+        setCurrentWorkflowName(template.workflowName);
+        setAiPromptDraft(template.prompt);
+        hasCreatedWorkflowRef.current = false;
+        return;
+      }
+    }
+
     const addNodePlaceholder: WorkflowNode = {
       id: "add-node-placeholder",
       type: "add",
@@ -101,8 +126,15 @@ const Home = () => {
     setNodes([addNodePlaceholder]);
     setEdges([]);
     setCurrentWorkflowName("New Workflow");
+    setAiPromptDraft(promptDraft || "");
     hasCreatedWorkflowRef.current = false;
-  }, [setNodes, setEdges, setCurrentWorkflowName, handleAddNode]);
+  }, [
+    setNodes,
+    setEdges,
+    setCurrentWorkflowName,
+    setAiPromptDraft,
+    handleAddNode,
+  ]);
 
   // Create workflow when first real node is added
   useEffect(() => {
@@ -126,9 +158,11 @@ const Home = () => {
       try {
         await ensureSession();
 
+        const workflowName = currentWorkflowName.trim() || "New Workflow";
+
         // Create workflow with all real nodes
         const newWorkflow = await api.workflow.create({
-          name: "New Workflow",
+          name: workflowName,
           description: "",
           nodes: realNodes,
           edges,
@@ -155,6 +189,7 @@ const Home = () => {
     ensureSession,
     setIsTransitioningFromHomepage,
     isGenerating,
+    currentWorkflowName,
   ]);
 
   // Canvas and toolbar are rendered by PersistentCanvas in the layout

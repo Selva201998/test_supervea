@@ -21,6 +21,11 @@ export type NodeDragPayload = {
 
 export const NODE_DRAG_MIME = "application/supervea-node";
 
+type NodeSidebarProps = {
+  collapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
+};
+
 type SidebarItem = {
   label: string;
   dot: string;
@@ -39,12 +44,20 @@ const SECTIONS: SidebarSection[] = [
       {
         label: "Webhook",
         dot: "#22C55E",
-        payload: { type: "trigger", label: "Webhook", config: { triggerType: "Webhook" } },
+        payload: {
+          type: "trigger",
+          label: "Webhook",
+          config: { triggerType: "Webhook" },
+        },
       },
       {
         label: "Schedule",
         dot: "#6366F1",
-        payload: { type: "trigger", label: "Schedule", config: { triggerType: "Schedule" } },
+        payload: {
+          type: "trigger",
+          label: "Schedule",
+          config: { triggerType: "Schedule" },
+        },
       },
     ],
   },
@@ -54,27 +67,47 @@ const SECTIONS: SidebarSection[] = [
       {
         label: "Slack",
         dot: "#A78BFA",
-        payload: { type: "action", label: "Send Slack Message", config: { actionType: "slack/send-message" } },
+        payload: {
+          type: "action",
+          label: "Send Slack Message",
+          config: { actionType: "slack/send-message" },
+        },
       },
       {
         label: "Email",
         dot: "#F59E0B",
-        payload: { type: "action", label: "Send Email", config: { actionType: "resend/send-email" } },
+        payload: {
+          type: "action",
+          label: "Send Email",
+          config: { actionType: "resend/send-email" },
+        },
       },
       {
         label: "PostgreSQL",
         dot: "#EF4444",
-        payload: { type: "action", label: "Database Query", config: { actionType: "Database Query" } },
+        payload: {
+          type: "action",
+          label: "Database Query",
+          config: { actionType: "Database Query" },
+        },
       },
       {
         label: "HTTP Request",
         dot: "#888888",
-        payload: { type: "action", label: "HTTP Request", config: { actionType: "HTTP Request" } },
+        payload: {
+          type: "action",
+          label: "HTTP Request",
+          config: { actionType: "HTTP Request" },
+        },
       },
       {
         label: "AI Model",
         dot: "#6366F1",
-        payload: { type: "action", label: "Generate Text", config: { actionType: "ai-gateway/generate-text" } },
+        payload: {
+          type: "action",
+          label: "Generate Text",
+          config: { actionType: "ai-gateway/generate-text" },
+        },
       },
     ],
   },
@@ -84,7 +117,11 @@ const SECTIONS: SidebarSection[] = [
       {
         label: "Filter / Branch",
         dot: "#888888",
-        payload: { type: "action", label: "Condition", config: { actionType: "Condition" } },
+        payload: {
+          type: "action",
+          label: "Condition",
+          config: { actionType: "Condition" },
+        },
       },
       {
         // No Delay action exists in the registry yet, so this drops a blank
@@ -119,10 +156,19 @@ function SidebarRow({ item }: { item: SidebarItem }) {
   );
 }
 
-export function NodeSidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+export function NodeSidebar({
+  collapsed,
+  onCollapsedChange,
+}: NodeSidebarProps) {
+  const [internalCollapsed, setInternalCollapsed] = useState(false);
+  const isCollapsed = collapsed ?? internalCollapsed;
 
-  if (collapsed) {
+  const setCollapsed = (nextCollapsed: boolean) => {
+    setInternalCollapsed(nextCollapsed);
+    onCollapsedChange?.(nextCollapsed);
+  };
+
+  if (isCollapsed) {
     return (
       <div className="flex h-full w-10 shrink-0 flex-col items-center border-border border-r bg-secondary pt-2">
         <button
@@ -138,7 +184,7 @@ export function NodeSidebar() {
   }
 
   return (
-    <aside className="flex h-full w-[220px] shrink-0 flex-col border-border border-r bg-secondary">
+    <aside className="flex h-full w-[184px] shrink-0 flex-col border-border border-r bg-secondary sm:w-[220px]">
       <div className="flex items-center justify-between px-3 pt-2.5 pb-1">
         <span className="font-medium text-[11px] text-muted-foreground">
           Nodes
@@ -156,8 +202,8 @@ export function NodeSidebar() {
         {SECTIONS.map((section) => (
           <div key={section.title}>
             <p
-              className="px-3 pt-2 pb-1 text-muted-foreground/70 uppercase"
-              style={{ fontSize: 10, letterSpacing: "0.6px", padding: "8px 12px 4px" }}
+              className="px-3 pt-2 pb-1 text-muted-foreground/70 text-[10px] uppercase"
+              style={{ letterSpacing: "0.6px" }}
             >
               {section.title}
             </p>

@@ -277,8 +277,9 @@ export function ConfigureConnectionOverlay({
       onSuccess?.(newIntegration.id);
       closeAll();
     } catch (error) {
-      console.error("Failed to save integration:", error);
-      toast.error("Failed to save connection");
+      const message =
+        error instanceof Error ? error.message : "Failed to save connection";
+      toast.error(message);
     } finally {
       setSaving(false);
     }

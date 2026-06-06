@@ -10,6 +10,7 @@ import { integrations, type NewIntegration } from "./schema";
 const ALGORITHM = "aes-256-gcm";
 const IV_LENGTH = 16;
 const ENCRYPTION_KEY_ENV = "INTEGRATION_ENCRYPTION_KEY";
+const HEX_32_BYTE_KEY_PATTERN = /^[0-9a-f]{64}$/i;
 
 /**
  * Get or generate encryption key from environment
@@ -18,19 +19,31 @@ const ENCRYPTION_KEY_ENV = "INTEGRATION_ENCRYPTION_KEY";
 function getEncryptionKey(): Buffer {
   const keyHex = process.env[ENCRYPTION_KEY_ENV];
 
+  if (keyHex) {
+    if (!HEX_32_BYTE_KEY_PATTERN.test(keyHex)) {
+      throw new Error(
+        `${ENCRYPTION_KEY_ENV} must be a 64-character hex string (32 bytes)`
+      );
+    }
+
+    return Buffer.from(keyHex, "hex");
+  }
+
+  if (process.env.NODE_ENV !== "production") {
+    const devFallbackKey = process.env.BETTER_AUTH_SECRET;
+
+    if (devFallbackKey && HEX_32_BYTE_KEY_PATTERN.test(devFallbackKey)) {
+      return Buffer.from(devFallbackKey, "hex");
+    }
+  }
+
   if (!keyHex) {
     throw new Error(
-      `${ENCRYPTION_KEY_ENV} environment variable is required for encrypting integration credentials`
+      `${ENCRYPTION_KEY_ENV} environment variable is required for encrypting integration credentials. Generate one with: openssl rand -hex 32`
     );
   }
 
-  if (keyHex.length !== 64) {
-    throw new Error(
-      `${ENCRYPTION_KEY_ENV} must be a 64-character hex string (32 bytes)`
-    );
-  }
-
-  return Buffer.from(keyHex, "hex");
+  throw new Error(`${ENCRYPTION_KEY_ENV} is not configured correctly`);
 }
 
 /**

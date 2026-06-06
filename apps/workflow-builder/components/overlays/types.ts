@@ -30,6 +30,8 @@ export type OverlayOptions = {
   title?: string;
   /** Description displayed below the title */
   description?: string;
+  /** Dialog width preset */
+  size?: "default" | "wide";
   /** Action buttons for the footer */
   actions?: OverlayAction[];
   /** Whether clicking the backdrop closes the overlay (default: true) */
@@ -81,13 +83,13 @@ export type OverlayContextValue = {
   open: <P>(
     component: ComponentType<OverlayComponentProps<P>>,
     props?: P,
-    options?: OverlayOptions
+    options?: OverlayOptions,
   ) => string;
   /** Push a new overlay onto the stack (shows back button) */
   push: <P>(
     component: ComponentType<OverlayComponentProps<P>>,
     props?: P,
-    options?: OverlayOptions
+    options?: OverlayOptions,
   ) => string;
   /** Pop the top overlay from the stack */
   pop: () => void;
@@ -95,7 +97,7 @@ export type OverlayContextValue = {
   replace: <P>(
     component: ComponentType<OverlayComponentProps<P>>,
     props?: P,
-    options?: OverlayOptions
+    options?: OverlayOptions,
   ) => string;
   /** Close all overlays */
   closeAll: () => void;

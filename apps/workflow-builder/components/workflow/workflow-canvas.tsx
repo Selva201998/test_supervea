@@ -23,7 +23,9 @@ import {
   type NodeDragPayload,
   NodeSidebar,
 } from "@/components/node-sidebar";
+import { WorkflowTemplatesPanel } from "@/components/workflow/workflow-templates-panel";
 import { WorkflowToolbar } from "@/components/workflow/workflow-toolbar";
+import { useIsMobile } from "@/hooks/use-mobile";
 import "@xyflow/react/dist/style.css";
 
 import { PlayCircle, Zap } from "lucide-react";
@@ -83,6 +85,17 @@ const edgeTypes = {
   temporary: Edge.Temporary,
 };
 
+const COLLAPSED_NODE_SIDEBAR_WIDTH = 40;
+const MOBILE_NODE_SIDEBAR_WIDTH = 184;
+const DESKTOP_NODE_SIDEBAR_WIDTH = 220;
+const RESPONSIVE_FIT_VIEW_OPTIONS = {
+  maxZoom: 1,
+  minZoom: 0.15,
+  padding: 0.18,
+} as const;
+const FIT_VIEW_DELAYS = [0, 120] as const;
+const ANIMATING_FIT_VIEW_DELAYS = [0, 120, 420] as const;
+
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: React Flow canvas requires complex setup
 export function WorkflowCanvas() {
   const [nodes, setNodes] = useAtom(nodesAtom);
@@ -93,7 +106,7 @@ export function WorkflowCanvas() {
   const rightPanelWidth = useAtomValue(rightPanelWidthAtom);
   const isPanelAnimating = useAtomValue(isPanelAnimatingAtom);
   const [isTransitioningFromHomepage, setIsTransitioningFromHomepage] = useAtom(
-    isTransitioningFromHomepageAtom
+    isTransitioningFromHomepageAtom,
   );
   const onNodesChange = useSetAtom(onNodesChangeAtom);
   const onEdgesChange = useSetAtom(onEdgesChangeAtom);
@@ -103,14 +116,16 @@ export function WorkflowCanvas() {
   const setHasUnsavedChanges = useSetAtom(hasUnsavedChangesAtom);
   const triggerAutosave = useSetAtom(autosaveAtom);
   const setActiveTab = useSetAtom(propertiesPanelActiveTabAtom);
-  const { screenToFlowPosition, fitView, getViewport, setViewport } =
-    useReactFlow();
+  const { screenToFlowPosition, fitView } = useReactFlow();
   const router = useRouter();
+  const isMobile = useIsMobile();
 
   const connectingNodeId = useRef<string | null>(null);
   const connectingHandleType = useRef<"source" | "target" | null>(null);
   const justCreatedNodeFromConnection = useRef(false);
-  const viewportInitialized = useRef(false);
+  const fitViewTimeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [resizeTick, setResizeTick] = useState(0);
+  const [isNodeSidebarCollapsed, setIsNodeSidebarCollapsed] = useState(false);
   const [isCanvasReady, setIsCanvasReady] = useState(false);
   const [contextMenuState, setContextMenuState] =
     useState<ContextMenuState>(null);
@@ -125,90 +140,111 @@ export function WorkflowCanvas() {
 
   // Track which workflow we've fitted view for to prevent re-running
   const fittedViewForWorkflowRef = useRef<string | null | undefined>(undefined);
-  // Track if we have real nodes (not just placeholder "add" node)
-  const hasRealNodes = nodes.some((n) => n.type !== "add");
-  const hadRealNodesRef = useRef(false);
-  // Pre-shift viewport when transitioning from homepage (before sidebar animates)
-  const hasPreShiftedRef = useRef(false);
+  const nodeSidebarWidth = isNodeSidebarCollapsed
+    ? COLLAPSED_NODE_SIDEBAR_WIDTH
+    : isMobile
+      ? MOBILE_NODE_SIDEBAR_WIDTH
+      : DESKTOP_NODE_SIDEBAR_WIDTH;
+
   useEffect(() => {
-    if (isTransitioningFromHomepage && !hasPreShiftedRef.current) {
-      hasPreShiftedRef.current = true;
+    if (isMobile) {
+      setIsNodeSidebarCollapsed(true);
+    }
+  }, [isMobile]);
 
-      // Check if sidebar is collapsed from cookie (atom may not be initialized yet)
-      const collapsedCookie = document.cookie
-        .split("; ")
-        .find((row) => row.startsWith("sidebar-collapsed="));
-      const isCollapsed = collapsedCookie?.split("=")[1] === "true";
+  useEffect(() => {
+    let resizeTimeout: ReturnType<typeof setTimeout> | null = null;
 
-      // Skip if sidebar is collapsed - content should stay centered
-      if (isCollapsed) {
-        return;
+    const handleResize = () => {
+      if (resizeTimeout) {
+        clearTimeout(resizeTimeout);
       }
+      resizeTimeout = setTimeout(() => {
+        setResizeTick((tick) => tick + 1);
+      }, 120);
+    };
 
-      // Shift viewport left to center content in the future visible area
-      // Default sidebar is 30%, so shift by 15% of window width
-      const viewport = getViewport();
-      const defaultSidebarPercent = 0.3;
-      const shiftPixels = (window.innerWidth * defaultSidebarPercent) / 2;
-      setViewport(
-        { ...viewport, x: viewport.x - shiftPixels },
-        { duration: 0 }
-      );
-    }
-  }, [isTransitioningFromHomepage, getViewport, setViewport]);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      if (resizeTimeout) {
+        clearTimeout(resizeTimeout);
+      }
+    };
+  }, []);
 
-  // Fit view when workflow changes (only on initial load, not home -> workflow)
+  useEffect(
+    () => () => {
+      for (const timeout of fitViewTimeoutsRef.current) {
+        clearTimeout(timeout);
+      }
+    },
+    [],
+  );
+
+  // Keep workflows visible inside the real workspace (after left rail/right panel).
   useEffect(() => {
-    // Skip if we've already fitted view for this workflow
-    if (fittedViewForWorkflowRef.current === currentWorkflowId) {
+    if (nodes.length === 0) {
+      setIsCanvasReady(true);
       return;
     }
 
-    // Skip fitView for homepage -> workflow transition (viewport already set from homepage)
-    if (isTransitioningFromHomepage && viewportInitialized.current) {
-      fittedViewForWorkflowRef.current = currentWorkflowId;
+    const fitKey = [
+      currentWorkflowId ?? "home",
+      nodes.length,
+      rightPanelWidth ?? "none",
+      nodeSidebarWidth,
+      resizeTick,
+    ].join(":");
+
+    if (fittedViewForWorkflowRef.current === fitKey && !isPanelAnimating) {
       setIsCanvasReady(true);
-      // Clear the flag after using it
-      setIsTransitioningFromHomepage(false);
       return;
     }
 
-    // Use fitView after a brief delay to ensure React Flow and nodes are ready
-    setTimeout(() => {
-      fitView({ maxZoom: 1, minZoom: 0.5, padding: 0.2, duration: 0 });
-      fittedViewForWorkflowRef.current = currentWorkflowId;
-      viewportInitialized.current = true;
-      // Show canvas immediately so width animation can be seen
-      setIsCanvasReady(true);
-      // Clear the flag
-      setIsTransitioningFromHomepage(false);
-    }, 0);
+    fittedViewForWorkflowRef.current = fitKey;
+    setIsCanvasReady(true);
+
+    for (const timeout of fitViewTimeoutsRef.current) {
+      clearTimeout(timeout);
+    }
+
+    const delays = isPanelAnimating
+      ? ANIMATING_FIT_VIEW_DELAYS
+      : FIT_VIEW_DELAYS;
+
+    fitViewTimeoutsRef.current = delays.map((delay) =>
+      setTimeout(() => {
+        fitView({
+          ...RESPONSIVE_FIT_VIEW_OPTIONS,
+          duration: delay === 0 ? 0 : 220,
+        });
+      }, delay),
+    );
+
+    const clearTransitionTimeout = setTimeout(
+      () => {
+        if (isTransitioningFromHomepage) {
+          setIsTransitioningFromHomepage(false);
+        }
+      },
+      isPanelAnimating ? 430 : 0,
+    );
+
+    return () => {
+      clearTimeout(clearTransitionTimeout);
+    };
   }, [
     currentWorkflowId,
     fitView,
+    isPanelAnimating,
     isTransitioningFromHomepage,
+    nodeSidebarWidth,
+    nodes.length,
+    resizeTick,
+    rightPanelWidth,
     setIsTransitioningFromHomepage,
   ]);
-
-  // Fit view when first real node is added on homepage
-  useEffect(() => {
-    if (currentWorkflowId) {
-      return; // Only for homepage
-    }
-    // Check if we just got our first real node
-    if (hasRealNodes && !hadRealNodesRef.current) {
-      hadRealNodesRef.current = true;
-      // Fit view to center the new node
-      setTimeout(() => {
-        fitView({ maxZoom: 1, minZoom: 0.5, padding: 0.2, duration: 0 });
-        viewportInitialized.current = true;
-        setIsCanvasReady(true);
-      }, 0);
-    } else if (!hasRealNodes) {
-      // Reset when back to placeholder only
-      hadRealNodesRef.current = false;
-    }
-  }, [currentWorkflowId, hasRealNodes, fitView]);
 
   // Keyboard shortcut for fit view (Cmd+/ or Ctrl+/)
   useEffect(() => {
@@ -216,7 +252,7 @@ export function WorkflowCanvas() {
       // Check for Cmd+/ (Mac) or Ctrl+/ (Windows/Linux)
       if ((event.metaKey || event.ctrlKey) && event.key === "/") {
         event.preventDefault();
-        fitView({ padding: 0.2, duration: 300 });
+        fitView({ ...RESPONSIVE_FIT_VIEW_OPTIONS, duration: 300 });
       }
     };
 
@@ -232,7 +268,7 @@ export function WorkflowCanvas() {
       action: ActionNode,
       add: AddNode,
     }),
-    []
+    [],
   );
 
   const nodeHasHandle = useCallback(
@@ -253,7 +289,7 @@ export function WorkflowCanvas() {
 
       return true;
     },
-    [nodes]
+    [nodes],
   );
 
   const isValidConnection = useCallback(
@@ -273,7 +309,7 @@ export function WorkflowCanvas() {
       // targetHandle should be defined if connecting to a specific handle
       return true;
     },
-    []
+    [],
   );
 
   const onConnect: OnConnect = useCallback(
@@ -288,14 +324,14 @@ export function WorkflowCanvas() {
       // Trigger immediate autosave when nodes are connected
       triggerAutosave({ immediate: true });
     },
-    [edges, setEdges, setHasUnsavedChanges, triggerAutosave]
+    [edges, setEdges, setHasUnsavedChanges, triggerAutosave],
   );
 
   const onNodeClick: NodeMouseHandler = useCallback(
     (_event, node) => {
       setSelectedNode(node.id);
     },
-    [setSelectedNode]
+    [setSelectedNode],
   );
 
   const onConnectStart = useCallback(
@@ -303,7 +339,7 @@ export function WorkflowCanvas() {
       connectingNodeId.current = params.nodeId;
       connectingHandleType.current = params.handleType;
     },
-    []
+    [],
   );
 
   const getClientPosition = useCallback((event: MouseEvent | TouchEvent) => {
@@ -333,7 +369,7 @@ export function WorkflowCanvas() {
 
       return { adjustedX, adjustedY };
     },
-    []
+    [],
   );
 
   const handleConnectionToExistingNode = useCallback(
@@ -359,7 +395,7 @@ export function WorkflowCanvas() {
         });
       }
     },
-    [nodeHasHandle, onConnect]
+    [nodeHasHandle, onConnect],
   );
 
   const handleConnectionToNewNode = useCallback(
@@ -372,7 +408,7 @@ export function WorkflowCanvas() {
       const { adjustedX, adjustedY } = calculateMenuPosition(
         event,
         clientX,
-        clientY
+        clientY,
       );
 
       // Get the action template
@@ -417,7 +453,7 @@ export function WorkflowCanvas() {
           currentNodes.map((n) => ({
             ...n,
             selected: n.id === newNode.id,
-          }))
+          })),
         );
       }, 50);
 
@@ -452,7 +488,7 @@ export function WorkflowCanvas() {
       setActiveTab,
       setHasUnsavedChanges,
       triggerAutosave,
-    ]
+    ],
   );
 
   const onConnectEnd = useCallback(
@@ -498,7 +534,7 @@ export function WorkflowCanvas() {
       getClientPosition,
       handleConnectionToExistingNode,
       handleConnectionToNewNode,
-    ]
+    ],
   );
 
   const onPaneClick = useCallback(() => {
@@ -524,7 +560,7 @@ export function WorkflowCanvas() {
         setSelectedNode(selectedNodes[0].id);
       }
     },
-    [setSelectedNode]
+    [setSelectedNode],
   );
 
   // Allow dropping node templates dragged from the NodeSidebar.
@@ -562,7 +598,7 @@ export function WorkflowCanvas() {
       // Blank action (no actionType, e.g. Delay) gets an empty label so the
       // action picker shows; configured nodes keep their label.
       const hasConfig = Boolean(
-        payload.config.actionType || payload.config.triggerType
+        payload.config.actionType || payload.config.triggerType,
       );
       const newNode: WorkflowNode = {
         id: nanoid(),
@@ -591,7 +627,7 @@ export function WorkflowCanvas() {
       setActiveTab,
       setHasUnsavedChanges,
       triggerAutosave,
-    ]
+    ],
   );
 
   return (
@@ -615,51 +651,63 @@ export function WorkflowCanvas() {
           Shown on the homepage too; dropping a node there auto-creates the
           workflow (same as the "Add a Step" flow). */}
       <div className="pointer-events-auto absolute top-0 left-0 z-10 h-full pt-20">
-        <NodeSidebar />
+        <NodeSidebar
+          collapsed={isNodeSidebarCollapsed}
+          onCollapsedChange={setIsNodeSidebarCollapsed}
+        />
       </div>
 
+      <WorkflowTemplatesPanel leftOffset={nodeSidebarWidth} />
+
       {/* React Flow Canvas */}
-      <Canvas
-        className="bg-background"
-        connectionLineComponent={Connection}
-        connectionMode={ConnectionMode.Strict}
-        edges={edges}
-        edgeTypes={edgeTypes}
-        elementsSelectable={!isGenerating}
-        isValidConnection={isValidConnection}
-        nodes={nodes}
-        nodesConnectable={!isGenerating}
-        nodesDraggable={!isGenerating}
-        nodeTypes={nodeTypes}
-        onConnect={isGenerating ? undefined : onConnect}
-        onDragOver={isGenerating ? undefined : onDragOver}
-        onDrop={isGenerating ? undefined : onDrop}
-        onConnectEnd={isGenerating ? undefined : onConnectEnd}
-        onConnectStart={isGenerating ? undefined : onConnectStart}
-        onEdgeContextMenu={isGenerating ? undefined : onEdgeContextMenu}
-        onEdgesChange={isGenerating ? undefined : onEdgesChange}
-        onNodeClick={isGenerating ? undefined : onNodeClick}
-        onNodeContextMenu={isGenerating ? undefined : onNodeContextMenu}
-        onNodesChange={isGenerating ? undefined : onNodesChange}
-        onPaneClick={onPaneClick}
-        onPaneContextMenu={isGenerating ? undefined : onPaneContextMenu}
-        onSelectionChange={isGenerating ? undefined : onSelectionChange}
+      <div
+        className="absolute inset-y-0 right-0"
+        style={{ left: nodeSidebarWidth }}
       >
-        <Panel
-          className="workflow-controls-panel border-none bg-transparent p-0"
-          position="bottom-left"
+        <Canvas
+          className="bg-background"
+          connectionLineComponent={Connection}
+          connectionMode={ConnectionMode.Strict}
+          edges={edges}
+          edgeTypes={edgeTypes}
+          elementsSelectable={!isGenerating}
+          isValidConnection={isValidConnection}
+          minZoom={RESPONSIVE_FIT_VIEW_OPTIONS.minZoom}
+          nodes={nodes}
+          nodesConnectable={!isGenerating}
+          nodesDraggable={!isGenerating}
+          nodeTypes={nodeTypes}
+          onConnect={isGenerating ? undefined : onConnect}
+          onDragOver={isGenerating ? undefined : onDragOver}
+          onDrop={isGenerating ? undefined : onDrop}
+          onConnectEnd={isGenerating ? undefined : onConnectEnd}
+          onConnectStart={isGenerating ? undefined : onConnectStart}
+          onEdgeContextMenu={isGenerating ? undefined : onEdgeContextMenu}
+          onEdgesChange={isGenerating ? undefined : onEdgesChange}
+          onNodeClick={isGenerating ? undefined : onNodeClick}
+          onNodeContextMenu={isGenerating ? undefined : onNodeContextMenu}
+          onNodesChange={isGenerating ? undefined : onNodesChange}
+          onPaneClick={onPaneClick}
+          onPaneContextMenu={isGenerating ? undefined : onPaneContextMenu}
+          onSelectionChange={isGenerating ? undefined : onSelectionChange}
         >
-          <Controls />
-        </Panel>
-        {showMinimap && (
-          <MiniMap bgColor="var(--sidebar)" nodeStrokeColor="var(--border)" />
-        )}
-      </Canvas>
+          <Panel
+            className="workflow-controls-panel border-none bg-transparent p-0"
+            position="bottom-left"
+          >
+            <Controls />
+          </Panel>
+          {showMinimap && (
+            <MiniMap bgColor="var(--sidebar)" nodeStrokeColor="var(--border)" />
+          )}
+        </Canvas>
+      </div>
 
       {/* AI Prompt — also shown on the homepage; AIPrompt creates a new
           workflow on submit when there is no current workflow id, then we
           redirect to its page. */}
       <AIPrompt
+        leftInset={nodeSidebarWidth}
         onWorkflowCreated={(id) => router.push(`/workflows/${id}`)}
         workflowId={currentWorkflowId ?? undefined}
       />

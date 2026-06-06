@@ -8,7 +8,7 @@ const INSTANT_CONFIG: WorkflowStudioConfig = {
   badge: "Instant Workflow",
   title: "Instant workflows for your business",
   description:
-    "Describe what you need in plain language and Supervea instantly creates and runs the workflow for you. No manual coordination, no complex setup — just intelligent automations that turn instructions into real operational outcomes.",
+    "Describe what you need in plain language and Supervea instantly creates and runs the workflow for you. No manual coordination, no complex setup, just intelligent automations that turn instructions into real operational outcomes.",
   examples: [
     "Create a weekly meeting agenda",
     "Create a monthly business review",
@@ -22,6 +22,8 @@ const INSTANT_CONFIG: WorkflowStudioConfig = {
     { name: "Jira", color: "bg-sky-500" },
   ],
   builderSubtitle: "Describe what you need and Supervea builds the workflow.",
+  promptPlaceholder:
+    "Describe a workflow, e.g. summarize unread emails and save notes to Notion",
   mode: "instant",
 };
 

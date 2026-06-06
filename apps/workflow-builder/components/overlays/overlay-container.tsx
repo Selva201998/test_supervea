@@ -86,7 +86,7 @@ const drawerContainerVariants: Variants = {
  */
 function getOverlayXPosition(
   isCurrent: boolean,
-  isPrevious: boolean
+  isPrevious: boolean,
 ): "0%" | "-35%" | "100%" {
   if (isCurrent) return "0%";
   if (isPrevious) return "-35%";
@@ -142,14 +142,6 @@ function DesktopOverlayContainer() {
   const renderStack = frozenStackRef.current;
   const currentIndex = renderStack.length - 1;
 
-  // DEBUG
-  console.log("[DesktopOverlay]", {
-    isOpen,
-    stackLength: stack.length,
-    frozenStackLength: frozenStackRef.current.length,
-    renderStackLength: renderStack.length,
-  });
-
   // Measure content height when it changes, reset on fresh open
   useLayoutEffect(() => {
     const isFreshOpen = isOpen && !wasOpenRef.current;
@@ -185,7 +177,7 @@ function DesktopOverlayContainer() {
         pop();
       }
     },
-    [currentItem?.options.closeOnEscape, pop]
+    [currentItem?.options.closeOnEscape, pop],
   );
 
   useLayoutEffect(() => {
@@ -196,16 +188,16 @@ function DesktopOverlayContainer() {
   }, [isOpen, handleEscapeKey]);
 
   const handleExitComplete = useCallback(() => {
-    console.log("[DesktopOverlay] handleExitComplete called");
     frozenStackRef.current = [];
   }, []);
-
-  console.log("[DesktopOverlay] Rendering, isOpen:", isOpen);
 
   // Don't render Dialog at all when closed - this ensures clean unmount
   if (!isOpen && frozenStackRef.current.length === 0) {
     return null;
   }
+  const currentRenderItem = renderStack[currentIndex];
+  const widthClass =
+    currentRenderItem?.options.size === "wide" ? "max-w-3xl" : "max-w-lg";
 
   return (
     <AnimatePresence onExitComplete={handleExitComplete}>
@@ -225,7 +217,10 @@ function DesktopOverlayContainer() {
             {/* Dialog container */}
             <motion.div
               animate="visible"
-              className="fixed top-1/2 left-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 px-4"
+              className={cn(
+                "fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 px-4",
+                widthClass,
+              )}
               exit="exit"
               initial="hidden"
               variants={containerVariants}
@@ -264,7 +259,7 @@ function DesktopOverlayContainer() {
                             "w-full",
                             isCurrent
                               ? "relative"
-                              : "pointer-events-none absolute inset-0"
+                              : "pointer-events-none absolute inset-0",
                           )}
                           initial={initialValue}
                           key={item.id}
@@ -340,7 +335,7 @@ function MobileOverlayContainer() {
         pop();
       }
     },
-    [currentItem?.options.closeOnEscape, pop]
+    [currentItem?.options.closeOnEscape, pop],
   );
 
   useLayoutEffect(() => {
@@ -375,7 +370,7 @@ function MobileOverlayContainer() {
         <DrawerPrimitive.Content
           className={cn(
             "fixed inset-x-0 bottom-0 z-50 flex max-h-[90vh] flex-col",
-            "rounded-t-2xl border-t bg-background shadow-2xl"
+            "rounded-t-2xl border-t bg-background shadow-2xl",
           )}
         >
           {/* Accessible title for screen readers */}
@@ -421,7 +416,7 @@ function MobileOverlayContainer() {
                         "w-full",
                         isCurrent
                           ? "relative"
-                          : "pointer-events-none absolute inset-0"
+                          : "pointer-events-none absolute inset-0",
                       )}
                       initial={initialValue}
                       key={item.id}

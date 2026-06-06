@@ -44,6 +44,8 @@ export const isPanelAnimatingAtom = atom<boolean>(false);
 export const hasSidebarBeenShownAtom = atom<boolean>(false);
 export const isSidebarCollapsedAtom = atom<boolean>(false);
 export const isTransitioningFromHomepageAtom = atom<boolean>(false);
+export const aiPromptDraftAtom = atom<string>("");
+export const isTemplatePanelOpenAtom = atom<boolean>(false);
 
 // Tracks nodes that are pending integration auto-select check
 // Don't show "missing integration" warning for these nodes

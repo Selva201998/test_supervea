@@ -1,12 +1,20 @@
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   Copy,
+  Database,
   Eraser,
   Eye,
   EyeOff,
+  FileImage,
   FileCode,
+  GitBranch,
+  Link2,
+  Mail,
+  MessageSquareText,
   RefreshCw,
   Trash2,
+  Webhook,
+  Zap,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -36,6 +44,7 @@ import {
   deleteNodeAtom,
   deleteSelectedItemsAtom,
   edgesAtom,
+  aiPromptDraftAtom,
   isGeneratingAtom,
   isWorkflowOwnerAtom,
   newlyCreatedNodeIdAtom,
@@ -49,6 +58,8 @@ import {
   updateNodeDataAtom,
 } from "@/lib/workflow-store";
 import { findActionById } from "@/plugins";
+import { ShareWorkflowOverlay } from "../overlays/share-workflow-overlay";
+import { useOverlay } from "../overlays/overlay-provider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { ActionConfig } from "./config/action-config";
 import { ActionGrid } from "./config/action-grid";
@@ -65,6 +76,301 @@ const WORD_SPLIT_REGEX = /\s+/;
 const SYSTEM_ACTION_INTEGRATIONS: Record<string, IntegrationType> = {
   "Database Query": "database",
 };
+
+const CUSTOMER_EXPERIENCE_WORKFLOW_REGEX = /customer experience enhancer/i;
+
+const CUSTOMER_EXPERIENCE_STEPS = [
+  {
+    number: "1",
+    title: "Webhook Trigger",
+    description:
+      "A new customer message arrives from a survey, support ticket, or in-app feedback.",
+  },
+  {
+    number: "2",
+    title: "Determine Sentiment",
+    description:
+      "Supervea AI analyzes the message to understand whether the customer is happy.",
+  },
+  {
+    number: "3",
+    title: "Is Sentiment Good?",
+    description:
+      "Yes celebrates the customer. No creates a helpful follow-up path.",
+  },
+  {
+    number: "4",
+    title: "Send Kudos",
+    description:
+      "Post a thank-you message in Slack so the team can recognize positive feedback.",
+  },
+  {
+    number: "4b",
+    title: "Write Personalized Email",
+    description:
+      "Supervea AI drafts a warm, helpful reply for customers who need follow-up.",
+  },
+  {
+    number: "5",
+    title: "Find Comparable Products",
+    description:
+      "Look up relevant products or solutions in the database for the reply.",
+  },
+  {
+    number: "5b",
+    title: "Send Email",
+    description: "Send the helpful response to the customer through Resend.",
+  },
+] as const;
+
+const CUSTOMER_EXPERIENCE_PROMPTS = [
+  "Analyze a customer message and route good vs bad sentiment",
+  "When a webhook fires, post a summary to Slack",
+  "Summarize new emails and save notes to a database",
+] as const;
+
+const WORKFLOW_LEGEND = [
+  { label: "Trigger", icon: Webhook, className: "text-emerald-600" },
+  { label: "AI Step", icon: MessageSquareText, className: "text-blue-600" },
+  { label: "Decision", icon: GitBranch, className: "text-pink-600" },
+  { label: "Action", icon: Zap, className: "text-amber-600" },
+  { label: "Email", icon: Mail, className: "text-indigo-600" },
+  { label: "Database", icon: Database, className: "text-sky-600" },
+] as const;
+
+type CustomerExperienceOverviewPanelProps = {
+  currentWorkflowId: string | null;
+  currentWorkflowName: string;
+  isOwner: boolean;
+  onClear: () => void;
+  onCopyShareableLink: () => void;
+  onDelete: () => void;
+  onOpenShare: () => void;
+  onUsePrompt: (prompt: string) => void;
+  onWorkflowNameChange: (newName: string) => void;
+};
+
+function CustomerExperienceOverviewPanel({
+  currentWorkflowId,
+  currentWorkflowName,
+  isOwner,
+  onClear,
+  onCopyShareableLink,
+  onDelete,
+  onOpenShare,
+  onUsePrompt,
+  onWorkflowNameChange,
+}: CustomerExperienceOverviewPanelProps) {
+  return (
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <Label className="ml-1" htmlFor="workflow-name">
+            Workflow Name
+          </Label>
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-medium text-[11px] text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+            Active
+          </span>
+        </div>
+        <Input
+          disabled={!isOwner}
+          id="workflow-name"
+          onChange={(event) => onWorkflowNameChange(event.target.value)}
+          value={currentWorkflowName}
+        />
+        <p className="ml-1 text-muted-foreground text-xs">
+          Trigger: New Feedback Received
+        </p>
+      </div>
+
+      <section className="space-y-3 rounded-lg border bg-background p-3">
+        <div className="flex items-center gap-2">
+          <MessageSquareText
+            aria-hidden="true"
+            className="size-4 text-blue-600"
+          />
+          <h3 className="font-semibold text-sm">Overview</h3>
+        </div>
+        <div className="space-y-3 text-sm">
+          <div>
+            <p className="font-medium">Purpose</p>
+            <p className="mt-1 text-muted-foreground leading-5">
+              Automatically respond to customer feedback by celebrating positive
+              experiences and following up on others with helpful emails.
+            </p>
+          </div>
+          <div>
+            <p className="font-medium">Who it helps</p>
+            <p className="mt-1 text-muted-foreground">
+              Customer Success and Support teams
+            </p>
+          </div>
+          <div>
+            <p className="font-medium">Trigger</p>
+            <p className="mt-1 text-muted-foreground">
+              New customer message or feedback received via webhook
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-3 rounded-lg border bg-background p-3">
+        <h3 className="font-semibold text-sm">Step-by-Step</h3>
+        <ol className="space-y-2">
+          {CUSTOMER_EXPERIENCE_STEPS.map((step) => (
+            <li className="flex gap-2" key={step.number}>
+              <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-slate-950 font-semibold text-white text-[10px] dark:bg-white dark:text-slate-950">
+                {step.number}
+              </span>
+              <div className="min-w-0">
+                <p className="font-medium text-sm">{step.title}</p>
+                <p className="text-muted-foreground text-xs leading-4">
+                  {step.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="space-y-3 rounded-lg border bg-background p-3">
+        <h3 className="font-semibold text-sm">Expected Business Outcome</h3>
+        <p className="text-muted-foreground text-sm leading-5">
+          Higher customer satisfaction, faster response times, and more
+          proactive relationship building with minimal manual effort.
+        </p>
+        <div className="rounded-md bg-muted px-3 py-2">
+          <p className="font-medium text-sm">Estimated time saved</p>
+          <p className="text-muted-foreground text-sm">
+            3-5 hours per week for the CS team
+          </p>
+        </div>
+      </section>
+
+      <section className="space-y-3 rounded-lg border bg-background p-3">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-semibold text-sm">Suggested Prompts</h3>
+          <span className="rounded-full bg-blue-50 px-2 py-0.5 font-medium text-[11px] text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+            Quick Start
+          </span>
+        </div>
+        <div className="space-y-2">
+          {CUSTOMER_EXPERIENCE_PROMPTS.map((prompt) => (
+            <div
+              className="flex items-start gap-2 rounded-lg border bg-muted/20 p-2"
+              key={prompt}
+            >
+              <p className="min-w-0 flex-1 text-sm leading-5">{prompt}</p>
+              <Button
+                className="h-7 shrink-0"
+                onClick={() => onUsePrompt(prompt)}
+                size="sm"
+                type="button"
+                variant="secondary"
+              >
+                Use This
+              </Button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3 rounded-lg border bg-background p-3">
+        <h3 className="font-semibold text-sm">Sharing & Export</h3>
+        <div className="space-y-2">
+          <Button
+            className="w-full justify-start gap-2"
+            onClick={onOpenShare}
+            type="button"
+          >
+            <Mail aria-hidden="true" className="size-4" />
+            Email as PDF
+          </Button>
+          <Button
+            className="w-full justify-start gap-2"
+            onClick={onOpenShare}
+            type="button"
+            variant="secondary"
+          >
+            <FileImage aria-hidden="true" className="size-4" />
+            Export as Image
+          </Button>
+          <Button
+            className="w-full justify-start gap-2"
+            onClick={onCopyShareableLink}
+            type="button"
+            variant="secondary"
+          >
+            <Link2 aria-hidden="true" className="size-4" />
+            Copy Shareable Link
+          </Button>
+        </div>
+      </section>
+
+      <section className="space-y-3 rounded-lg border bg-background p-3">
+        <h3 className="font-semibold text-sm">Legend</h3>
+        <div className="grid grid-cols-2 gap-2">
+          {WORKFLOW_LEGEND.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div className="flex items-center gap-2 text-xs" key={item.label}>
+                <Icon
+                  aria-hidden="true"
+                  className={`size-3.5 ${item.className}`}
+                />
+                <span>{item.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="space-y-2">
+        <Label className="ml-1" htmlFor="workflow-id">
+          Workflow ID
+        </Label>
+        <Input
+          disabled
+          id="workflow-id"
+          value={currentWorkflowId || "Not saved"}
+        />
+      </div>
+
+      {!isOwner && (
+        <div className="rounded-lg border border-muted bg-muted/30 p-3">
+          <p className="text-muted-foreground text-sm">
+            You are viewing a public workflow. Duplicate it to make changes.
+          </p>
+        </div>
+      )}
+
+      {isOwner && (
+        <div className="flex items-center gap-2 pt-2">
+          <Button
+            className="text-muted-foreground"
+            onClick={onClear}
+            size="sm"
+            type="button"
+            variant="ghost"
+          >
+            <Eraser className="mr-2 size-4" />
+            Clear
+          </Button>
+          <Button
+            className="text-muted-foreground"
+            onClick={onDelete}
+            size="sm"
+            type="button"
+            variant="ghost"
+          >
+            <Trash2 className="mr-2 size-4" />
+            Delete
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 // Multi-selection panel component
 const MultiSelectionPanel = ({
@@ -152,7 +458,7 @@ export const PanelInner = () => {
   const [isGenerating] = useAtom(isGeneratingAtom);
   const [currentWorkflowId] = useAtom(currentWorkflowIdAtom);
   const [currentWorkflowName, setCurrentWorkflowName] = useAtom(
-    currentWorkflowNameAtom
+    currentWorkflowNameAtom,
   );
   const isOwner = useAtomValue(isWorkflowOwnerAtom);
   const updateNodeData = useSetAtom(updateNodeDataAtom);
@@ -162,9 +468,11 @@ export const PanelInner = () => {
   const setShowClearDialog = useSetAtom(showClearDialogAtom);
   const setShowDeleteDialog = useSetAtom(showDeleteDialogAtom);
   const clearNodeStatuses = useSetAtom(clearNodeStatusesAtom);
+  const setAiPromptDraft = useSetAtom(aiPromptDraftAtom);
   const setPendingIntegrationNodes = useSetAtom(pendingIntegrationNodesAtom);
+  const { open: openOverlay } = useOverlay();
   const [newlyCreatedNodeId, setNewlyCreatedNodeId] = useAtom(
-    newlyCreatedNodeIdAtom
+    newlyCreatedNodeIdAtom,
   );
   const [showDeleteNodeAlert, setShowDeleteNodeAlert] = useState(false);
   const [showDeleteEdgeAlert, setShowDeleteEdgeAlert] = useState(false);
@@ -173,10 +481,12 @@ export const PanelInner = () => {
   const [activeTab, setActiveTab] = useAtom(propertiesPanelActiveTabAtom);
   const refreshRunsRef = useRef<(() => Promise<void>) | null>(null);
   const autoSelectAbortControllersRef = useRef<Record<string, AbortController>>(
-    {}
+    {},
   );
   const selectedNode = nodes.find((node) => node.id === selectedNodeId);
   const selectedEdge = edges.find((edge) => edge.id === selectedEdgeId);
+  const isCustomerExperienceWorkflow =
+    CUSTOMER_EXPERIENCE_WORKFLOW_REGEX.test(currentWorkflowName);
 
   // Count multiple selections
   const selectedNodes = nodes.filter((node) => node.selected);
@@ -231,7 +541,7 @@ export const PanelInner = () => {
 
     // Check if current integration still exists
     const integrationExists = globalIntegrations.some(
-      (i) => i.id === currentIntegrationId
+      (i) => i.id === currentIntegrationId,
     );
 
     if (integrationExists) {
@@ -240,7 +550,7 @@ export const PanelInner = () => {
 
     // Current integration was deleted - find a replacement
     const availableIntegrations = globalIntegrations.filter(
-      (i) => i.type === integrationType
+      (i) => i.type === integrationType,
     );
 
     if (availableIntegrations.length === 1) {
@@ -290,6 +600,28 @@ export const PanelInner = () => {
   const handleCopyWorkflowCode = () => {
     navigator.clipboard.writeText(workflowCode);
     toast.success("Code copied to clipboard");
+  };
+
+  const handleUseSuggestedPrompt = (prompt: string) => {
+    setAiPromptDraft(prompt);
+    toast.success("Prompt added to the AI input");
+  };
+
+  const handleOpenShareWorkflow = () => {
+    openOverlay(
+      ShareWorkflowOverlay,
+      { workflowName: currentWorkflowName },
+      { size: "wide" },
+    );
+  };
+
+  const handleCopyShareableLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success("Shareable link copied");
+    } catch {
+      toast.error("Could not copy shareable link");
+    }
   };
 
   const handleDelete = () => {
@@ -349,7 +681,7 @@ export const PanelInner = () => {
       nodeId: string,
       actionType: string,
       currentConfig: Record<string, unknown>,
-      abortSignal: AbortSignal
+      abortSignal: AbortSignal,
     ) => {
       // Get integration type - check plugin registry first, then system actions
       const action = findActionById(actionType);
@@ -399,7 +731,7 @@ export const PanelInner = () => {
         }
       }
     },
-    [updateNodeData, setPendingIntegrationNodes]
+    [updateNodeData, setPendingIntegrationNodes],
   );
 
   const handleUpdateConfig = (key: string, value: string) => {
@@ -428,13 +760,13 @@ export const PanelInner = () => {
 
         // Add to pending set before starting async check
         setPendingIntegrationNodes((prev: Set<string>) =>
-          new Set(prev).add(selectedNode.id)
+          new Set(prev).add(selectedNode.id),
         );
         autoSelectIntegration(
           selectedNode.id,
           value,
           newConfig,
-          newController.signal
+          newController.signal,
         );
       }
     }
@@ -588,69 +920,87 @@ export const PanelInner = () => {
             value="properties"
           >
             <div className="flex-1 space-y-4 overflow-y-auto p-4">
-              <div className="space-y-2">
-                <Label className="ml-1" htmlFor="workflow-name">
-                  Workflow Name
-                </Label>
-                <Input
-                  disabled={!isOwner}
-                  id="workflow-name"
-                  onChange={(e) => handleUpdateWorkspaceName(e.target.value)}
-                  value={currentWorkflowName}
+              {isCustomerExperienceWorkflow ? (
+                <CustomerExperienceOverviewPanel
+                  currentWorkflowId={currentWorkflowId}
+                  currentWorkflowName={currentWorkflowName}
+                  isOwner={isOwner}
+                  onClear={() => setShowClearDialog(true)}
+                  onCopyShareableLink={handleCopyShareableLink}
+                  onDelete={() => setShowDeleteDialog(true)}
+                  onOpenShare={handleOpenShareWorkflow}
+                  onUsePrompt={handleUseSuggestedPrompt}
+                  onWorkflowNameChange={handleUpdateWorkspaceName}
                 />
-              </div>
-              <div className="space-y-2">
-                <Label className="ml-1" htmlFor="workflow-id">
-                  Workflow ID
-                </Label>
-                <Input
-                  disabled
-                  id="workflow-id"
-                  value={currentWorkflowId || "Not saved"}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label className="ml-1" htmlFor="workflow-schedule">
-                  Schedule
-                </Label>
-                <Input
-                  disabled={!isOwner}
-                  id="workflow-schedule"
-                  placeholder="e.g. Every Monday at 13:00"
-                />
-                <p className="ml-1 text-[11px] text-muted-foreground/70">
-                  Next run: Mon Jun 2 · 3 months
-                </p>
-              </div>
-              {!isOwner && (
-                <div className="rounded-lg border border-muted bg-muted/30 p-3">
-                  <p className="text-muted-foreground text-sm">
-                    You are viewing a public workflow. Duplicate it to make
-                    changes.
-                  </p>
-                </div>
-              )}
-              {isOwner && (
-                <div className="flex items-center gap-2 pt-4">
-                  <Button
-                    className="text-muted-foreground"
-                    onClick={() => setShowClearDialog(true)}
-                    size="sm"
-                    variant="ghost"
-                  >
-                    <Eraser className="mr-2 size-4" />
-                    Clear
-                  </Button>
-                  <Button
-                    className="text-muted-foreground"
-                    onClick={() => setShowDeleteDialog(true)}
-                    size="sm"
-                    variant="ghost"
-                  >
-                    <Trash2 className="mr-2 size-4" />
-                    Delete
-                  </Button>
-                </div>
+              ) : (
+                <>
+                  <div className="space-y-2">
+                    <Label className="ml-1" htmlFor="workflow-name">
+                      Workflow Name
+                    </Label>
+                    <Input
+                      disabled={!isOwner}
+                      id="workflow-name"
+                      onChange={(e) =>
+                        handleUpdateWorkspaceName(e.target.value)
+                      }
+                      value={currentWorkflowName}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="ml-1" htmlFor="workflow-id">
+                      Workflow ID
+                    </Label>
+                    <Input
+                      disabled
+                      id="workflow-id"
+                      value={currentWorkflowId || "Not saved"}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="ml-1" htmlFor="workflow-schedule">
+                      Schedule
+                    </Label>
+                    <Input
+                      disabled={!isOwner}
+                      id="workflow-schedule"
+                      placeholder="e.g. Every Monday at 13:00"
+                    />
+                    <p className="ml-1 text-[11px] text-muted-foreground/70">
+                      Next run: Mon Jun 2 · 3 months
+                    </p>
+                  </div>
+                  {!isOwner && (
+                    <div className="rounded-lg border border-muted bg-muted/30 p-3">
+                      <p className="text-muted-foreground text-sm">
+                        You are viewing a public workflow. Duplicate it to make
+                        changes.
+                      </p>
+                    </div>
+                  )}
+                  {isOwner && (
+                    <div className="flex items-center gap-2 pt-4">
+                      <Button
+                        className="text-muted-foreground"
+                        onClick={() => setShowClearDialog(true)}
+                        size="sm"
+                        variant="ghost"
+                      >
+                        <Eraser className="mr-2 size-4" />
+                        Clear
+                      </Button>
+                      <Button
+                        className="text-muted-foreground"
+                        onClick={() => setShowDeleteDialog(true)}
+                        size="sm"
+                        variant="ghost"
+                      >
+                        <Trash2 className="mr-2 size-4" />
+                        Delete
+                      </Button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </TabsContent>

@@ -8,7 +8,6 @@ import { use, useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { NodeConfigPanel } from "@/components/workflow/node-config-panel";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { api } from "@/lib/api-client";
 import {
   integrationsAtom,
@@ -43,6 +42,29 @@ type WorkflowPageProps = {
   params: Promise<{ workflowId: string }>;
 };
 
+const COMPACT_WORKFLOW_BREAKPOINT = 1024;
+
+function useIsWorkflowCompact() {
+  const [isCompact, setIsCompact] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      `(max-width: ${COMPACT_WORKFLOW_BREAKPOINT - 1}px)`,
+    );
+    const handleChange = () => {
+      setIsCompact(mediaQuery.matches);
+    };
+
+    handleChange();
+    mediaQuery.addEventListener("change", handleChange);
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+    };
+  }, []);
+
+  return isCompact;
+}
+
 // System actions that need integrations (not in plugin registry)
 const SYSTEM_ACTION_INTEGRATIONS: Record<string, IntegrationType> = {
   "Database Query": "database",
@@ -50,7 +72,7 @@ const SYSTEM_ACTION_INTEGRATIONS: Record<string, IntegrationType> = {
 
 // Helper to get required integration type for an action
 function getRequiredIntegrationType(
-  actionType: string
+  actionType: string,
 ): IntegrationType | undefined {
   const action = findActionById(actionType);
   return (
@@ -68,7 +90,7 @@ type IntegrationFixResult = {
 function checkNodeIntegration(
   node: WorkflowNode,
   allIntegrations: { id: string; type: string }[],
-  validIntegrationIds: Set<string>
+  validIntegrationIds: Set<string>,
 ): IntegrationFixResult | null {
   const actionType = node.data.config?.actionType as string | undefined;
   if (!actionType) {
@@ -105,7 +127,7 @@ function checkNodeIntegration(
 const WorkflowEditor = ({ params }: WorkflowPageProps) => {
   const { workflowId } = use(params);
   const searchParams = useSearchParams();
-  const isMobile = useIsMobile();
+  const isCompactViewport = useIsWorkflowCompact();
   const [isGenerating, setIsGenerating] = useAtom(isGeneratingAtom);
   const [_isSaving, setIsSaving] = useAtom(isSavingAtom);
   const [nodes] = useAtom(nodesAtom);
@@ -123,11 +145,11 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
   const setRightPanelWidth = useSetAtom(rightPanelWidthAtom);
   const setIsPanelAnimating = useSetAtom(isPanelAnimatingAtom);
   const [hasSidebarBeenShown, setHasSidebarBeenShown] = useAtom(
-    hasSidebarBeenShownAtom
+    hasSidebarBeenShownAtom,
   );
   const [panelCollapsed, setPanelCollapsed] = useAtom(isSidebarCollapsedAtom);
   const setCurrentWorkflowVisibility = useSetAtom(
-    currentWorkflowVisibilityAtom
+    currentWorkflowVisibilityAtom,
   );
   const [isOwner, setIsWorkflowOwner] = useAtom(isWorkflowOwnerAtom);
   const setGlobalIntegrations = useSetAtom(integrationsAtom);
@@ -237,7 +259,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
   // Set right panel width for AI prompt positioning
   // Only set it after the panel is visible (animated in) to coordinate the animation
   useEffect(() => {
-    if (!isMobile && panelVisible && !panelCollapsed) {
+    if (!isCompactViewport && panelVisible && !panelCollapsed) {
       setRightPanelWidth(`${panelWidth}%`);
     } else {
       // During initial render or when collapsed, set to null so prompt is centered
@@ -246,7 +268,13 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
     return () => {
       setRightPanelWidth(null);
     };
-  }, [isMobile, setRightPanelWidth, panelWidth, panelVisible, panelCollapsed]);
+  }, [
+    isCompactViewport,
+    setRightPanelWidth,
+    panelWidth,
+    panelVisible,
+    panelCollapsed,
+  ]);
 
   // Handle panel resize
   const handleResizeStart = useCallback((e: React.MouseEvent) => {
@@ -283,7 +311,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
   const executionPollingIntervalRef = useRef<NodeJS.Timeout | null>(null);
   // Ref to track polling interval for selected execution
   const selectedExecutionPollingIntervalRef = useRef<NodeJS.Timeout | null>(
-    null
+    null,
   );
   // Ref to access current nodes without triggering effect re-runs
   const nodesRef = useRef(nodes);
@@ -305,7 +333,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
 
         // Clear selection on all nodes
         const nodesWithoutSelection = (workflowData.nodes || []).map(
-          (node: WorkflowNode) => ({ ...node, selected: false })
+          (node: WorkflowNode) => ({ ...node, selected: false }),
         );
         setNodes(nodesWithoutSelection);
         setEdges(workflowData.edges || []);
@@ -331,7 +359,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       setCurrentWorkflowName,
       setNodes,
       setEdges,
-    ]
+    ],
   );
 
   // Helper function to load existing workflow
@@ -359,7 +387,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       setCurrentWorkflowId(workflow.id);
       setCurrentWorkflowName(workflow.name);
       setCurrentWorkflowVisibility(
-        (workflow.visibility as WorkflowVisibility) ?? "private"
+        (workflow.visibility as WorkflowVisibility) ?? "private",
       );
       setIsWorkflowOwner(workflow.isOwner !== false); // Default to true if not set
       setHasUnsavedChanges(false);
@@ -382,7 +410,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
 
   // Track if we've already auto-fixed integrations for this workflow+version
   const lastAutoFixRef = useRef<{ workflowId: string; version: number } | null>(
-    null
+    null,
   );
 
   useEffect(() => {
@@ -520,13 +548,13 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
   const isInputElement = useCallback(
     (target: HTMLElement) =>
       target.tagName === "INPUT" || target.tagName === "TEXTAREA",
-    []
+    [],
   );
 
   // Helper to check if we're in Monaco editor
   const isInMonacoEditor = useCallback(
     (target: HTMLElement) => target.closest(".monaco-editor") !== null,
-    []
+    [],
   );
 
   // Helper to handle save shortcut
@@ -540,7 +568,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       }
       return false;
     },
-    [handleSave]
+    [handleSave],
   );
 
   // Helper to handle run shortcut
@@ -559,7 +587,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       }
       return false;
     },
-    [setTriggerExecute, isInputElement, isInMonacoEditor]
+    [setTriggerExecute, isInputElement, isInMonacoEditor],
   );
 
   useEffect(() => {
@@ -592,7 +620,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
         clearInterval(selectedExecutionPollingIntervalRef.current);
       }
     },
-    []
+    [],
   );
 
   // Poll for selected execution status
@@ -681,7 +709,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       )}
 
       {/* Expand button when panel is collapsed */}
-      {!isMobile && panelCollapsed && (
+      {!isCompactViewport && panelCollapsed && (
         <button
           className="pointer-events-auto absolute top-1/2 right-0 z-20 flex size-6 -translate-y-1/2 items-center justify-center rounded-l-full border border-r-0 bg-background shadow-sm transition-colors hover:bg-muted"
           onClick={() => {
@@ -696,7 +724,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       )}
 
       {/* Right panel overlay (desktop only) */}
-      {!isMobile && (
+      {!isCompactViewport && (
         <div
           className="pointer-events-auto absolute inset-y-2 right-2 z-20 overflow-hidden rounded-2xl border bg-background shadow-2xl transition-transform duration-300 ease-out sm:inset-y-3 sm:right-3"
           style={{
@@ -740,8 +768,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
         </div>
       )}
 
-      {/* Mobile: NodeConfigPanel renders the overlay trigger button */}
-      {isMobile && <NodeConfigPanel />}
+      {/* Compact view uses the toolbar configuration overlay instead of a fixed side panel. */}
     </div>
   );
 };

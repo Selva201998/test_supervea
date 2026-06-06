@@ -13,6 +13,7 @@ function ActionButton({ action }: { action: OverlayAction }) {
     <Button
       disabled={action.disabled || action.loading}
       onClick={action.onClick}
+      type="button"
       variant={action.variant ?? "default"}
     >
       {action.loading && <Loader2 className="mr-2 size-4 animate-spin" />}
@@ -36,7 +37,7 @@ export function OverlayFooter({
       <div
         className={cn(
           "flex flex-col-reverse gap-2 p-6 pt-4 sm:flex-row sm:justify-end",
-          className
+          className,
         )}
       >
         {children}
@@ -54,10 +55,10 @@ export function OverlayFooter({
 
   // Right side: secondary (outline) then primary (default/destructive)
   const rightSecondary = actions.filter(
-    (a) => a.variant === "outline" || a.variant === "secondary"
+    (a) => a.variant === "outline" || a.variant === "secondary",
   );
   const rightPrimary = actions.filter(
-    (a) => !a.variant || a.variant === "default" || a.variant === "destructive"
+    (a) => !a.variant || a.variant === "default" || a.variant === "destructive",
   );
 
   const hasLeftActions = leftActions.length > 0;
@@ -70,7 +71,7 @@ export function OverlayFooter({
         hasLeftActions && hasRightActions
           ? "sm:justify-between"
           : "sm:justify-end",
-        className
+        className,
       )}
     >
       {/* Ghost actions on the left */}
