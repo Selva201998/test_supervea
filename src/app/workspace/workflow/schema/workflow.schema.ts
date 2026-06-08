@@ -20,6 +20,10 @@ export const WORKFLOW_INTEGRATIONS = [
   "notion",
   "jira",
   "supervea",
+  "webhook",
+  "database",
+  "resend",
+  "ai_gateway",
 ] as const;
 
 /** What kind of action a step performs. */

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(pnpm dev)",
+      "Bash(seq 1 40)",
+      "Bash(grep -qiE 'Ready in' /c/Users/WELCOME/AppData/Local/Temp/claude/d--Supervea-supervea/2e6a3757-bf74-4af7-baae-424441f4126e/tasks/bxfqdyhmb.output)",
+      "Bash(tail -12 /c/Users/WELCOME/AppData/Local/Temp/claude/d--Supervea-supervea/2e6a3757-bf74-4af7-baae-424441f4126e/tasks/bxfqdyhmb.output)",
+      "Bash(grep -qiE 'Ready in|error' /c/Users/WELCOME/AppData/Local/Temp/claude/d--Supervea-supervea/2e6a3757-bf74-4af7-baae-424441f4126e/tasks/b3rnd1b9u.output)",
+      "Bash(tail -15 /c/Users/WELCOME/AppData/Local/Temp/claude/d--Supervea-supervea/2e6a3757-bf74-4af7-baae-424441f4126e/tasks/b3rnd1b9u.output)",
+      "Bash(seq 1 60)",
+      "Bash([ -s \"$wait_for\" ])",
+      "Bash(pgrep -f \"tsc --noEmit\")",
+      "Bash(cat /c/Users/WELCOME/AppData/Local/Temp/claude/d--Supervea-supervea/2e6a3757-bf74-4af7-baae-424441f4126e/tasks/bwt6uoc1w.output)"
+    ]
+  }
+}

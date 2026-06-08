@@ -37,6 +37,9 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
+# local claude settings
+.claude/settings.local.json
+
 # vercel
 .vercel
 

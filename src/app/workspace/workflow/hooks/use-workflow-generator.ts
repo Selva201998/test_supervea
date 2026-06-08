@@ -6,6 +6,9 @@ import type { Workflow } from "../schema/workflow.schema";
 
 export type GenerationStatus = "idle" | "streaming" | "done" | "error";
 
+/** Which backend template the generator should produce. */
+export type WorkflowMode = "instant" | "policy";
+
 type GeneratorState = {
   status: GenerationStatus;
   workflow: Partial<Workflow> | null;
@@ -27,7 +30,7 @@ const INITIAL: GeneratorState = {
  * and the local mock (newline-separated JSON frames) — in both cases the
  * last complete-enough parse wins.
  */
-export function useWorkflowGenerator() {
+export function useWorkflowGenerator(mode: WorkflowMode = "instant") {
   const [state, setState] = useState<GeneratorState>(INITIAL);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -53,7 +56,7 @@ export function useWorkflowGenerator() {
       const res = await fetch("/api/ai/workflow", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: trimmed }),
+        body: JSON.stringify({ prompt: trimmed, mode }),
         signal: controller.signal,
       });
 
@@ -101,7 +104,7 @@ export function useWorkflowGenerator() {
         error: err instanceof Error ? err.message : "Generation failed",
       });
     }
-  }, []);
+  }, [mode]);
 
   return {
     status: state.status,

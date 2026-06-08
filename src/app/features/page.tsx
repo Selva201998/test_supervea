@@ -11,6 +11,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
@@ -22,6 +23,13 @@ import PageTitle from "@/components/common/page-title";
 const CARD_TRANSITION_DURATION = 0.3;
 const DELAY_ONE = 0.5;
 const DELAY_TWO = 0.1;
+const TRAILING_SLASH_REGEX = /\/$/;
+const WORKFLOW_BUILDER_URL =
+  process.env.NEXT_PUBLIC_WORKFLOW_BUILDER_URL ?? "http://localhost:3001";
+const POLICY_WORKFLOW_BUILDER_URL = `${WORKFLOW_BUILDER_URL.replace(
+  TRAILING_SLASH_REGEX,
+  "",
+)}/?template=policy-governed`;
 
 type FeatureItem = {
   id: number;
@@ -392,7 +400,8 @@ export default function Features() {
           </Container>
           <Container animation="fadeUp" delay={0.4}>
             <p className="mt-3 text-center opacity-75 text-sm">
-              Your AI-native capabilities for intelligent coordination, automation, and operational clarity.
+              Your AI-native capabilities for intelligent coordination,
+              automation, and operational clarity.
             </p>
           </Container>
         </div>
@@ -409,17 +418,47 @@ export default function Features() {
         </div>
 
         <Container animation="fadeUp" delay={0.4}>
-          <div className="mt-12 flex flex-col items-center gap-3 text-center">
+          <div className="mt-12 flex flex-col items-center gap-6 text-center">
+            {/* Instant Workflow page preview */}
+            <div className="w-full max-w-4xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg ring-1 ring-black/5">
+              <Image
+                alt="Supervea Instant Workflow — describe a task and Supervea builds and runs the workflow"
+                className="h-auto w-full"
+                height={1481}
+                priority
+                sizes="(max-width: 768px) 100vw, 56rem"
+                src="/assets/app-instant-workflow-light.png"
+                width={1920}
+              />
+            </div>
+            <div className="w-full max-w-4xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg ring-1 ring-black/5">
+              <Image
+                alt="Supervea Policy Governed Workflow builder preview"
+                className="h-auto w-full"
+                height={1080}
+                sizes="(max-width: 768px) 100vw, 56rem"
+                src="/assets/app-policy-governed-workflow-light.png"
+                width={1920}
+              />
+            </div>
             <p className="text-sm opacity-75">
               Ready to see it in action? Build your first automation with
-              Instant Workflow.
+              Instant Workflow — or set up a secure, governed one.
             </p>
-            <Link
-              className="rounded-md bg-foreground px-5 py-2.5 font-medium text-background text-sm transition-opacity hover:opacity-90"
-              href="/workspace/workflow"
-            >
-              Try Instant Workflow
-            </Link>
+            <div className="flex flex-col items-center gap-3 sm:flex-row">
+              <Link
+                className="rounded-md bg-foreground px-5 py-2.5 font-medium text-background text-sm transition-opacity hover:opacity-90"
+                href="/workspace/workflow"
+              >
+                Try Instant Workflow
+              </Link>
+              <Link
+                className="rounded-md border border-foreground/20 px-5 py-2.5 font-medium text-foreground text-sm transition-colors hover:bg-foreground/5"
+                href={POLICY_WORKFLOW_BUILDER_URL}
+              >
+                Try Policy Governed Workflow
+              </Link>
+            </div>
           </div>
         </Container>
       </MaxWidthWrapper>
