@@ -82,7 +82,7 @@ export default function AppShowcase(): React.JSX.Element {
           <Image
             key={slide.id}
             src={slide.image}
-            alt={slide.title}
+            alt=""
             width={210}
             height={450}
             priority

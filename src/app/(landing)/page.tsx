@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import Features from "@/app/features/page";
 import FAQ from "@/components/landing/blocks/faq";
 import Hero from "@/components/landing/blocks/hero";
@@ -9,12 +8,10 @@ import Pricing from "@/components/landing/blocks/pricing";
 // import Products from "@/components/landing/blocks/products";
 import Testimonials from "@/components/landing/blocks/testimonials";
 import WaitlistSignup from "@/components/landing/blocks/waitlist";
+import Login from "@/components/landing/login/login";
 // import Signup from "@/components/landing/signup/signup";
 import { CTA } from "@/components/ui/call-to-action";
-
-const Login = dynamic(() => import("@/components/landing/login/login"), {});
-
-const ModalAutoOpen = dynamic(() => import("@/app/(auth)/modal-auto-open"), {});
+import ModalAutoOpen from "@/app/(auth)/modal-auto-open";
 
 export default function Home() {
   return (

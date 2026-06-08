@@ -19,12 +19,7 @@ const socials = [
   },
 ];
 
-type FooterLink = {
-  name: string;
-  href: string;
-  disabled?: boolean;
-  external?: boolean;
-};
+type FooterLink = { name: string; href: string; disabled?: boolean; external?: boolean };
 type FooterSection = { title: string; links: FooterLink[] };
 
 const footerSections: FooterSection[] = [
@@ -52,13 +47,13 @@ const footerSections: FooterSection[] = [
   {
     title: "Company",
     links: [
-      { name: "About", href: "/about" },
+      { name: "About", href: "/company/about" },
       { name: "Careers", href: "/company/careers" },
       { name: "Contact", href: "mailto:support@supervea.com", external: true },
       //{ name: "Status", href: "/company/status" },
-      { name: "Terms of Use", href: "/terms" },
-      { name: "Privacy Policy", href: "/privacy" },
-      { name: "Cookies Policy", href: "/cookies" },
+      { name: "Terms of Use", href: "/legal/terms" },
+      { name: "Privacy Policy", href: "/legal/privacy" },
+      { name: "Cookies Policy", href: "/legal/cookies" },
     ],
   },
 ];

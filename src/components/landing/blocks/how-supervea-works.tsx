@@ -188,7 +188,7 @@ const ImagePreloader = () => (
   <div aria-hidden="true" className="hidden">
     {slides.map((s, i) => (
       <Image
-        alt={s.title}
+        alt=""
         height={520}
         key={s.img}
         loading={i === 0 ? "eager" : "lazy"}
