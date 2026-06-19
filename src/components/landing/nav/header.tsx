@@ -51,7 +51,6 @@ export const navItems = [
     content: CompanyContent,
     segments: ["/company/company"],
     childItems: COMPANY_LIST,
-    disabled: true,
   },
   { name: "Pricing", href: "/pricing", segments: ["/pricing"], disabled: true },
 ];
