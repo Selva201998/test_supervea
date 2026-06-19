@@ -64,3 +64,9 @@ jobs:
       # 9. Build Next.js app
       - name: Build
         run: pnpm run build
+
+        # Verify versions
+- name: Verify versions
+  run: |
+    node -v
+    pnpm -v
