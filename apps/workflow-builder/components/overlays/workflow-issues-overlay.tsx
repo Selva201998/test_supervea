@@ -15,36 +15,36 @@ import { Overlay } from "./overlay";
 import { useOverlay } from "./overlay-provider";
 import type { OverlayComponentProps } from "./types";
 
-type BrokenReference = {
-  nodeId: string;
-  nodeLabel: string;
+interface BrokenReference {
   brokenReferences: {
     fieldKey: string;
     fieldLabel: string;
     displayText: string;
   }[];
-};
-
-type MissingRequiredField = {
   nodeId: string;
   nodeLabel: string;
+}
+
+interface MissingRequiredField {
   missingFields: {
     fieldKey: string;
     fieldLabel: string;
   }[];
-};
+  nodeId: string;
+  nodeLabel: string;
+}
 
-type MissingIntegration = {
-  integrationType: IntegrationType;
+interface MissingIntegration {
   integrationLabel: string;
+  integrationType: IntegrationType;
   nodeNames: string[];
-};
+}
 
-type WorkflowIssues = {
+interface WorkflowIssues {
   brokenReferences: BrokenReference[];
-  missingRequiredFields: MissingRequiredField[];
   missingIntegrations: MissingIntegration[];
-};
+  missingRequiredFields: MissingRequiredField[];
+}
 
 type WorkflowIssuesOverlayProps = OverlayComponentProps<{
   issues: WorkflowIssues;

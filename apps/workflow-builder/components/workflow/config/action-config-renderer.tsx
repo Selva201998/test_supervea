@@ -20,12 +20,12 @@ import {
 } from "@/plugins";
 import { SchemaBuilder, type SchemaField } from "./schema-builder";
 
-type FieldProps = {
-  field: ActionConfigFieldBase;
-  value: string;
-  onChange: (value: unknown) => void;
+interface FieldProps {
   disabled?: boolean;
-};
+  field: ActionConfigFieldBase;
+  onChange: (value: unknown) => void;
+  value: string;
+}
 
 function TemplateInputField({ field, value, onChange, disabled }: FieldProps) {
   return (
@@ -208,12 +208,12 @@ function FieldGroup({
   );
 }
 
-type ActionConfigRendererProps = {
-  fields: ActionConfigField[];
+interface ActionConfigRendererProps {
   config: Record<string, unknown>;
-  onUpdateConfig: (key: string, value: unknown) => void;
   disabled?: boolean;
-};
+  fields: ActionConfigField[];
+  onUpdateConfig: (key: string, value: unknown) => void;
+}
 
 /**
  * Renders action config fields declaratively

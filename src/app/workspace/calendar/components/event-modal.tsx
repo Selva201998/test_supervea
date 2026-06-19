@@ -3,91 +3,84 @@
 import { useState } from "react";
 
 interface Props {
-  date: Date;
-  onClose: () => void;
-  onCreate: (title: string, time: string) => void;
+    date: Date;
+    onClose: () => void;
+    onCreate: (title: string, time: string) => void;
 }
 
 export default function EventModal({ date, onClose, onCreate }: Props) {
-  const [title, setTitle] = useState("");
+    const [title, setTitle] = useState("");
 
-  const [time, setTime] = useState("09:00");
+    const [time, setTime] = useState("09:00");
 
-  const [error, setError] = useState("");
+    const [error, setError] = useState("");
 
-  function handleSave() {
-    if (!title.trim()) {
-      setError("Event title is required");
+    function handleSave() {
+        if (!title.trim()) {
+            setError("Event title is required");
 
-      return;
+            return;
+        }
+
+        setError("");
+
+        onCreate(title, time);
     }
 
-    setError("");
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
+            <div
+                className="w-full max-w-[400px] rounded-xl bg-white p-6 shadow-lg"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <h2 className="mb-4 break-words font-semibold text-lg">Create Event – {date.toLocaleDateString()}</h2>
 
-    onCreate(title, time);
-  }
+                <div className="space-y-3">
+                    <div>
+                        <input
+                            className="w-full rounded-md border p-2 text-sm"
+                            maxLength={60}
+                            onChange={(e) => {
+                                setTitle(e.target.value);
 
-  return (
-    <div
-      className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4"
-      onClick={onClose}
-    >
-      <div
-        className="bg-white w-full max-w-[400px] rounded-xl shadow-lg p-6"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h2 className="text-lg font-semibold mb-4 break-words">
-          Create Event – {date.toLocaleDateString()}
-        </h2>
+                                if (error) {
+                                    setError("");
+                                }
+                            }}
+                            placeholder="Event title"
+                            type="text"
+                            value={title}
+                        />
 
-        <div className="space-y-3">
-          <div>
-            <input
-              type="text"
-              placeholder="Event title"
-              value={title}
-              maxLength={60}
-              onChange={(e) => {
-                setTitle(e.target.value);
+                        {error && <p className="mt-1 text-red-500 text-sm">{error}</p>}
 
-                if (error) setError("");
-              }}
-              className="w-full border rounded-md p-2 text-sm"
-            />
+                        <div className="mt-1 text-right text-gray-400 text-xs">{title.length}/60</div>
+                    </div>
 
-            {error && <p className="text-sm text-red-500 mt-1">{error}</p>}
+                    <input
+                        className="w-full rounded-md border p-2 text-sm"
+                        onChange={(e) => setTime(e.target.value)}
+                        type="time"
+                        value={time}
+                    />
+                </div>
 
-            <div className="text-right text-xs text-gray-400 mt-1">
-              {title.length}/60
+                <div className="mt-6 flex flex-col justify-end gap-3 sm:flex-row">
+                    <button className="rounded-md border px-4 py-2" onClick={onClose}>
+                        Cancel
+                    </button>
+
+                    <button
+                        className={`rounded-md px-4 py-2 text-white transition ${
+                            title.trim() ? "bg-black hover:bg-gray-800" : "cursor-not-allowed bg-gray-400"
+                        }`}
+                        disabled={!title.trim()}
+                        onClick={handleSave}
+                    >
+                        Save
+                    </button>
+                </div>
             </div>
-          </div>
-
-          <input
-            type="time"
-            value={time}
-            onChange={(e) => setTime(e.target.value)}
-            className="w-full border rounded-md p-2 text-sm"
-          />
         </div>
-
-        <div className="flex flex-col sm:flex-row justify-end gap-3 mt-6">
-          <button onClick={onClose} className="px-4 py-2 rounded-md border">
-            Cancel
-          </button>
-
-          <button
-            onClick={handleSave}
-            disabled={!title.trim()}
-            className={`px-4 py-2 rounded-md text-white transition ${
-              title.trim()
-                ? "bg-black hover:bg-gray-800"
-                : "bg-gray-400 cursor-not-allowed"
-            }`}
-          >
-            Save
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+    );
 }

@@ -20,7 +20,7 @@
  */
 
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
-import { type LanguageModel, createGateway } from "ai";
+import { createGateway, type LanguageModel } from "ai";
 
 export type AiProvider =
   | "openrouter"
@@ -29,14 +29,14 @@ export type AiProvider =
   | "anthropic"
   | "google";
 
-export type GetModelOptions = {
-  /** Override the env-selected provider (e.g. a per-user Gateway connection). */
-  provider?: AiProvider;
-  /** Override the model id. Falls back to AI_MODEL, then a provider default. */
-  model?: string;
+export interface GetModelOptions {
   /** Override the API key (e.g. a user-supplied credential). */
   apiKey?: string;
-};
+  /** Override the model id. Falls back to AI_MODEL, then a provider default. */
+  model?: string;
+  /** Override the env-selected provider (e.g. a per-user Gateway connection). */
+  provider?: AiProvider;
+}
 
 /** Currently configured default provider. */
 export function getProvider(): AiProvider {
@@ -103,7 +103,8 @@ export async function getModel(
   options: GetModelOptions = {}
 ): Promise<LanguageModel> {
   const provider = options.provider ?? getProvider();
-  const model = options.model || process.env.AI_MODEL || DEFAULT_MODELS[provider];
+  const model =
+    options.model || process.env.AI_MODEL || DEFAULT_MODELS[provider];
 
   switch (provider) {
     case "openrouter": {

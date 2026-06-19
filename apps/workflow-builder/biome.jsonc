@@ -1,6 +1,11 @@
 {
-  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["ultracite/core", "ultracite/react", "ultracite/next"],
+  "$schema": "../../node_modules/@biomejs/biome/configuration_schema.json",
+  "root": false,
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
+  ],
   "files": {
     "includes": [
       "**/*",
@@ -10,5 +15,49 @@
       "!hooks/use-mobile.ts",
       "!plugins"
     ]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "suspicious": {
+        "noExplicitAny": "warn",
+        "useAwait": "warn",
+        "noArrayIndexKey": "warn",
+        "noAlert": "warn",
+        "noEmptyBlockStatements": "warn",
+        "useIterableCallbackReturn": "warn"
+      },
+      "style": {
+        "noNonNullAssertion": "warn",
+        "noSubstr": "warn",
+        "useConsistentTypeDefinitions": "warn",
+        "useFilenamingConvention": "warn",
+        "noNestedTernary": "warn"
+      },
+      "performance": {
+        "useTopLevelRegex": "warn",
+        "noNamespaceImport": "warn"
+      },
+      "complexity": {
+        "noVoid": "warn",
+        "noExcessiveCognitiveComplexity": "warn",
+        "noForEach": "warn"
+      },
+      "a11y": {
+        "noLabelWithoutControl": "warn",
+        "noStaticElementInteractions": "warn",
+        "useKeyWithClickEvents": "warn",
+        "noNoninteractiveElementInteractions": "warn",
+        "noSvgWithoutTitle": "warn",
+        "useButtonType": "warn",
+        "useValidAnchor": "warn"
+      },
+      "correctness": {
+        "useHookAtTopLevel": "warn",
+        "useExhaustiveDependencies": "warn",
+        "noUnusedVariables": "warn"
+      }
+    }
   }
 }

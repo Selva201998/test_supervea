@@ -2,12 +2,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-type AccountSettingsProps = {
-  accountName: string;
+interface AccountSettingsProps {
   accountEmail: string;
-  onNameChange: (name: string) => void;
+  accountName: string;
   onEmailChange: (email: string) => void;
-};
+  onNameChange: (name: string) => void;
+}
 
 export function AccountSettings({
   accountName,

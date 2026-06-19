@@ -37,10 +37,10 @@ export const PAGINATION = {
     MAX_LIMIT: 100,
 } as const;
 
-export type FAQItem = {
-    question: string;
+export interface FAQItem {
     answer: string;
-};
+    question: string;
+}
 
 export const FAQS: FAQItem[] = [
     {
@@ -139,8 +139,8 @@ Over time, the benefits compound as workflows become more intelligent and operat
     },
 ];
 
-export type BrandLogoProps = {
+export interface BrandLogoProps {
     className?: string;
     height?: string;
     width?: string;
-};
+}

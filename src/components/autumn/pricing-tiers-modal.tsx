@@ -1,10 +1,10 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-type PricingTiersModalProps = {
-    open: boolean;
+interface PricingTiersModalProps {
     onOpenChange: (open: boolean) => void;
-};
+    open: boolean;
+}
 
 const FRACTION_DIGITS = 5;
 

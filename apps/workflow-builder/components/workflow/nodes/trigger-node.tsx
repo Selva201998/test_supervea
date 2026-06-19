@@ -41,13 +41,13 @@ export const TriggerNode = memo(({ data, selected }: TriggerNodeProps) => {
     <Node
       className={cn(
         "relative flex h-48 w-48 flex-col items-center justify-center shadow-none transition-all duration-150 ease-out",
-        selected && "border-ring",
+        selected && "border-ring"
       )}
       handles={{ target: false, source: true }}
       status={status}
     >
       {stepNumber && (
-        <div className="-top-3 -left-3 absolute flex size-7 items-center justify-center rounded-full bg-emerald-500 font-semibold text-white text-xs shadow-sm ring-2 ring-background">
+        <div className="absolute -top-3 -left-3 flex size-7 items-center justify-center rounded-full bg-emerald-500 font-semibold text-white text-xs shadow-sm ring-2 ring-background">
           {stepNumber}
         </div>
       )}
@@ -58,7 +58,7 @@ export const TriggerNode = memo(({ data, selected }: TriggerNodeProps) => {
           className={cn(
             "absolute top-2 right-2 rounded-full p-1",
             status === "success" && "bg-green-500/50",
-            status === "error" && "bg-red-500/50",
+            status === "error" && "bg-red-500/50"
           )}
         >
           {status === "success" && (

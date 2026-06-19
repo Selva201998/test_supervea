@@ -252,18 +252,18 @@ export type IntegrationConfig = Record<string, string | undefined>;
 // ============================================================================
 
 /** Analysis result type for step file parsing */
-type StepFileAnalysis = {
-  hasExportCore: boolean;
-  integrationType: string | null;
+interface StepFileAnalysis {
   coreFunction: {
     name: string;
     params: string;
     returnType: string;
     body: string;
   } | null;
-  inputTypes: string[];
+  hasExportCore: boolean;
   imports: string[];
-};
+  inputTypes: string[];
+  integrationType: string | null;
+}
 
 /** Create empty analysis result */
 function createEmptyAnalysis(): StepFileAnalysis {

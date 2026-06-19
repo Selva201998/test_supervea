@@ -10,10 +10,10 @@
 
 import type { CompiledGraph } from "./types";
 
-export type TemplateParams = {
+export interface TemplateParams {
   /** Numeric gate threshold (e.g. invoice limit, lead score). */
   threshold?: number;
-};
+}
 
 type TemplateBuilder = (params: TemplateParams) => CompiledGraph;
 
@@ -81,10 +81,26 @@ const invoiceCompliance: TemplateBuilder = ({ threshold = 5000 }) => ({
     },
   },
   edges: [
-    { from: "node_fetch_invoice_data", to: "node_compliance_run", edge_type: "standard" },
-    { from: "node_compliance_run", to: "node_conditional_gate", edge_type: "standard" },
-    { from: "node_conditional_gate", to: "node_notion_sync", edge_type: "conditional_match" },
-    { from: "node_conditional_gate", to: "node_slack_escalation", edge_type: "default" },
+    {
+      from: "node_fetch_invoice_data",
+      to: "node_compliance_run",
+      edge_type: "standard",
+    },
+    {
+      from: "node_compliance_run",
+      to: "node_conditional_gate",
+      edge_type: "standard",
+    },
+    {
+      from: "node_conditional_gate",
+      to: "node_notion_sync",
+      edge_type: "conditional_match",
+    },
+    {
+      from: "node_conditional_gate",
+      to: "node_slack_escalation",
+      edge_type: "default",
+    },
   ],
 });
 
@@ -145,10 +161,26 @@ const policyReview: TemplateBuilder = () => ({
   },
   edges: [
     { from: "node_ingest", to: "node_policy_engine", edge_type: "standard" },
-    { from: "node_policy_engine", to: "node_policy_gate", edge_type: "standard" },
-    { from: "node_policy_gate", to: "node_send_alert", edge_type: "conditional_match" },
-    { from: "node_policy_gate", to: "node_restrict_access", edge_type: "default" },
-    { from: "node_restrict_access", to: "node_notify_email", edge_type: "standard" },
+    {
+      from: "node_policy_engine",
+      to: "node_policy_gate",
+      edge_type: "standard",
+    },
+    {
+      from: "node_policy_gate",
+      to: "node_send_alert",
+      edge_type: "conditional_match",
+    },
+    {
+      from: "node_policy_gate",
+      to: "node_restrict_access",
+      edge_type: "default",
+    },
+    {
+      from: "node_restrict_access",
+      to: "node_notify_email",
+      edge_type: "standard",
+    },
   ],
 });
 
@@ -202,7 +234,11 @@ const leadQualification: TemplateBuilder = ({ threshold = 70 }) => ({
   edges: [
     { from: "node_fetch_lead", to: "node_score", edge_type: "standard" },
     { from: "node_score", to: "node_gate", edge_type: "standard" },
-    { from: "node_gate", to: "node_route_sales", edge_type: "conditional_match" },
+    {
+      from: "node_gate",
+      to: "node_route_sales",
+      edge_type: "conditional_match",
+    },
     { from: "node_gate", to: "node_route_nurture", edge_type: "default" },
   ],
 });

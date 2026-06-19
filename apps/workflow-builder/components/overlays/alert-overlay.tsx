@@ -13,19 +13,19 @@ import type { OverlayAction } from "./types";
 
 type AlertVariant = "info" | "success" | "warning" | "error";
 
-type AlertOverlayProps = {
+interface AlertOverlayProps {
+  /** Text for the dismiss button */
+  dismissLabel?: string;
+  /** Message to display */
+  message: string;
+  /** Callback when dismissed */
+  onDismiss?: () => void;
   overlayId: string;
   /** Title of the alert */
   title?: string;
-  /** Message to display */
-  message: string;
   /** Visual variant */
   variant?: AlertVariant;
-  /** Text for the dismiss button */
-  dismissLabel?: string;
-  /** Callback when dismissed */
-  onDismiss?: () => void;
-};
+}
 
 const variantConfig: Record<
   AlertVariant,

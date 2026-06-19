@@ -74,13 +74,13 @@ export default function IntegrationIllustration2() {
                                 background: "linear-gradient(to bottom, rgba(120,120,120,0.15), transparent 25%)",
                             }}
                         >
-                            <IntegrationCard className="-translate-x-1/6 -translate-y-1/4 absolute top-1/4 left-0">
+                            <IntegrationCard className="absolute top-1/4 left-0 -translate-x-1/6 -translate-y-1/4">
                                 <Workday />
                             </IntegrationCard>
-                            <IntegrationCard className="-translate-y-1/2 absolute top-0">
+                            <IntegrationCard className="absolute top-0 -translate-y-1/2">
                                 <Notion />
                             </IntegrationCard>
-                            <IntegrationCard className="-translate-y-1/4 absolute top-1/4 right-0 translate-x-1/6">
+                            <IntegrationCard className="absolute top-1/4 right-0 translate-x-1/6 -translate-y-1/4">
                                 <JIRA />
                             </IntegrationCard>
                         </div>
@@ -100,13 +100,13 @@ export default function IntegrationIllustration2() {
                                 background: "linear-gradient(to bottom, rgba(120,120,120,0.15), transparent 25%)",
                             }}
                         >
-                            <IntegrationCard className="-translate-y-1/2 absolute top-0">
+                            <IntegrationCard className="absolute top-0 -translate-y-1/2">
                                 <Ramp />
                             </IntegrationCard>
-                            <IntegrationCard className="-translate-x-1/4 -translate-y-1/4 absolute top-1/4 left-0">
+                            <IntegrationCard className="absolute top-1/4 left-0 -translate-x-1/4 -translate-y-1/4">
                                 <Slack />
                             </IntegrationCard>
-                            <IntegrationCard className="-translate-y-1/4 absolute top-1/4 right-0 translate-x-1/4">
+                            <IntegrationCard className="absolute top-1/4 right-0 translate-x-1/4 -translate-y-1/4">
                                 <OpenAI />
                             </IntegrationCard>
                         </div>
@@ -175,15 +175,13 @@ const IntegrationCard = ({
     className?: string;
     position?: "left-top" | "left-middle" | "left-bottom" | "right-top" | "right-middle" | "right-bottom";
     isCenter?: boolean;
-}) => {
-    return (
-        <div
-            className={cn(
-                "relative z-30 flex size-12 rounded-full border bg-white shadow-black/5 shadow-sm dark:bg-white/5 dark:backdrop-blur-md",
-                className
-            )}
-        >
-            <div className={cn("m-auto size-fit *:size-5", isCenter && "*:size-8")}>{children}</div>
-        </div>
-    );
-};
+}) => (
+    <div
+        className={cn(
+            "relative z-30 flex size-12 rounded-full border bg-white shadow-black/5 shadow-sm dark:bg-white/5 dark:backdrop-blur-md",
+            className
+        )}
+    >
+        <div className={cn("m-auto size-fit *:size-5", isCenter && "*:size-8")}>{children}</div>
+    </div>
+);

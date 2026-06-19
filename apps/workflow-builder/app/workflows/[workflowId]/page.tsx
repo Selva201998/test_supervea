@@ -38,9 +38,9 @@ import {
 } from "@/lib/workflow-store";
 import { findActionById } from "@/plugins";
 
-type WorkflowPageProps = {
+interface WorkflowPageProps {
   params: Promise<{ workflowId: string }>;
-};
+}
 
 const COMPACT_WORKFLOW_BREAKPOINT = 1024;
 
@@ -49,7 +49,7 @@ function useIsWorkflowCompact() {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(
-      `(max-width: ${COMPACT_WORKFLOW_BREAKPOINT - 1}px)`,
+      `(max-width: ${COMPACT_WORKFLOW_BREAKPOINT - 1}px)`
     );
     const handleChange = () => {
       setIsCompact(mediaQuery.matches);
@@ -72,7 +72,7 @@ const SYSTEM_ACTION_INTEGRATIONS: Record<string, IntegrationType> = {
 
 // Helper to get required integration type for an action
 function getRequiredIntegrationType(
-  actionType: string,
+  actionType: string
 ): IntegrationType | undefined {
   const action = findActionById(actionType);
   return (
@@ -82,15 +82,15 @@ function getRequiredIntegrationType(
 }
 
 // Helper to check and fix a single node's integration
-type IntegrationFixResult = {
-  nodeId: string;
+interface IntegrationFixResult {
   newIntegrationId: string | undefined;
-};
+  nodeId: string;
+}
 
 function checkNodeIntegration(
   node: WorkflowNode,
   allIntegrations: { id: string; type: string }[],
-  validIntegrationIds: Set<string>,
+  validIntegrationIds: Set<string>
 ): IntegrationFixResult | null {
   const actionType = node.data.config?.actionType as string | undefined;
   if (!actionType) {
@@ -145,11 +145,11 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
   const setRightPanelWidth = useSetAtom(rightPanelWidthAtom);
   const setIsPanelAnimating = useSetAtom(isPanelAnimatingAtom);
   const [hasSidebarBeenShown, setHasSidebarBeenShown] = useAtom(
-    hasSidebarBeenShownAtom,
+    hasSidebarBeenShownAtom
   );
   const [panelCollapsed, setPanelCollapsed] = useAtom(isSidebarCollapsedAtom);
   const setCurrentWorkflowVisibility = useSetAtom(
-    currentWorkflowVisibilityAtom,
+    currentWorkflowVisibilityAtom
   );
   const [isOwner, setIsWorkflowOwner] = useAtom(isWorkflowOwnerAtom);
   const setGlobalIntegrations = useSetAtom(integrationsAtom);
@@ -311,7 +311,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
   const executionPollingIntervalRef = useRef<NodeJS.Timeout | null>(null);
   // Ref to track polling interval for selected execution
   const selectedExecutionPollingIntervalRef = useRef<NodeJS.Timeout | null>(
-    null,
+    null
   );
   // Ref to access current nodes without triggering effect re-runs
   const nodesRef = useRef(nodes);
@@ -333,7 +333,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
 
         // Clear selection on all nodes
         const nodesWithoutSelection = (workflowData.nodes || []).map(
-          (node: WorkflowNode) => ({ ...node, selected: false }),
+          (node: WorkflowNode) => ({ ...node, selected: false })
         );
         setNodes(nodesWithoutSelection);
         setEdges(workflowData.edges || []);
@@ -359,7 +359,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       setCurrentWorkflowName,
       setNodes,
       setEdges,
-    ],
+    ]
   );
 
   // Helper function to load existing workflow
@@ -387,7 +387,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       setCurrentWorkflowId(workflow.id);
       setCurrentWorkflowName(workflow.name);
       setCurrentWorkflowVisibility(
-        (workflow.visibility as WorkflowVisibility) ?? "private",
+        (workflow.visibility as WorkflowVisibility) ?? "private"
       );
       setIsWorkflowOwner(workflow.isOwner !== false); // Default to true if not set
       setHasUnsavedChanges(false);
@@ -410,7 +410,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
 
   // Track if we've already auto-fixed integrations for this workflow+version
   const lastAutoFixRef = useRef<{ workflowId: string; version: number } | null>(
-    null,
+    null
   );
 
   useEffect(() => {
@@ -548,13 +548,13 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
   const isInputElement = useCallback(
     (target: HTMLElement) =>
       target.tagName === "INPUT" || target.tagName === "TEXTAREA",
-    [],
+    []
   );
 
   // Helper to check if we're in Monaco editor
   const isInMonacoEditor = useCallback(
     (target: HTMLElement) => target.closest(".monaco-editor") !== null,
-    [],
+    []
   );
 
   // Helper to handle save shortcut
@@ -568,7 +568,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       }
       return false;
     },
-    [handleSave],
+    [handleSave]
   );
 
   // Helper to handle run shortcut
@@ -587,7 +587,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
       }
       return false;
     },
-    [setTriggerExecute, isInputElement, isInMonacoEditor],
+    [setTriggerExecute, isInputElement, isInMonacoEditor]
   );
 
   useEffect(() => {
@@ -620,7 +620,7 @@ const WorkflowEditor = ({ params }: WorkflowPageProps) => {
         clearInterval(selectedExecutionPollingIntervalRef.current);
       }
     },
-    [],
+    []
   );
 
   // Poll for selected execution status

@@ -1,120 +1,287 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<title>Supervea — Demo Guide</title>
-<style>
-  @page { size: A4; margin: 18mm 16mm; }
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         color: #1a1a1a; line-height: 1.5; font-size: 12px; margin: 0; }
-  h1 { font-size: 26px; margin: 0 0 2px; letter-spacing: -0.5px; }
-  h2 { font-size: 16px; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #16a34a; color: #14532d; }
-  h3 { font-size: 13px; margin: 14px 0 4px; color: #166534; }
-  .sub { color: #666; font-size: 12px; margin: 0 0 8px; }
-  .step { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:8px 12px; margin:8px 0; }
-  .step b { color:#14532d; }
-  .say { background:#eff6ff; border-left:3px solid #3b82f6; padding:6px 10px; margin:6px 0; font-style:italic; color:#1e3a8a; font-size:11px; }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 10.5px; }
-  ol { margin: 4px 0 8px; padding-left: 20px; }
-  ul { margin: 4px 0 8px; padding-left: 18px; }
-  li { margin: 3px 0; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 11px; }
-  th, td { text-align: left; padding: 6px 8px; border: 1px solid #e5e7eb; }
-  th { background: #f0fdf4; color: #14532d; }
-  .pill { display:inline-block; background:#dcfce7; color:#15803d; font-weight:600; font-size:10px; padding:2px 8px; border-radius:99px; }
-  .foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #e5e7eb; color:#888; font-size:10px; }
-  .pagebreak { page-break-before: always; }
-</style>
-</head>
-<body>
-  <h1>Supervea — Demo Guide</h1>
-  <p class="sub">How to run, and a step-by-step script for the Instant &amp; Policy-Governed workflow flows.</p>
+    <head>
+        <meta charset="utf-8">
+        <title>Supervea — Demo Guide</title>
+        <style>
+        @page {
+            size: A4;
+            margin: 18mm 16mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+        h1 {
+            margin: 0 0 2px;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+        }
+        h2 {
+            padding-bottom: 4px;
+            margin: 22px 0 8px;
+            font-size: 16px;
+            color: #14532d;
+            border-bottom: 2px solid #16a34a;
+        }
+        h3 {
+            margin: 14px 0 4px;
+            font-size: 13px;
+            color: #166534;
+        }
+        .sub {
+            margin: 0 0 8px;
+            font-size: 12px;
+            color: #666;
+        }
+        .step {
+            padding: 8px 12px;
+            margin: 8px 0;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+        }
+        .step b {
+            color: #14532d;
+        }
+        .say {
+            padding: 6px 10px;
+            margin: 6px 0;
+            font-size: 11px;
+            font-style: italic;
+            color: #1e3a8a;
+            background: #eff6ff;
+            border-left: 3px solid #3b82f6;
+        }
+        code {
+            padding: 1px 5px;
+            font-size: 10.5px;
+            background: #f3f4f6;
+            border-radius: 4px;
+        }
+        ol {
+            padding-left: 20px;
+            margin: 4px 0 8px;
+        }
+        ul {
+            padding-left: 18px;
+            margin: 4px 0 8px;
+        }
+        li {
+            margin: 3px 0;
+        }
+        table {
+            width: 100%;
+            margin: 8px 0;
+            font-size: 11px;
+            border-collapse: collapse;
+        }
+        th,
+        td {
+            padding: 6px 8px;
+            text-align: left;
+            border: 1px solid #e5e7eb;
+        }
+        th {
+            color: #14532d;
+            background: #f0fdf4;
+        }
+        .pill {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #15803d;
+            background: #dcfce7;
+            border-radius: 99px;
+        }
+        .foot {
+            padding-top: 8px;
+            margin-top: 22px;
+            font-size: 10px;
+            color: #888;
+            border-top: 1px solid #e5e7eb;
+        }
+        .pagebreak {
+            page-break-before: always;
+        }
+        </style>
+    </head>
+    <body>
+        <h1>Supervea — Demo Guide</h1>
+        <p class="sub">How to run, and a step-by-step script for the Instant &amp; Policy-Governed workflow flows.</p>
 
-  <h2>0. Before the demo — start the apps</h2>
-  <table>
-    <tr><th>App</th><th>Command</th><th>URL</th></tr>
-    <tr><td>Main app</td><td><code>pnpm dev</code></td><td>http://localhost:3000</td></tr>
-    <tr><td>Workflow Builder</td><td><code>pnpm dev:wf</code></td><td>http://localhost:3001</td></tr>
-  </table>
-  <ul>
-    <li>Open both URLs once first so pages are pre-compiled (first hit on a page can take a few seconds).</li>
-    <li>The AI uses OpenRouter's free model — if a generation ever shows a rate-limit toast, wait ~20s and retry.</li>
-  </ul>
+        <h2>0. Before the demo — start the apps</h2>
+        <table>
+            <tr>
+                <th>App</th>
+                <th>Command</th>
+                <th>URL</th>
+            </tr>
+            <tr>
+                <td>Main app</td>
+                <td><code>pnpm dev</code></td>
+                <td>http://localhost:3000</td>
+            </tr>
+            <tr>
+                <td>Workflow Builder</td>
+                <td><code>pnpm dev:wf</code></td>
+                <td>http://localhost:3001</td>
+            </tr>
+        </table>
+        <ul>
+            <li>Open both URLs once first so pages are pre-compiled (first hit on a page can take a few seconds).</li>
+            <li>
+                The AI uses OpenRouter's free model — if a generation ever shows a rate-limit toast, wait ~20s and
+                retry.
+            </li>
+        </ul>
 
-  <h2>1. The one-line pitch</h2>
-  <div class="say">"With Supervea you describe what you want in plain English, and it builds and runs the
-  workflow for you — no manual node-wiring. And it does it <b>safely</b>: the AI only understands your
-  intent; a governed engine builds the actual steps."</div>
+        <h2>1. The one-line pitch</h2>
+        <div class="say">
+            "With Supervea you describe what you want in plain English, and it builds and runs the workflow for you — no
+            manual node-wiring. And it does it <b>safely</b>: the AI only understands your intent; a governed engine
+            builds the actual steps."
+        </div>
 
-  <h2>2. Instant Workflow flow <span class="pill">SPEED / WOW</span></h2>
-  <p class="sub">Goal: show "plain language → runnable workflow" in under a minute.</p>
+        <h2>2. Instant Workflow flow <span class="pill">SPEED / WOW</span></h2>
+        <p class="sub">Goal: show "plain language → runnable workflow" in under a minute.</p>
 
-  <div class="step"><b>Step 1.</b> Go to <code>http://localhost:3000/workspace/workflow</code>.
-  Point out the left panel: a short pitch, example prompts, and "Connected apps" (Gmail, Calendar, Slack, Notion, Jira).</div>
+        <div class="step">
+            <b>Step 1.</b>
+            Go to <code>http://localhost:3000/workspace/workflow</code>. Point out the left panel: a short pitch,
+            example prompts, and "Connected apps" (Gmail, Calendar, Slack, Notion, Jira).
+        </div>
 
-  <div class="step"><b>Step 2.</b> Click the example <b>"Create a weekly meeting agenda"</b> (or type your own).
-  <div class="say">"I'm just describing the outcome — no diagrams, no config."</div></div>
+        <div class="step">
+            <b>Step 2.</b>
+            Click the example <b>"Create a weekly meeting agenda"</b> (or type your own).
+            <div class="say">"I'm just describing the outcome — no diagrams, no config."</div>
+        </div>
 
-  <div class="step"><b>Step 3.</b> Watch the workflow <b>stream in as a task list</b> — each step shows a colored
-  app icon and its type (Trigger, Slack, Supervea AI, Condition…). A "Ready · N steps" badge appears.</div>
+        <div class="step">
+            <b>Step 3.</b>
+            Watch the workflow <b>stream in as a task list</b> — each step shows a colored app icon and its type
+            (Trigger, Slack, Supervea AI, Condition…). A "Ready · N steps" badge appears.
+        </div>
 
-  <div class="step"><b>Step 4.</b> Click <b>Activate</b>. Steps fill with green checks.
-  <div class="say">"That's a real, runnable automation — created from one sentence."</div></div>
+        <div class="step">
+            <b>Step 4.</b>
+            Click <b>Activate</b>. Steps fill with green checks.
+            <div class="say">"That's a real, runnable automation — created from one sentence."</div>
+        </div>
 
-  <p><b>Other examples to try:</b> "Create a monthly business review" · "Summarize my unread emails and save notes to Notion".</p>
+        <p>
+            <b>Other examples to try:</b>
+            "Create a monthly business review" · "Summarize my unread emails and save notes to Notion".
+        </p>
 
-  <h2 class="pagebreak">3. Policy-Governed Workflow flow <span class="pill">TRUST / ENTERPRISE</span></h2>
-  <p class="sub">Goal: show the same ease, but with security &amp; compliance built in — the enterprise story.</p>
+        <h2 class="pagebreak">3. Policy-Governed Workflow flow <span class="pill">TRUST / ENTERPRISE</span></h2>
+        <p class="sub">Goal: show the same ease, but with security &amp; compliance built in — the enterprise story.</p>
 
-  <div class="step"><b>Step 1.</b> Go to <code>http://localhost:3000/workspace/policy-workflow</code>
-  (or click <b>"Try Policy Governed Workflow"</b> on the Features page).
-  Note the framing: "secure workflow… no data leaks, no compliance headaches."</div>
+        <div class="step">
+            <b>Step 1.</b>
+            Go to <code>http://localhost:3000/workspace/policy-workflow</code>
+            (or click <b>"Try Policy Governed Workflow"</b> on the Features page). Note the framing: "secure workflow…
+            no data leaks, no compliance headaches."
+        </div>
 
-  <div class="step"><b>Step 2.</b> Click <b>"Create an automated compliance review"</b>.</div>
+        <div class="step"><b>Step 2.</b> Click <b>"Create an automated compliance review"</b>.</div>
 
-  <div class="step"><b>Step 3.</b> An <b>8-step governed workflow</b> builds:
-  Webhook → Policy Engine (Supervea AI) → Compliant? → Send Alert (Slack) →
-  Violates Policy? → Restrict Access (Database) → Write Email (Supervea AI) → Send Email (Resend).
-  <div class="say">"Notice the policy engine, the compliant-vs-violation branches, the access restriction,
-  and human notification — governance is part of the workflow, not an afterthought."</div></div>
+        <div class="step">
+            <b>Step 3.</b>
+            An <b>8-step governed workflow</b> builds: Webhook → Policy Engine (Supervea AI) → Compliant? → Send Alert
+            (Slack) → Violates Policy? → Restrict Access (Database) → Write Email (Supervea AI) → Send Email (Resend).
+            <div class="say">
+                "Notice the policy engine, the compliant-vs-violation branches, the access restriction, and human
+                notification — governance is part of the workflow, not an afterthought."
+            </div>
+        </div>
 
-  <div class="step"><b>Step 4.</b> Click <b>Activate</b>.
-  <div class="say">"Build fast. Govern securely. Run with confidence."</div></div>
+        <div class="step">
+            <b>Step 4.</b>
+            Click <b>Activate</b>.
+            <div class="say">"Build fast. Govern securely. Run with confidence."</div>
+        </div>
 
-  <p><b>Other examples:</b> "Route customer data securely and mask sensitive information" ·
-  "Enforce approval steps before updating database records".</p>
+        <p>
+            <b>Other examples:</b>
+            "Route customer data securely and mask sensitive information" · "Enforce approval steps before updating
+            database records".
+        </p>
 
-  <h2>4. The proof behind the magic <span class="pill">FOR TECHNICAL AUDIENCE</span></h2>
-  <p class="sub">If asked "how is this safe / how does it really work" — show the governed backend.</p>
-  <ol>
-    <li><b>Intent → governed workflow.</b> The AI only classifies intent; the engine assembles the graph from an approved catalog:
-      <br /><code>curl -X POST localhost:3001/api/v3/use-cases/compile -d '{"user_intent":"qualify leads and route hot ones to sales"}'</code>
-      <br />→ returns a validated workflow (status <b>COMPILED</b>).</li>
-    <li><b>It runs deterministically.</b>
-      <br /><code>curl -X POST localhost:3001/api/v3/use-cases/execute -d '{"user_intent":"run a policy-governed compliance review"}'</code>
-      <br />→ returns a step-by-step <b>audit trail</b>.</li>
-    <li><b>Invalid workflows are impossible.</b> Submitting a malformed graph (a loop + an unapproved adapter) is
-      <b>blocked</b> with exact errors — "cycle loop detected", "adapter is not a registered platform channel".
-      <div class="say">"The AI can suggest, but it can never produce an invalid or ungoverned workflow. That's what
-      makes this enterprise-ready."</div></li>
-  </ol>
+        <h2>4. The proof behind the magic <span class="pill">FOR TECHNICAL AUDIENCE</span></h2>
+        <p class="sub">If asked "how is this safe / how does it really work" — show the governed backend.</p>
+        <ol>
+            <li>
+                <b>Intent → governed workflow.</b>
+                The AI only classifies intent; the engine assembles the graph from an approved catalog:
+                <br>
+                <code
+                    >curl -X POST localhost:3001/api/v3/use-cases/compile -d ' { "user_intent":"qualify leads and route
+                    hot ones to sales"}'</code
+                >
+                <br>→ returns a validated workflow (status <b>COMPILED</b>).
+            </li>
+            <li>
+                <b>It runs deterministically.</b>
+                <br>
+                <code
+                    >curl -X POST localhost:3001/api/v3/use-cases/execute -d ' { "user_intent":"run a policy-governed
+                    compliance review"}'</code
+                >
+                <br>→ returns a step-by-step <b>audit trail</b>.
+            </li>
+            <li>
+                <b>Invalid workflows are impossible.</b>
+                Submitting a malformed graph (a loop + an unapproved adapter) is
+                <b>blocked</b>
+                with exact errors — "cycle loop detected", "adapter is not a registered platform channel".
+                <div class="say">
+                    "The AI can suggest, but it can never produce an invalid or ungoverned workflow. That's what makes
+                    this enterprise-ready."
+                </div>
+            </li>
+        </ol>
 
-  <h2>5. Visual builder (optional deep-dive) — http://localhost:3001</h2>
-  <ul>
-    <li>Empty canvas shows the Supervea hero + one-click example chips. Click one → workflow builds live (no seed data).</li>
-    <li>Toggle light/dark (top-right). Drag nodes from the left palette. Inspect Properties / Code / Runs.</li>
-    <li>A ready-made branching example: <code>http://localhost:3001/workflows/cxexpenhancer0000demo</code>.</li>
-  </ul>
+        <h2>5. Visual builder (optional deep-dive) — http://localhost:3001</h2>
+        <ul>
+            <li>
+                Empty canvas shows the Supervea hero + one-click example chips. Click one → workflow builds live (no
+                seed data).
+            </li>
+            <li>Toggle light/dark (top-right). Drag nodes from the left palette. Inspect Properties / Code / Runs.</li>
+            <li>A ready-made branching example: <code>http://localhost:3001/workflows/cxexpenhancer0000demo</code>.</li>
+        </ul>
 
-  <h2>6. Demo do's &amp; don'ts</h2>
-  <table>
-    <tr><th>Do</th><th>Avoid</th></tr>
-    <tr><td>Pre-open pages so they're compiled.</td><td>Don't click rapidly on first load (let it compile).</td></tr>
-    <tr><td>Lead with Instant (speed), follow with Policy (trust).</td><td>Don't promise integrations fire to live Slack/SAP yet (governed mocks).</td></tr>
-    <tr><td>Use the backend curls for technical credibility.</td><td>Don't rely on image generation (text-only on the free tier).</td></tr>
-  </table>
+        <h2>6. Demo do's &amp; don'ts</h2>
+        <table>
+            <tr>
+                <th>Do</th>
+                <th>Avoid</th>
+            </tr>
+            <tr>
+                <td>Pre-open pages so they're compiled.</td>
+                <td>Don't click rapidly on first load (let it compile).</td>
+            </tr>
+            <tr>
+                <td>Lead with Instant (speed), follow with Policy (trust).</td>
+                <td>Don't promise integrations fire to live Slack/SAP yet (governed mocks).</td>
+            </tr>
+            <tr>
+                <td>Use the backend curls for technical credibility.</td>
+                <td>Don't rely on image generation (text-only on the free tier).</td>
+            </tr>
+        </table>
 
-  <div class="foot">Private &amp; Confidential — Supervea. Demo guide for the Instant &amp; Policy-Governed flows.</div>
-</body>
+        <div class="foot">
+            Private &amp; Confidential — Supervea. Demo guide for the Instant &amp; Policy-Governed flows.
+        </div>
+    </body>
 </html>

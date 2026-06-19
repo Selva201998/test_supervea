@@ -66,17 +66,12 @@ const IntegrationCard = ({
     children: React.ReactNode;
     className?: string;
     borderClassName?: string;
-}) => {
-    return (
-        <div className={cn("relative flex size-20 rounded-xl bg-background dark:bg-transparent", className)}>
-            <div
-                className={cn(
-                    "absolute inset-0 rounded-xl border border-black/20 dark:border-white/25",
-                    borderClassName
-                )}
-                role="presentation"
-            />
-            <div className="relative z-2 m-auto size-fit *:size-8">{children}</div>
-        </div>
-    );
-};
+}) => (
+    <div className={cn("relative flex size-20 rounded-xl bg-background dark:bg-transparent", className)}>
+        <div
+            className={cn("absolute inset-0 rounded-xl border border-black/20 dark:border-white/25", borderClassName)}
+            role="presentation"
+        />
+        <div className="relative z-2 m-auto size-fit *:size-8">{children}</div>
+    </div>
+);

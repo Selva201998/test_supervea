@@ -116,18 +116,18 @@ function Separator({
 }
 
 export {
-    Card,
-    Header,
-    Description,
-    Plan,
-    PlanName,
     Badge,
-    Price,
-    MainPrice,
-    Period,
-    OriginalPrice,
     Body,
+    Card,
+    Description,
+    Header,
     List,
     ListItem,
+    MainPrice,
+    OriginalPrice,
+    Period,
+    Plan,
+    PlanName,
+    Price,
     Separator,
 };

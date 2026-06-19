@@ -13,18 +13,18 @@
 
 import type { CompiledGraph, RuleElement } from "./types";
 
-export type ExecutionEvent = {
+export interface ExecutionEvent {
   node: string;
+  output?: Record<string, unknown>;
   primitive: string;
   status: "success" | "skipped";
-  output?: Record<string, unknown>;
-};
+}
 
-export type ExecutionResult = {
-  status: "SUCCESS" | "FAILED";
+export interface ExecutionResult {
   audit_trail: ExecutionEvent[];
   context: Record<string, { output: Record<string, unknown> }>;
-};
+  status: "SUCCESS" | "FAILED";
+}
 
 type Context = Record<string, { output: Record<string, unknown> }>;
 
@@ -90,7 +90,8 @@ function evaluateRules(
     compare(r.operator, resolveJsonPath(r.field, context), r.value)
   );
   const anyPass =
-    any.length === 0 || any.some((r) =>
+    any.length === 0 ||
+    any.some((r) =>
       compare(r.operator, resolveJsonPath(r.field, context), r.value)
     );
   return allPass && anyPass;
@@ -140,7 +141,9 @@ function descendants(graph: CompiledGraph, start: string): Set<string> {
 }
 
 /** Mocked, governed adapter execution — preserves the {adapter, action} boundary. */
-function runAdapter(parameters: Record<string, unknown>): Record<string, unknown> {
+function runAdapter(
+  parameters: Record<string, unknown>
+): Record<string, unknown> {
   return {
     status: "success",
     adapter: parameters.adapter,
@@ -158,7 +161,11 @@ export function executePipeline(graph: CompiledGraph): ExecutionResult {
 
   for (const nodeId of order) {
     if (skipping.has(nodeId)) {
-      audit.push({ node: nodeId, primitive: graph.nodes[nodeId].primitive, status: "skipped" });
+      audit.push({
+        node: nodeId,
+        primitive: graph.nodes[nodeId].primitive,
+        status: "skipped",
+      });
       continue;
     }
     const node = graph.nodes[nodeId];
@@ -166,7 +173,12 @@ export function executePipeline(graph: CompiledGraph): ExecutionResult {
 
     switch (node.primitive) {
       case "Fetch Data":
-        output = { extracted_total: 4500, vendor_id: "vnd_demo_88", payload: { ok: true }, lead: { id: "lead_1" } };
+        output = {
+          extracted_total: 4500,
+          vendor_id: "vnd_demo_88",
+          payload: { ok: true },
+          lead: { id: "lead_1" },
+        };
         break;
       case "Run Code":
         // Mocked domain logic result.
@@ -176,7 +188,10 @@ export function executePipeline(graph: CompiledGraph): ExecutionResult {
         const params = hydrate(node.parameters, context) as {
           rules: { all?: RuleElement[]; any?: RuleElement[] };
         };
-        const matched = evaluateRules(node.parameters.rules as { all?: RuleElement[] }, context);
+        const matched = evaluateRules(
+          node.parameters.rules as { all?: RuleElement[] },
+          context
+        );
         const target = node.parameters.target_node as string;
         const fallback = node.parameters.default_target_node as string;
         const discarded = matched ? fallback : target;
@@ -187,7 +202,12 @@ export function executePipeline(graph: CompiledGraph): ExecutionResult {
           }
         }
         void params;
-        audit.push({ node: nodeId, primitive: node.primitive, status: "success", output: { matched } });
+        audit.push({
+          node: nodeId,
+          primitive: node.primitive,
+          status: "success",
+          output: { matched },
+        });
         continue;
       }
       case "HTTP Request":
@@ -201,7 +221,12 @@ export function executePipeline(graph: CompiledGraph): ExecutionResult {
     }
 
     context[nodeId] = { output };
-    audit.push({ node: nodeId, primitive: node.primitive, status: "success", output });
+    audit.push({
+      node: nodeId,
+      primitive: node.primitive,
+      status: "success",
+      output,
+    });
   }
 
   return { status: "SUCCESS", audit_trail: audit, context };

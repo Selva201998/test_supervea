@@ -1,7 +1,7 @@
 "use client";
 
-import { useSetAtom } from "jotai";
 import type { NodeProps } from "@xyflow/react";
+import { useSetAtom } from "jotai";
 import { ArrowRight, LayoutTemplate, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,9 +9,9 @@ import {
   isTemplatePanelOpenAtom,
 } from "@/lib/workflow-store";
 
-type AddNodeData = {
+interface AddNodeData {
   onClick?: () => void;
-};
+}
 
 const PROMPT_CHIPS = [
   "Summarize new emails and save insights to PostgreSQL",

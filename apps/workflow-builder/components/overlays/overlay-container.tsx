@@ -60,7 +60,7 @@ const containerVariants: Variants = {
 /**
  * Variants for drawer container
  */
-const drawerContainerVariants: Variants = {
+const _drawerContainerVariants: Variants = {
   hidden: {
     y: "100%",
     opacity: 0.5,
@@ -86,10 +86,14 @@ const drawerContainerVariants: Variants = {
  */
 function getOverlayXPosition(
   isCurrent: boolean,
-  isPrevious: boolean,
+  isPrevious: boolean
 ): "0%" | "-35%" | "100%" {
-  if (isCurrent) return "0%";
-  if (isPrevious) return "-35%";
+  if (isCurrent) {
+    return "0%";
+  }
+  if (isPrevious) {
+    return "-35%";
+  }
   return "100%";
 }
 
@@ -158,10 +162,10 @@ function DesktopOverlayContainer() {
         setMinHeight(height);
       }
     }
-  }, [stack, isOpen]);
+  }, [isOpen]);
 
   // Use live stack for options checks (only when open)
-  const currentItem = stack[stack.length - 1];
+  const currentItem = stack.at(-1);
   const springTransition = shouldReduceMotion ? { duration: 0.01 } : iosSpring;
   const isPushing = direction === 1;
 
@@ -177,7 +181,7 @@ function DesktopOverlayContainer() {
         pop();
       }
     },
-    [currentItem?.options.closeOnEscape, pop],
+    [currentItem?.options.closeOnEscape, pop]
   );
 
   useLayoutEffect(() => {
@@ -219,7 +223,7 @@ function DesktopOverlayContainer() {
               animate="visible"
               className={cn(
                 "fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 px-4",
-                widthClass,
+                widthClass
               )}
               exit="exit"
               initial="hidden"
@@ -259,7 +263,7 @@ function DesktopOverlayContainer() {
                             "w-full",
                             isCurrent
                               ? "relative"
-                              : "pointer-events-none absolute inset-0",
+                              : "pointer-events-none absolute inset-0"
                           )}
                           initial={initialValue}
                           key={item.id}
@@ -321,10 +325,10 @@ function MobileOverlayContainer() {
         setMinHeight(height);
       }
     }
-  }, [stack, isOpen]);
+  }, [isOpen]);
 
   // Use live stack for options checks (only when open)
-  const currentItem = stack[stack.length - 1];
+  const currentItem = stack.at(-1);
   const renderCurrentItem = renderStack[currentIndex];
   const springTransition = shouldReduceMotion ? { duration: 0.01 } : iosSpring;
   const isPushing = direction === 1;
@@ -335,7 +339,7 @@ function MobileOverlayContainer() {
         pop();
       }
     },
-    [currentItem?.options.closeOnEscape, pop],
+    [currentItem?.options.closeOnEscape, pop]
   );
 
   useLayoutEffect(() => {
@@ -370,7 +374,7 @@ function MobileOverlayContainer() {
         <DrawerPrimitive.Content
           className={cn(
             "fixed inset-x-0 bottom-0 z-50 flex max-h-[90vh] flex-col",
-            "rounded-t-2xl border-t bg-background shadow-2xl",
+            "rounded-t-2xl border-t bg-background shadow-2xl"
           )}
         >
           {/* Accessible title for screen readers */}
@@ -416,7 +420,7 @@ function MobileOverlayContainer() {
                         "w-full",
                         isCurrent
                           ? "relative"
-                          : "pointer-events-none absolute inset-0",
+                          : "pointer-events-none absolute inset-0"
                       )}
                       initial={initialValue}
                       key={item.id}

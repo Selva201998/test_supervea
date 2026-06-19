@@ -1,13 +1,17 @@
 "use client";
 
-import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface HoverButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     children: React.ReactNode;
 }
 
-const HoverButton = forwardRef<HTMLButtonElement, HoverButtonProps>(({ className, children, ...props }) => {
+const HoverButton = ({
+    className,
+    children,
+    ...props
+}: HoverButtonProps & { ref?: RefObject<HTMLButtonElement | null> }) => {
     const buttonRef = useRef<HTMLButtonElement>(null);
     const [isListening, setIsListening] = useState(false);
     const [circles, setCircles] = useState<
@@ -105,7 +109,7 @@ const HoverButton = forwardRef<HTMLButtonElement, HoverButtonProps>(({ className
             {circles.map(({ id, x, y, color, fadeState }) => (
                 <div
                     className={cn(
-                        "-translate-x-1/2 -translate-y-1/2 absolute h-3 w-3 rounded-full",
+                        "absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full",
                         "pointer-events-none z-[-1] blur-lg transition-opacity duration-300",
                         fadeState === "in" && "opacity-75",
                         fadeState === "out" && "opacity-0 duration-[1.2s]",
@@ -122,7 +126,7 @@ const HoverButton = forwardRef<HTMLButtonElement, HoverButtonProps>(({ className
             {children}
         </button>
     );
-});
+};
 
 HoverButton.displayName = "HoverButton";
 

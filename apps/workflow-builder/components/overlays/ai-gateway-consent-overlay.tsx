@@ -22,15 +22,15 @@ import { Overlay } from "./overlay";
 import { useOverlay } from "./overlay-provider";
 import type { OverlayAction } from "./types";
 
-type AiGatewayConsentOverlayProps = {
-  overlayId: string;
+interface AiGatewayConsentOverlayProps {
   /** Callback when consent is given, receives the integration ID */
   onConsent?: (integrationId: string) => void;
-  /** Callback when user chooses manual entry instead */
-  onManualEntry?: () => void;
   /** Callback when user declines */
   onDecline?: () => void;
-};
+  /** Callback when user chooses manual entry instead */
+  onManualEntry?: () => void;
+  overlayId: string;
+}
 
 /**
  * AI Gateway consent overlay.

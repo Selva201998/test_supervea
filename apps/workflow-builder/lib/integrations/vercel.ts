@@ -1,10 +1,10 @@
 import "server-only";
 import { Vercel } from "@vercel/sdk";
 
-export type VercelProject = {
-  id: string;
-  name: string;
+export interface VercelProject {
+  createdAt: number;
   framework: string | null;
+  id: string;
   link?: {
     type: string;
     repo: string;
@@ -13,14 +13,18 @@ export type VercelProject = {
     gitCredentialId?: string;
     productionBranch?: string;
   };
-  createdAt: number;
-  updatedAt: number;
-};
-
-export type VercelDeployment = {
-  uid: string;
   name: string;
-  url: string;
+  updatedAt: number;
+}
+
+export interface VercelDeployment {
+  created: number;
+  creator: {
+    uid: string;
+    email?: string;
+    username?: string;
+  };
+  name: string;
   state:
     | "BUILDING"
     | "ERROR"
@@ -28,93 +32,89 @@ export type VercelDeployment = {
     | "QUEUED"
     | "READY"
     | "CANCELED";
-  type: "LAMBDAS";
-  created: number;
-  creator: {
-    uid: string;
-    email?: string;
-    username?: string;
-  };
   target: "production" | "staging" | null;
-};
+  type: "LAMBDAS";
+  uid: string;
+  url: string;
+}
 
-export type ListProjectsParams = {
+export interface ListProjectsParams {
   apiToken: string;
   teamId?: string;
-};
+}
 
-export type ListProjectsResult = {
-  status: "success" | "error";
-  projects?: VercelProject[];
+export interface ListProjectsResult {
   error?: string;
-};
+  projects?: VercelProject[];
+  status: "success" | "error";
+}
 
-export type GetProjectParams = {
-  projectId: string;
+export interface GetProjectParams {
   apiToken: string;
+  projectId: string;
   teamId?: string;
-};
+}
 
-type VercelEnvVariable = {
+interface VercelEnvVariable {
   id: string;
   key: string;
-  value?: string;
-  type: "plain" | "secret" | "encrypted" | "system";
   target: Array<"production" | "preview" | "development">;
-};
+  type: "plain" | "secret" | "encrypted" | "system";
+  value?: string;
+}
 
-type VercelEnvResponse = {
+interface VercelEnvResponse {
   envs: VercelEnvVariable[];
-};
+}
 
-export type GetProjectResult = {
-  status: "success" | "error";
-  project?: VercelProject;
+export interface GetProjectResult {
   error?: string;
-};
-
-export type ListDeploymentsParams = {
-  projectId: string;
-  apiToken: string;
-  teamId?: string;
-  limit?: number;
-};
-
-export type ListDeploymentsResult = {
+  project?: VercelProject;
   status: "success" | "error";
+}
+
+export interface ListDeploymentsParams {
+  apiToken: string;
+  limit?: number;
+  projectId: string;
+  teamId?: string;
+}
+
+export interface ListDeploymentsResult {
   deployments?: VercelDeployment[];
   error?: string;
-};
-
-export type TriggerDeploymentParams = {
-  projectId: string;
-  apiToken: string;
-  teamId?: string;
-  target?: "production" | "staging";
-};
-
-export type TriggerDeploymentResult = {
   status: "success" | "error";
+}
+
+export interface TriggerDeploymentParams {
+  apiToken: string;
+  projectId: string;
+  target?: "production" | "staging";
+  teamId?: string;
+}
+
+export interface TriggerDeploymentResult {
   deployment?: VercelDeployment;
   error?: string;
-};
+  status: "success" | "error";
+}
 
-export type CreateProjectParams = {
-  name: string;
+export interface CreateProjectParams {
   apiToken: string;
-  teamId?: string;
   framework?: string;
   gitRepository?: {
     type: "github" | "gitlab" | "bitbucket";
     repo: string;
   };
-};
+  name: string;
+  teamId?: string;
+}
 
-export type CreateProjectResult = {
-  status: "success" | "error";
-  project?: VercelProject;
+export interface CreateProjectResult {
   error?: string;
-};
+  project?: VercelProject;
+  status: "success" | "error";
+}
 
 /**
  * Base Vercel API URL
@@ -514,15 +514,15 @@ export async function getEnvironmentVariables(
   }
 }
 
-export type CreateEnvironmentVariableParams = {
-  projectId: string;
+export interface CreateEnvironmentVariableParams {
   apiToken: string;
-  teamId?: string;
   key: string;
-  value: string;
+  projectId: string;
   target?: Array<"production" | "preview" | "development">;
+  teamId?: string;
   type?: "plain" | "secret" | "encrypted";
-};
+  value: string;
+}
 
 /**
  * Create or update an environment variable for a project
@@ -626,12 +626,12 @@ function formatEnvResponse(created: unknown) {
   };
 }
 
-export type DeleteEnvironmentVariableParams = {
-  projectId: string;
+export interface DeleteEnvironmentVariableParams {
   apiToken: string;
-  teamId?: string;
   envId: string;
-};
+  projectId: string;
+  teamId?: string;
+}
 
 /**
  * Delete an environment variable from a project

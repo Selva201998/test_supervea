@@ -10,32 +10,32 @@ import { useState } from "react";
  * `application/supervea-node` dataTransfer type.
  */
 
-export type NodeDragPayload = {
-  /** React Flow node type. */
-  type: "trigger" | "action";
-  /** Human label shown on the created node. */
-  label: string;
+export interface NodeDragPayload {
   /** Config seeded onto the node (triggerType / actionType / etc). */
   config: Record<string, string>;
-};
+  /** Human label shown on the created node. */
+  label: string;
+  /** React Flow node type. */
+  type: "trigger" | "action";
+}
 
 export const NODE_DRAG_MIME = "application/supervea-node";
 
-type NodeSidebarProps = {
+interface NodeSidebarProps {
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
-};
+}
 
-type SidebarItem = {
-  label: string;
+interface SidebarItem {
   dot: string;
+  label: string;
   payload: NodeDragPayload;
-};
+}
 
-type SidebarSection = {
-  title: string;
+interface SidebarSection {
   items: SidebarItem[];
-};
+  title: string;
+}
 
 const SECTIONS: SidebarSection[] = [
   {
@@ -202,7 +202,7 @@ export function NodeSidebar({
         {SECTIONS.map((section) => (
           <div key={section.title}>
             <p
-              className="px-3 pt-2 pb-1 text-muted-foreground/70 text-[10px] uppercase"
+              className="px-3 pt-2 pb-1 text-[10px] text-muted-foreground/70 uppercase"
               style={{ letterSpacing: "0.6px" }}
             >
               {section.title}

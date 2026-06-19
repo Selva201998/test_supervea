@@ -6,14 +6,13 @@ import {
   FileText,
   Image as ImageIcon,
   Link2,
+  type LucideIcon,
   Mail,
   ShieldCheck,
   Users,
-  type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,12 +25,12 @@ type ShareWorkflowOverlayProps = OverlayComponentProps<{
   workflowName: string;
 }>;
 
-type QuickShareOption = {
-  id: "link" | "email" | "image" | "pdf";
-  label: string;
+interface QuickShareOption {
   description: string;
   icon: LucideIcon;
-};
+  id: "link" | "email" | "image" | "pdf";
+  label: string;
+}
 
 const WORKFLOW_SUFFIX_REGEX = /\s+Workflow$/i;
 
@@ -78,7 +77,7 @@ export function ShareWorkflowOverlay({
   const [cc, setCc] = useState("");
   const [subject, setSubject] = useState(`${displayName} Workflow - Supervea`);
   const [message, setMessage] = useState(
-    "Hi, here's the new automated workflow for handling customer feedback. It celebrates positive responses and sends helpful replies automatically.",
+    "Hi, here's the new automated workflow for handling customer feedback. It celebrates positive responses and sends helpful replies automatically."
   );
   const [includeDiagram, setIncludeDiagram] = useState(true);
   const [includeExplanation, setIncludeExplanation] = useState(true);
@@ -155,7 +154,7 @@ export function ShareWorkflowOverlay({
                   aria-pressed={isSelected}
                   className={cn(
                     "flex w-full items-center gap-3 rounded-lg border bg-background px-3 py-2.5 text-left shadow-sm transition-colors hover:bg-muted/60",
-                    isSelected && "border-slate-950 bg-muted dark:border-white",
+                    isSelected && "border-slate-950 bg-muted dark:border-white"
                   )}
                   key={option.id}
                   onClick={async () => {

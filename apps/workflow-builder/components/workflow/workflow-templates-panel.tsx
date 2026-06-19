@@ -6,6 +6,7 @@ import {
   ArrowRight,
   CalendarDays,
   Headphones,
+  type LucideIcon,
   Mail,
   MessageCircle,
   Search,
@@ -13,7 +14,6 @@ import {
   UserRound,
   Webhook,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import { nanoid } from "nanoid";
 import { useMemo, useState } from "react";
@@ -32,37 +32,37 @@ import {
   type WorkflowNode,
 } from "@/lib/workflow-store";
 
-type TemplateStep = {
-  key: string;
-  type: "trigger" | "action";
-  label: string;
-  description: string;
-  position: { x: number; y: number };
+interface TemplateStep {
   config: Record<string, unknown>;
-};
+  description: string;
+  key: string;
+  label: string;
+  position: { x: number; y: number };
+  type: "trigger" | "action";
+}
 
-type TemplateConnection = {
+interface TemplateConnection {
+  label?: string;
   source: string;
   target: string;
-  label?: string;
   tone?: "primary" | "success";
-};
+}
 
-export type WorkflowTemplate = {
-  slug: string;
-  title: string;
+export interface WorkflowTemplate {
+  connections: TemplateConnection[];
   description: string;
-  workflowName: string;
-  prompt: string;
   icon: LucideIcon;
   iconClassName: string;
+  prompt: string;
+  slug: string;
   steps: TemplateStep[];
-  connections: TemplateConnection[];
-};
+  title: string;
+  workflowName: string;
+}
 
-type WorkflowTemplatesPanelProps = {
+interface WorkflowTemplatesPanelProps {
   leftOffset?: number;
-};
+}
 
 const TEMPLATE_REFERENCE_REGEX = /\{\{([a-zA-Z0-9_-]+)(\.[^}]+)?\}\}/g;
 
@@ -675,7 +675,7 @@ const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
 function resolveTemplateReferences(
   value: string,
   stepIds: Map<string, string>,
-  stepsByKey: Map<string, TemplateStep>,
+  stepsByKey: Map<string, TemplateStep>
 ) {
   return value.replace(
     TEMPLATE_REFERENCE_REGEX,
@@ -688,14 +688,14 @@ function resolveTemplateReferences(
       }
 
       return `{{@${id}:${step.label}${fieldPath || ""}}}`;
-    },
+    }
   );
 }
 
 function resolveConfigValue(
   value: unknown,
   stepIds: Map<string, string>,
-  stepsByKey: Map<string, TemplateStep>,
+  stepsByKey: Map<string, TemplateStep>
 ): unknown {
   if (typeof value === "string") {
     return resolveTemplateReferences(value, stepIds, stepsByKey);
@@ -721,7 +721,7 @@ function resolveConfigValue(
 function resolveConfig(
   config: Record<string, unknown>,
   stepIds: Map<string, string>,
-  stepsByKey: Map<string, TemplateStep>,
+  stepsByKey: Map<string, TemplateStep>
 ) {
   return resolveConfigValue(config, stepIds, stepsByKey) as Record<
     string,
@@ -820,7 +820,7 @@ export function WorkflowTemplatesPanel({
     return WORKFLOW_TEMPLATES.filter((template) =>
       `${template.title} ${template.description}`
         .toLowerCase()
-        .includes(normalizedQuery),
+        .includes(normalizedQuery)
     );
   }, [query]);
 
@@ -867,7 +867,7 @@ export function WorkflowTemplatesPanel({
         <div className="relative">
           <Search
             aria-hidden="true"
-            className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             aria-label="Search templates"

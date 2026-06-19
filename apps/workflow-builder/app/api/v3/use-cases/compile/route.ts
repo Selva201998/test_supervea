@@ -61,7 +61,10 @@ export async function POST(req: Request) {
           classification,
           validation: schemaOk
             ? validation
-            : { valid: false, errors: [...validation.errors, "schema validation failed"] },
+            : {
+                valid: false,
+                errors: [...validation.errors, "schema validation failed"],
+              },
           use_case: useCase,
         },
         { status: 422 }
@@ -83,7 +86,10 @@ export async function POST(req: Request) {
       );
     }
     return NextResponse.json(
-      { status: "ERROR", error: e instanceof Error ? e.message : "compile failed" },
+      {
+        status: "ERROR",
+        error: e instanceof Error ? e.message : "compile failed",
+      },
       { status: 500 }
     );
   }

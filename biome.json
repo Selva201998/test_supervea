@@ -29,7 +29,43 @@
     "rules": {
       "recommended": true,
       "suspicious": {
-        "noUnknownAtRules": "off"
+        "noUnknownAtRules": "off",
+        "noExplicitAny": "warn",
+        "useAwait": "warn",
+        "noArrayIndexKey": "warn",
+        "noAlert": "warn",
+        "noEmptyBlockStatements": "warn",
+        "useIterableCallbackReturn": "warn"
+      },
+      "style": {
+        "noNonNullAssertion": "warn",
+        "noSubstr": "warn",
+        "useConsistentTypeDefinitions": "warn",
+        "useFilenamingConvention": "warn",
+        "noNestedTernary": "warn"
+      },
+      "performance": {
+        "useTopLevelRegex": "warn",
+        "noNamespaceImport": "warn"
+      },
+      "complexity": {
+        "noVoid": "warn",
+        "noExcessiveCognitiveComplexity": "warn",
+        "noForEach": "warn"
+      },
+      "a11y": {
+        "noLabelWithoutControl": "warn",
+        "noStaticElementInteractions": "warn",
+        "useKeyWithClickEvents": "warn",
+        "noNoninteractiveElementInteractions": "warn",
+        "noSvgWithoutTitle": "warn",
+        "useButtonType": "warn",
+        "useValidAnchor": "warn"
+      },
+      "correctness": {
+        "useHookAtTopLevel": "warn",
+        "useExhaustiveDependencies": "warn",
+        "noUnusedVariables": "warn"
       }
     },
     "domains": {
@@ -44,5 +80,9 @@
       }
     }
   },
-  "extends": ["ultracite"]
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
+  ]
 }

@@ -3,21 +3,21 @@ import { createMap } from "svg-dotted-map";
 
 import { cn } from "@/lib/utils";
 
-type Marker = {
+interface Marker {
     lat: number;
     lng: number;
     size?: number;
-};
+}
 
 export interface DottedMapProps extends SVGProps<SVGSVGElement> {
-    width?: number;
+    dotColor?: string;
+    dotRadius?: number;
     height?: number;
     mapSamples?: number;
-    markers?: Marker[];
-    dotColor?: string;
     markerColor?: string;
-    dotRadius?: number;
+    markers?: Marker[];
     stagger?: boolean;
+    width?: number;
 }
 
 export function DottedMap({

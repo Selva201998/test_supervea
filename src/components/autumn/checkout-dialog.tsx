@@ -14,19 +14,18 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { getCheckoutContent } from "@/lib/autumn/checkout-content";
 import { cn } from "@/lib/utils";
 
-export type CheckoutDialogProps = {
+export interface CheckoutDialogProps {
+    checkoutParams?: CheckoutParams;
+    checkoutResult: CheckoutResult;
     open: boolean;
     setOpen: (open: boolean) => void;
-    checkoutResult: CheckoutResult;
-    checkoutParams?: CheckoutParams;
-};
+}
 
-const formatCurrency = ({ amount, currency }: { amount: number; currency: string }) => {
-    return new Intl.NumberFormat("en-US", {
+const formatCurrency = ({ amount, currency }: { amount: number; currency: string }) =>
+    new Intl.NumberFormat("en-US", {
         style: "currency",
         currency,
     }).format(amount);
-};
 
 export default function CheckoutDialog(params: CheckoutDialogProps) {
     const { attach } = useCustomer();
@@ -67,12 +66,10 @@ export default function CheckoutDialog(params: CheckoutDialogProps) {
                         onClick={async () => {
                             setLoading(true);
 
-                            const options = checkoutResult.options.map((option) => {
-                                return {
-                                    featureId: option.feature_id,
-                                    quantity: option.quantity,
-                                };
-                            });
+                            const options = checkoutResult.options.map((option) => ({
+                                featureId: option.feature_id,
+                                quantity: option.quantity,
+                            }));
 
                             await attach({
                                 productId: checkoutResult.product.id,
@@ -232,19 +229,17 @@ function CheckoutLines({ checkoutResult }: { checkoutResult: CheckoutResult }) {
                 <AccordionContent className="mt-2 mb-0 flex flex-col gap-2 pb-2">
                     {checkoutResult?.lines
                         .filter((line) => line.amount !== 0)
-                        .map((line) => {
-                            return (
-                                <div className="flex justify-between" key={line.description}>
-                                    <p className="text-muted-foreground">{line.description}</p>
-                                    <p className="text-muted-foreground">
-                                        {new Intl.NumberFormat("en-US", {
-                                            style: "currency",
-                                            currency: checkoutResult?.currency,
-                                        }).format(line.amount)}
-                                    </p>
-                                </div>
-                            );
-                        })}
+                        .map((line) => (
+                            <div className="flex justify-between" key={line.description}>
+                                <p className="text-muted-foreground">{line.description}</p>
+                                <p className="text-muted-foreground">
+                                    {new Intl.NumberFormat("en-US", {
+                                        style: "currency",
+                                        currency: checkoutResult?.currency,
+                                    }).format(line.amount)}
+                                </p>
+                            </div>
+                        ))}
                 </AccordionContent>
             </AccordionItem>
         </Accordion>
@@ -289,12 +284,10 @@ const PrepaidItem = ({
         try {
             const newOptions = checkoutResult.options
                 .filter((option) => option.feature_id !== item.feature_id)
-                .map((option) => {
-                    return {
-                        featureId: option.feature_id,
-                        quantity: option.quantity,
-                    };
-                });
+                .map((option) => ({
+                    featureId: option.feature_id,
+                    quantity: option.quantity,
+                }));
 
             newOptions.push({
                 featureId: item.feature_id || "",
@@ -315,7 +308,7 @@ const PrepaidItem = ({
                 return;
             }
             setCheckoutResult(data);
-        } catch (_error) {
+        } catch {
             // console.error(error);
         } finally {
             setLoading(false);
@@ -391,19 +384,17 @@ export const PriceItem = ({
 }: {
     children: React.ReactNode;
     className?: string;
-} & React.HTMLAttributes<HTMLDivElement>) => {
-    return (
-        <div
-            className={cn(
-                "flex flex-col justify-between gap-1 pb-4 sm:h-7 sm:flex-row sm:items-center sm:gap-2 sm:pb-0",
-                className
-            )}
-            {...props}
-        >
-            {children}
-        </div>
-    );
-};
+} & React.HTMLAttributes<HTMLDivElement>) => (
+    <div
+        className={cn(
+            "flex flex-col justify-between gap-1 pb-4 sm:h-7 sm:flex-row sm:items-center sm:gap-2 sm:pb-0",
+            className
+        )}
+        {...props}
+    >
+        {children}
+    </div>
+);
 
 export const PricingDialogButton = ({
     children,
@@ -417,16 +408,9 @@ export const PricingDialogButton = ({
     onClick: () => void;
     disabled?: boolean;
     className?: string;
-}) => {
-    return (
-        <Button
-            className={cn(className, "shadow-sm shadow-stone-400")}
-            disabled={disabled}
-            onClick={onClick}
-            size={size}
-        >
-            {children}
-            <ArrowRight className="!h-3" />
-        </Button>
-    );
-};
+}) => (
+    <Button className={cn(className, "shadow-sm shadow-stone-400")} disabled={disabled} onClick={onClick} size={size}>
+        {children}
+        <ArrowRight className="!h-3" />
+    </Button>
+);

@@ -6,12 +6,7 @@
  * references a template in the Template Registry.
  */
 
-export type CatalogEntry = {
-  workflow_id: string;
-  name: string;
-  version: number;
-  status: "PUBLISHED" | "DRAFT" | "ARCHIVED";
-  template_id: string;
+export interface CatalogEntry {
   /** Default trigger applied when compiling this workflow. */
   default_trigger: {
     type: "event_driven" | "scheduled" | "manual" | "webhook";
@@ -22,7 +17,12 @@ export type CatalogEntry = {
   description: string;
   /** Keywords the deterministic classifier matches against (no AI required). */
   keywords: string[];
-};
+  name: string;
+  status: "PUBLISHED" | "DRAFT" | "ARCHIVED";
+  template_id: string;
+  version: number;
+  workflow_id: string;
+}
 
 export const WORKFLOW_CATALOG: Record<string, CatalogEntry> = {
   "AC-03": {

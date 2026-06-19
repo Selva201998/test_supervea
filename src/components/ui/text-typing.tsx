@@ -4,26 +4,26 @@ import { gsap } from "gsap";
 import { createElement, type ElementType, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-type TextTypingProps = {
-    className?: string;
-    showCursor?: boolean;
-    hideCursorWhileTyping?: boolean;
-    cursorCharacter?: string | React.ReactNode;
-    cursorBlinkDuration?: number;
-    cursorClassName?: string;
-    text: string | string[];
+interface TextTypingProps {
     as?: ElementType;
-    typingSpeed?: number;
-    initialDelay?: number;
-    pauseDuration?: number;
+    className?: string;
+    cursorBlinkDuration?: number;
+    cursorCharacter?: string | React.ReactNode;
+    cursorClassName?: string;
     deletingSpeed?: number;
+    hideCursorWhileTyping?: boolean;
+    initialDelay?: number;
     loop?: boolean;
-    textColors?: string[];
-    variableSpeed?: { min: number; max: number };
     onSentenceComplete?: (sentence: string, index: number) => void;
-    startOnVisible?: boolean;
+    pauseDuration?: number;
     reverseMode?: boolean;
-};
+    showCursor?: boolean;
+    startOnVisible?: boolean;
+    text: string | string[];
+    textColors?: string[];
+    typingSpeed?: number;
+    variableSpeed?: { min: number; max: number };
+}
 
 const TextTyping = ({
     text,

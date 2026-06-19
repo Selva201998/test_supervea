@@ -16,7 +16,10 @@
 import { ALLOWED_WORKFLOWS } from "./catalog";
 import { ALLOWED_ADAPTERS, type CompiledGraph } from "./types";
 
-export type ValidationResult = { valid: boolean; errors: string[] };
+export interface ValidationResult {
+  errors: string[];
+  valid: boolean;
+}
 
 const JSONPATH_REF = /\$\.(\w+)\.output/g;
 
@@ -43,10 +46,7 @@ function collectRefs(value: unknown, out: string[]): void {
 }
 
 /** Kahn's algorithm — returns true if the graph contains a cycle. */
-function hasCycle(
-  nodeKeys: string[],
-  edges: CompiledGraph["edges"]
-): boolean {
+function hasCycle(nodeKeys: string[], edges: CompiledGraph["edges"]): boolean {
   const adjacency = new Map<string, string[]>();
   const incoming = new Map<string, number>();
   for (const k of nodeKeys) {
@@ -80,7 +80,7 @@ export function validateCompiledGraph(graph: CompiledGraph): ValidationResult {
 
   // 3a. Edge integrity
   for (const edge of graph.edges) {
-    if (!nodeKeySet.has(edge.from) || !nodeKeySet.has(edge.to)) {
+    if (!(nodeKeySet.has(edge.from) && nodeKeySet.has(edge.to))) {
       errors.push(
         `Edge links undefined structures: ${edge.from} -> ${edge.to}`
       );

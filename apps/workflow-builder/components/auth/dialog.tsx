@@ -21,9 +21,9 @@ import {
   getSingleProvider,
 } from "@/lib/auth-providers";
 
-type AuthDialogProps = {
+interface AuthDialogProps {
   children?: ReactNode;
-};
+}
 
 const VercelIcon = ({ className = "mr-2 h-3 w-3" }: { className?: string }) => (
   <svg
@@ -137,19 +137,19 @@ const getButtonText = (loading: boolean, mode: "signin" | "signup") => {
   return mode === "signup" ? "Sign Up" : "Sign In";
 };
 
-type EmailFormProps = {
-  mode: "signin" | "signup";
-  name: string;
+interface EmailFormProps {
   email: string;
-  password: string;
   error: string;
   loading: boolean;
-  onNameChange: (name: string) => void;
+  mode: "signin" | "signup";
+  name: string;
   onEmailChange: (email: string) => void;
+  onNameChange: (name: string) => void;
   onPasswordChange: (password: string) => void;
   onSubmit: (e: React.FormEvent) => void;
   onToggleMode: () => void;
-};
+  password: string;
+}
 
 const EmailForm = ({
   mode,
@@ -227,15 +227,15 @@ const EmailForm = ({
   </div>
 );
 
-type SocialButtonsProps = {
+interface SocialButtonsProps {
   enabledProviders: {
     vercel: boolean;
     github: boolean;
     google: boolean;
   };
-  onSignIn: (provider: "github" | "google" | "vercel") => void;
   loadingProvider: "github" | "google" | "vercel" | null;
-};
+  onSignIn: (provider: "github" | "google" | "vercel") => void;
+}
 
 const SocialButtons = ({
   enabledProviders,
@@ -282,25 +282,25 @@ const SocialButtons = ({
   </div>
 );
 
-type UseAuthHandlers = {
+interface UseAuthHandlers {
+  handleEmailAuth: (e: React.FormEvent) => Promise<void>;
   handleSocialSignIn: (
     provider: "github" | "google" | "vercel"
   ) => Promise<void>;
-  handleEmailAuth: (e: React.FormEvent) => Promise<void>;
   toggleMode: () => void;
-};
+}
 
-type AuthHandlersOptions = {
-  mode: "signin" | "signup";
-  setMode: (newMode: "signin" | "signup") => void;
+interface AuthHandlersOptions {
   email: string;
-  password: string;
+  mode: "signin" | "signup";
   name: string;
+  password: string;
   setError: (error: string) => void;
   setLoading: (loading: boolean) => void;
   setLoadingProvider: (provider: "github" | "google" | "vercel" | null) => void;
+  setMode: (newMode: "signin" | "signup") => void;
   setOpen: (open: boolean) => void;
-};
+}
 
 const useAuthHandlers = (options: AuthHandlersOptions): UseAuthHandlers => {
   const {
@@ -395,11 +395,11 @@ const useAuthHandlers = (options: AuthHandlersOptions): UseAuthHandlers => {
   };
 };
 
-type SingleProviderButtonProps = {
-  provider: Provider;
+interface SingleProviderButtonProps {
   loadingProvider: "github" | "google" | "vercel" | null;
   onSignIn: (provider: "github" | "google" | "vercel") => Promise<void>;
-};
+  provider: Provider;
+}
 
 // Module-level flag to persist sign-in loading state across component remounts
 // This prevents the flash of normal state when OAuth triggers session refresh
@@ -441,22 +441,22 @@ const SingleProviderButton = ({
   );
 };
 
-type EmailOnlyDialogProps = {
+interface EmailOnlyDialogProps {
   children: ReactNode;
-  open: boolean;
-  mode: "signin" | "signup";
-  name: string;
   email: string;
-  password: string;
   error: string;
   loading: boolean;
-  onOpenChange: (open: boolean) => void;
-  onNameChange: (name: string) => void;
+  mode: "signin" | "signup";
+  name: string;
   onEmailChange: (email: string) => void;
+  onNameChange: (name: string) => void;
+  onOpenChange: (open: boolean) => void;
   onPasswordChange: (password: string) => void;
   onSubmit: (e: React.FormEvent) => void;
   onToggleMode: () => void;
-};
+  open: boolean;
+  password: string;
+}
 
 const EmailOnlyDialog = ({
   children,

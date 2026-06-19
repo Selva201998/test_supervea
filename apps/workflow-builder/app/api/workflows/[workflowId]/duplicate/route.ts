@@ -7,8 +7,7 @@ import { workflows } from "@/lib/db/schema";
 import { generateId } from "@/lib/utils/id";
 
 // Node type for type-safe node manipulation
-type WorkflowNodeLike = {
-  id: string;
+interface WorkflowNodeLike {
   data?: {
     config?: {
       integrationId?: string;
@@ -17,8 +16,9 @@ type WorkflowNodeLike = {
     status?: string;
     [key: string]: unknown;
   };
+  id: string;
   [key: string]: unknown;
-};
+}
 
 // Helper to strip integration IDs from nodes when duplicating
 function stripIntegrationIds(nodes: WorkflowNodeLike[]): WorkflowNodeLike[] {
@@ -39,12 +39,12 @@ function stripIntegrationIds(nodes: WorkflowNodeLike[]): WorkflowNodeLike[] {
 }
 
 // Edge type for type-safe edge manipulation
-type WorkflowEdgeLike = {
+interface WorkflowEdgeLike {
   id: string;
   source: string;
   target: string;
   [key: string]: unknown;
-};
+}
 
 // Helper to update edge references to new node IDs
 function updateEdgeReferences(

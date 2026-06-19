@@ -5,30 +5,28 @@ import Team from "@/components/landing/about/blocks/team";
 import Values from "@/components/landing/about/blocks/values";
 import VisionMission from "@/components/landing/about/blocks/vision-mission";
 
-const AboutPage = () => {
-    return (
-        <main>
-            <Container animation="fadeUp" delay={0.8}>
-                <Hero />
-            </Container>
+const AboutPage = () => (
+    <main>
+        <Container animation="fadeUp" delay={0.8}>
+            <Hero />
+        </Container>
 
-            <Container animation="fadeUp" delay={0.8}>
-                <VisionMission />
-            </Container>
+        <Container animation="fadeUp" delay={0.8}>
+            <VisionMission />
+        </Container>
 
-            <Container animation="fadeUp" delay={0.8}>
-                <Values />
-            </Container>
+        <Container animation="fadeUp" delay={0.8}>
+            <Values />
+        </Container>
 
-            <Container animation="fadeUp" delay={0.8}>
-                <Story />
-            </Container>
+        <Container animation="fadeUp" delay={0.8}>
+            <Story />
+        </Container>
 
-            <Container animation="fadeUp" delay={0.8}>
-                <Team />
-            </Container>
-        </main>
-    );
-};
+        <Container animation="fadeUp" delay={0.8}>
+            <Team />
+        </Container>
+    </main>
+);
 
 export default AboutPage;

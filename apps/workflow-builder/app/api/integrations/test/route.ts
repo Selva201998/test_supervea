@@ -10,15 +10,15 @@ import {
   getIntegration as getPluginFromRegistry,
 } from "@/plugins";
 
-export type TestConnectionRequest = {
-  type: IntegrationType;
+export interface TestConnectionRequest {
   config: IntegrationConfig;
-};
+  type: IntegrationType;
+}
 
-export type TestConnectionResult = {
-  status: "success" | "error";
+export interface TestConnectionResult {
   message: string;
-};
+  status: "success" | "error";
+}
 
 /**
  * POST /api/integrations/test

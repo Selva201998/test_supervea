@@ -48,7 +48,7 @@ const Home = () => {
   const setCurrentWorkflowName = useSetAtom(currentWorkflowNameAtom);
   const setHasSidebarBeenShown = useSetAtom(hasSidebarBeenShownAtom);
   const setIsTransitioningFromHomepage = useSetAtom(
-    isTransitioningFromHomepageAtom,
+    isTransitioningFromHomepageAtom
   );
   const hasCreatedWorkflowRef = useRef(false);
   const currentWorkflowName = useAtomValue(currentWorkflowNameAtom);
@@ -78,7 +78,7 @@ const Home = () => {
     const result = await authClient.signIn.anonymous();
     if (result.error) {
       throw new Error(
-        result.error.message || "Failed to start anonymous session",
+        result.error.message || "Failed to start anonymous session"
       );
     }
   }, []);

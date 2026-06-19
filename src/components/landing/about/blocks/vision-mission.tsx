@@ -4,9 +4,7 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-const VisionMission = () => {
-    return <ToggleVisionMission />;
-};
+const VisionMission = () => <ToggleVisionMission />;
 
 const ToggleVisionMission = () => {
     const [selected, setSelected] = useState("0");
@@ -66,8 +64,7 @@ const ToggleVisionMission = () => {
                     ) : (
                         <p className="text-muted-foreground">
                             To redefine how people and organisations operate through AI Workflow Intelligence that
-                            transforms fragmented tasks, workflows, and systems into coordinated, intelligent
-                            execution.
+                            transforms fragmented tasks, workflows, and systems into coordinated, intelligent execution.
                         </p>
                     )}
                 </div>

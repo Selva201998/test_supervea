@@ -42,25 +42,25 @@ const Team = () => {
                     </p>
 
                     <p className="mb-4 text-muted-foreground">
-                        Our collective experience spans cloud infrastructure, AI systems, enterprise software,
-                        workflow automation, product design, and operational systems engineering. Team members have
-                        contributed to leading organisations including Amazon Web Services, Uber, Fox Corporation,
-                        PwC, Deloitte, TCS, Cognizant, Zensar, British Telecom, and Vodafone. We combine deep
-                        technical expertise with practical operational experience to build systems that are scalable,
-                        reliable, and designed around real world workflows.
+                        Our collective experience spans cloud infrastructure, AI systems, enterprise software, workflow
+                        automation, product design, and operational systems engineering. Team members have contributed
+                        to leading organisations including Amazon Web Services, Uber, Fox Corporation, PwC, Deloitte,
+                        TCS, Cognizant, Zensar, British Telecom, and Vodafone. We combine deep technical expertise with
+                        practical operational experience to build systems that are scalable, reliable, and designed
+                        around real world workflows.
                     </p>
 
                     <p className="mb-4 text-muted-foreground">
-                        Our engineering capabilities span backend systems, cloud infrastructure, frontend
-                        engineering, workflow orchestration, distributed systems, and modern AI development across
-                        technologies including Python, JavaScript, TypeScript, Java, React, Next.js, Node.js,
-                        FastAPI, Django, .NET, Kubernetes, AWS, and GCP.
+                        Our engineering capabilities span backend systems, cloud infrastructure, frontend engineering,
+                        workflow orchestration, distributed systems, and modern AI development across technologies
+                        including Python, JavaScript, TypeScript, Java, React, Next.js, Node.js, FastAPI, Django, .NET,
+                        Kubernetes, AWS, and GCP.
                     </p>
 
                     <p className="mb-4 text-muted-foreground">
                         Our AI expertise includes natural language systems, intelligent workflow orchestration,
-                        retrieval systems, transformer based architectures, evaluation pipelines, and production
-                        grade AI deployment. We are building Supervea for a future where intelligent systems reduce
+                        retrieval systems, transformer based architectures, evaluation pipelines, and production grade
+                        AI deployment. We are building Supervea for a future where intelligent systems reduce
                         operational complexity instead of adding to it.
                     </p>
                 </div>

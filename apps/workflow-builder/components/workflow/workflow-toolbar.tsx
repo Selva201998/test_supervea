@@ -53,8 +53,8 @@ import {
   hasUnsavedChangesAtom,
   isExecutingAtom,
   isGeneratingAtom,
-  isTemplatePanelOpenAtom,
   isSavingAtom,
+  isTemplatePanelOpenAtom,
   isWorkflowOwnerAtom,
   nodesAtom,
   propertiesPanelActiveTabAtom,
@@ -75,7 +75,6 @@ import {
   getIntegrationLabels,
 } from "@/plugins";
 import { Panel } from "../ai-elements/panel";
-import { ThemeToggle } from "../theme-toggle";
 import { ConfigurationOverlay } from "../overlays/configuration-overlay";
 import { ConfirmOverlay } from "../overlays/confirm-overlay";
 import { ExportWorkflowOverlay } from "../overlays/export-workflow-overlay";
@@ -83,12 +82,13 @@ import { MakePublicOverlay } from "../overlays/make-public-overlay";
 import { useOverlay } from "../overlays/overlay-provider";
 import { ShareWorkflowOverlay } from "../overlays/share-workflow-overlay";
 import { WorkflowIssuesOverlay } from "../overlays/workflow-issues-overlay";
+import { ThemeToggle } from "../theme-toggle";
 import { WorkflowIcon } from "../ui/workflow-icon";
 import { UserMenu } from "../workflows/user-menu";
 
-type WorkflowToolbarProps = {
+interface WorkflowToolbarProps {
   workflowId?: string;
-};
+}
 
 // Helper functions to reduce complexity
 function updateNodesStatus(
@@ -97,18 +97,18 @@ function updateNodesStatus(
     id: string;
     data: { status?: "idle" | "running" | "success" | "error" };
   }) => void,
-  status: "idle" | "running" | "success" | "error",
+  status: "idle" | "running" | "success" | "error"
 ) {
   for (const node of nodes) {
     updateNodeData({ id: node.id, data: { status } });
   }
 }
 
-type MissingIntegrationInfo = {
-  integrationType: IntegrationType;
+interface MissingIntegrationInfo {
   integrationLabel: string;
+  integrationType: IntegrationType;
   nodeNames: string[];
-};
+}
 
 // Built-in actions that require integrations but aren't in the plugin registry
 const BUILTIN_ACTION_INTEGRATIONS: Record<string, IntegrationType> = {
@@ -121,20 +121,20 @@ const BUILTIN_INTEGRATION_LABELS: Record<string, string> = {
 };
 
 // Type for broken template reference info
-type BrokenTemplateReferenceInfo = {
-  nodeId: string;
-  nodeLabel: string;
+interface BrokenTemplateReferenceInfo {
   brokenReferences: Array<{
     fieldKey: string;
     fieldLabel: string;
     referencedNodeId: string;
     displayText: string;
   }>;
-};
+  nodeId: string;
+  nodeLabel: string;
+}
 
 // Extract template variables from a string and check if they reference existing nodes
 function extractTemplateReferences(
-  value: unknown,
+  value: unknown
 ): Array<{ nodeId: string; displayText: string }> {
   if (typeof value !== "string") {
     return [];
@@ -152,7 +152,7 @@ function extractTemplateReferences(
 // Recursively extract all template references from a config object
 function extractAllTemplateReferences(
   config: Record<string, unknown>,
-  prefix = "",
+  prefix = ""
 ): Array<{ field: string; nodeId: string; displayText: string }> {
   const results: Array<{ field: string; nodeId: string; displayText: string }> =
     [];
@@ -173,8 +173,8 @@ function extractAllTemplateReferences(
       results.push(
         ...extractAllTemplateReferences(
           value as Record<string, unknown>,
-          fieldPath,
-        ),
+          fieldPath
+        )
       );
     }
   }
@@ -184,7 +184,7 @@ function extractAllTemplateReferences(
 
 // Get broken template references for workflow nodes
 function getBrokenTemplateReferences(
-  nodes: WorkflowNode[],
+  nodes: WorkflowNode[]
 ): BrokenTemplateReferenceInfo[] {
   const nodeIds = new Set(nodes.map((n) => n.id));
   const brokenByNode: BrokenTemplateReferenceInfo[] = [];
@@ -230,14 +230,14 @@ function getBrokenTemplateReferences(
 }
 
 // Type for missing required fields info
-type MissingRequiredFieldInfo = {
-  nodeId: string;
-  nodeLabel: string;
+interface MissingRequiredFieldInfo {
   missingFields: Array<{
     fieldKey: string;
     fieldLabel: string;
   }>;
-};
+  nodeId: string;
+  nodeLabel: string;
+}
 
 // Check if a field value is effectively empty
 function isFieldEmpty(value: unknown): boolean {
@@ -253,7 +253,7 @@ function isFieldEmpty(value: unknown): boolean {
 // Check if a conditional field should be shown based on current config
 function shouldShowField(
   field: { showWhen?: { field: string; equals: string } },
-  config: Record<string, unknown>,
+  config: Record<string, unknown>
 ): boolean {
   if (!field.showWhen) {
     return true;
@@ -263,7 +263,7 @@ function shouldShowField(
 
 // Get missing required fields for a single node
 function getNodeMissingFields(
-  node: WorkflowNode,
+  node: WorkflowNode
 ): MissingRequiredFieldInfo | null {
   if (node.data.enabled === false) {
     return null;
@@ -288,7 +288,7 @@ function getNodeMissingFields(
       (field) =>
         field.required &&
         shouldShowField(field, config || {}) &&
-        isFieldEmpty(config?.[field.key]),
+        isFieldEmpty(config?.[field.key])
     )
     .map((field) => ({
       fieldKey: field.key,
@@ -308,7 +308,7 @@ function getNodeMissingFields(
 
 // Get missing required fields for workflow nodes
 function getMissingRequiredFields(
-  nodes: WorkflowNode[],
+  nodes: WorkflowNode[]
 ): MissingRequiredFieldInfo[] {
   return nodes
     .map(getNodeMissingFields)
@@ -320,7 +320,7 @@ function getMissingRequiredFields(
 // Also handles built-in actions that aren't in the plugin registry
 function getMissingIntegrations(
   nodes: WorkflowNode[],
-  userIntegrations: Array<{ id: string; type: IntegrationType }>,
+  userIntegrations: Array<{ id: string; type: IntegrationType }>
 ): MissingIntegrationInfo[] {
   const userIntegrationTypes = new Set(userIntegrations.map((i) => i.type));
   const userIntegrationIds = new Set(userIntegrations.map((i) => i.id));
@@ -384,21 +384,21 @@ function getMissingIntegrations(
         BUILTIN_INTEGRATION_LABELS[integrationType] ||
         integrationType,
       nodeNames,
-    }),
+    })
   );
 }
 
-type ExecuteTestWorkflowParams = {
-  workflowId: string;
+interface ExecuteTestWorkflowParams {
   nodes: WorkflowNode[];
+  pollingIntervalRef: React.MutableRefObject<NodeJS.Timeout | null>;
+  setIsExecuting: (value: boolean) => void;
+  setSelectedExecutionId: (value: string | null) => void;
   updateNodeData: (update: {
     id: string;
     data: { status?: "idle" | "running" | "success" | "error" };
   }) => void;
-  pollingIntervalRef: React.MutableRefObject<NodeJS.Timeout | null>;
-  setIsExecuting: (value: boolean) => void;
-  setSelectedExecutionId: (value: string | null) => void;
-};
+  workflowId: string;
+}
 
 async function executeTestWorkflow({
   workflowId,
@@ -441,7 +441,7 @@ async function executeTestWorkflow({
     const pollInterval = setInterval(async () => {
       try {
         const statusData = await api.workflow.getExecutionStatus(
-          result.executionId,
+          result.executionId
         );
 
         // Update node statuses based on the execution logs
@@ -479,7 +479,7 @@ async function executeTestWorkflow({
   } catch (error) {
     console.error("Failed to execute workflow:", error);
     toast.error(
-      error instanceof Error ? error.message : "Failed to execute workflow",
+      error instanceof Error ? error.message : "Failed to execute workflow"
     );
     updateNodesStatus(nodes, updateNodeData, "error");
     setIsExecuting(false);
@@ -487,25 +487,25 @@ async function executeTestWorkflow({
 }
 
 // Hook for workflow handlers
-type WorkflowHandlerParams = {
+interface WorkflowHandlerParams {
   currentWorkflowId: string | null;
-  nodes: WorkflowNode[];
   edges: WorkflowEdge[];
+  isExecuting: boolean;
+  nodes: WorkflowNode[];
+  setActiveTab: (value: string) => void;
+  setEdges: (edges: WorkflowEdge[]) => void;
+  setHasUnsavedChanges: (value: boolean) => void;
+  setIsExecuting: (value: boolean) => void;
+  setIsSaving: (value: boolean) => void;
+  setNodes: (nodes: WorkflowNode[]) => void;
+  setSelectedExecutionId: (id: string | null) => void;
+  setSelectedNodeId: (id: string | null) => void;
   updateNodeData: (update: {
     id: string;
     data: { status?: "idle" | "running" | "success" | "error" };
   }) => void;
-  isExecuting: boolean;
-  setIsExecuting: (value: boolean) => void;
-  setIsSaving: (value: boolean) => void;
-  setHasUnsavedChanges: (value: boolean) => void;
-  setActiveTab: (value: string) => void;
-  setNodes: (nodes: WorkflowNode[]) => void;
-  setEdges: (edges: WorkflowEdge[]) => void;
-  setSelectedNodeId: (id: string | null) => void;
-  setSelectedExecutionId: (id: string | null) => void;
   userIntegrations: Array<{ id: string; type: IntegrationType }>;
-};
+}
 
 function useWorkflowHandlers({
   currentWorkflowId,
@@ -533,7 +533,7 @@ function useWorkflowHandlers({
         clearInterval(pollingIntervalRef.current);
       }
     },
-    [],
+    []
   );
 
   const handleSave = async () => {
@@ -643,16 +643,16 @@ function useWorkflowState() {
   const updateNodeData = useSetAtom(updateNodeDataAtom);
   const [currentWorkflowId] = useAtom(currentWorkflowIdAtom);
   const [workflowName, setCurrentWorkflowName] = useAtom(
-    currentWorkflowNameAtom,
+    currentWorkflowNameAtom
   );
   const [workflowVisibility, setWorkflowVisibility] = useAtom(
-    currentWorkflowVisibilityAtom,
+    currentWorkflowVisibilityAtom
   );
   const isOwner = useAtomValue(isWorkflowOwnerAtom);
   const router = useRouter();
   const [isSaving, setIsSaving] = useAtom(isSavingAtom);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useAtom(
-    hasUnsavedChangesAtom,
+    hasUnsavedChangesAtom
   );
   const undo = useSetAtom(undoAtom);
   const redo = useSetAtom(redoAtom);
@@ -808,7 +808,9 @@ function useWorkflowActions(state: ReturnType<typeof useWorkflowState>) {
       confirmVariant: "destructive" as const,
       destructive: true,
       onConfirm: async () => {
-        if (!currentWorkflowId) return;
+        if (!currentWorkflowId) {
+          return;
+        }
         try {
           await api.workflow.delete(currentWorkflowId);
           toast.success("Workflow deleted successfully");
@@ -866,7 +868,7 @@ function useWorkflowActions(state: ReturnType<typeof useWorkflowState>) {
       toast.success("Workflow downloaded successfully!");
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to download workflow",
+        error instanceof Error ? error.message : "Failed to download workflow"
       );
     } finally {
       setIsDownloading(false);
@@ -1285,7 +1287,7 @@ function ShareButton({
     openOverlay(
       ShareWorkflowOverlay,
       { workflowName: state.workflowName },
-      { size: "wide" },
+      { size: "wide" }
     );
   };
 
@@ -1500,7 +1502,7 @@ export const WorkflowToolbar = ({ workflowId }: WorkflowToolbarProps) => {
   const state = useWorkflowState();
   const actions = useWorkflowActions(state);
   const [isTemplatePanelOpen, setIsTemplatePanelOpen] = useAtom(
-    isTemplatePanelOpenAtom,
+    isTemplatePanelOpenAtom
   );
 
   return (
@@ -1524,9 +1526,9 @@ export const WorkflowToolbar = ({ workflowId }: WorkflowToolbarProps) => {
           <Button
             aria-pressed={isTemplatePanelOpen}
             className={cn(
-              "hidden h-9 border px-3 hover:bg-black/5 dark:hover:bg-white/5 sm:inline-flex",
+              "hidden h-9 border px-3 hover:bg-black/5 sm:inline-flex dark:hover:bg-white/5",
               isTemplatePanelOpen &&
-                "border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-50 dark:border-blue-500/50 dark:bg-blue-500/10 dark:text-blue-300",
+                "border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-50 dark:border-blue-500/50 dark:bg-blue-500/10 dark:text-blue-300"
             )}
             onClick={() => setIsTemplatePanelOpen((open) => !open)}
             size="sm"

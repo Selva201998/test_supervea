@@ -7,10 +7,10 @@ import {
   getIntegration as getPluginFromRegistry,
 } from "@/plugins";
 
-export type TestConnectionResult = {
-  status: "success" | "error";
+export interface TestConnectionResult {
   message: string;
-};
+  status: "success" | "error";
+}
 
 export async function POST(
   request: Request,

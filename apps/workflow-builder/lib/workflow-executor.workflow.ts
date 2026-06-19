@@ -36,26 +36,25 @@ const SYSTEM_ACTIONS: Record<string, StepImporter> = {
   },
 };
 
-type ExecutionResult = {
-  success: boolean;
+interface ExecutionResult {
   data?: unknown;
   error?: string;
-};
+  success: boolean;
+}
 
 type NodeOutputs = Record<string, { label: string; data: unknown }>;
 
-export type WorkflowExecutionInput = {
-  nodes: WorkflowNode[];
+export interface WorkflowExecutionInput {
   edges: WorkflowEdge[];
-  triggerInput?: Record<string, unknown>;
   executionId?: string;
+  nodes: WorkflowNode[];
+  triggerInput?: Record<string, unknown>;
   workflowId?: string; // Used by steps to fetch credentials
-};
+}
 
 /**
  * Helper to replace template variables in conditions
  */
-// biome-ignore lint/nursery/useMaxParams: Helper function needs all parameters for template replacement
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Template variable replacement requires nested logic for standardized outputs
 function replaceTemplateVariable(
   match: string,
@@ -121,10 +120,10 @@ function replaceTemplateVariable(
   return varName;
 }
 
-type ConditionEvalResult = {
-  result: boolean;
+interface ConditionEvalResult {
   resolvedValues: Record<string, unknown>;
-};
+  result: boolean;
+}
 
 /**
  * Evaluate condition expression with template variable replacement

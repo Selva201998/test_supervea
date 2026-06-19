@@ -12,25 +12,25 @@ import {
   logWorkflowCompleteDb,
 } from "../workflow-logging";
 
-export type StepContext = {
+export interface StepContext {
   executionId?: string;
   nodeId: string;
   nodeName: string;
   nodeType: string;
-};
+}
 
 /**
  * Base input type that all steps should extend
  * Adds optional _context for logging
  */
-export type StepInput = {
+export interface StepInput {
   _context?: StepContext;
-};
+}
 
-type LogInfo = {
+interface LogInfo {
   logId: string;
   startTime: number;
-};
+}
 
 /**
  * Log the start of a step execution
@@ -148,9 +148,9 @@ export type StepContextWithWorkflow = StepContext & {
 /**
  * Extended input type for steps that may handle workflow completion
  */
-export type StepInputWithWorkflow = {
+export interface StepInputWithWorkflow {
   _context?: StepContextWithWorkflow;
-};
+}
 
 /**
  * Wrap step logic with logging

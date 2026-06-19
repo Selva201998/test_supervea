@@ -5,16 +5,16 @@ import { cn } from "@/lib/utils";
 
 const MAGIC_NUMBER = 1000;
 
-export type TextLoopProps = {
+export interface TextLoopProps {
     children: React.ReactNode[];
     className?: string;
     interval?: number;
-    transition?: Transition;
-    variants?: Variants;
-    onIndexChange?: (index: number) => void;
-    trigger?: boolean;
     mode?: AnimatePresenceProps["mode"];
-};
+    onIndexChange?: (index: number) => void;
+    transition?: Transition;
+    trigger?: boolean;
+    variants?: Variants;
+}
 
 export function TextLoop({
     children,

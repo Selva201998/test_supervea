@@ -106,7 +106,7 @@ export function WorkflowCanvas() {
   const rightPanelWidth = useAtomValue(rightPanelWidthAtom);
   const isPanelAnimating = useAtomValue(isPanelAnimatingAtom);
   const [isTransitioningFromHomepage, setIsTransitioningFromHomepage] = useAtom(
-    isTransitioningFromHomepageAtom,
+    isTransitioningFromHomepageAtom
   );
   const onNodesChange = useSetAtom(onNodesChangeAtom);
   const onEdgesChange = useSetAtom(onEdgesChangeAtom);
@@ -179,7 +179,7 @@ export function WorkflowCanvas() {
         clearTimeout(timeout);
       }
     },
-    [],
+    []
   );
 
   // Keep workflows visible inside the real workspace (after left rail/right panel).
@@ -219,7 +219,7 @@ export function WorkflowCanvas() {
           ...RESPONSIVE_FIT_VIEW_OPTIONS,
           duration: delay === 0 ? 0 : 220,
         });
-      }, delay),
+      }, delay)
     );
 
     const clearTransitionTimeout = setTimeout(
@@ -228,7 +228,7 @@ export function WorkflowCanvas() {
           setIsTransitioningFromHomepage(false);
         }
       },
-      isPanelAnimating ? 430 : 0,
+      isPanelAnimating ? 430 : 0
     );
 
     return () => {
@@ -268,7 +268,7 @@ export function WorkflowCanvas() {
       action: ActionNode,
       add: AddNode,
     }),
-    [],
+    []
   );
 
   const nodeHasHandle = useCallback(
@@ -289,7 +289,7 @@ export function WorkflowCanvas() {
 
       return true;
     },
-    [nodes],
+    [nodes]
   );
 
   const isValidConnection = useCallback(
@@ -309,7 +309,7 @@ export function WorkflowCanvas() {
       // targetHandle should be defined if connecting to a specific handle
       return true;
     },
-    [],
+    []
   );
 
   const onConnect: OnConnect = useCallback(
@@ -324,14 +324,14 @@ export function WorkflowCanvas() {
       // Trigger immediate autosave when nodes are connected
       triggerAutosave({ immediate: true });
     },
-    [edges, setEdges, setHasUnsavedChanges, triggerAutosave],
+    [edges, setEdges, setHasUnsavedChanges, triggerAutosave]
   );
 
   const onNodeClick: NodeMouseHandler = useCallback(
     (_event, node) => {
       setSelectedNode(node.id);
     },
-    [setSelectedNode],
+    [setSelectedNode]
   );
 
   const onConnectStart = useCallback(
@@ -339,7 +339,7 @@ export function WorkflowCanvas() {
       connectingNodeId.current = params.nodeId;
       connectingHandleType.current = params.handleType;
     },
-    [],
+    []
   );
 
   const getClientPosition = useCallback((event: MouseEvent | TouchEvent) => {
@@ -369,7 +369,7 @@ export function WorkflowCanvas() {
 
       return { adjustedX, adjustedY };
     },
-    [],
+    []
   );
 
   const handleConnectionToExistingNode = useCallback(
@@ -395,7 +395,7 @@ export function WorkflowCanvas() {
         });
       }
     },
-    [nodeHasHandle, onConnect],
+    [nodeHasHandle, onConnect]
   );
 
   const handleConnectionToNewNode = useCallback(
@@ -408,7 +408,7 @@ export function WorkflowCanvas() {
       const { adjustedX, adjustedY } = calculateMenuPosition(
         event,
         clientX,
-        clientY,
+        clientY
       );
 
       // Get the action template
@@ -453,7 +453,7 @@ export function WorkflowCanvas() {
           currentNodes.map((n) => ({
             ...n,
             selected: n.id === newNode.id,
-          })),
+          }))
         );
       }, 50);
 
@@ -488,7 +488,7 @@ export function WorkflowCanvas() {
       setActiveTab,
       setHasUnsavedChanges,
       triggerAutosave,
-    ],
+    ]
   );
 
   const onConnectEnd = useCallback(
@@ -534,7 +534,7 @@ export function WorkflowCanvas() {
       getClientPosition,
       handleConnectionToExistingNode,
       handleConnectionToNewNode,
-    ],
+    ]
   );
 
   const onPaneClick = useCallback(() => {
@@ -560,7 +560,7 @@ export function WorkflowCanvas() {
         setSelectedNode(selectedNodes[0].id);
       }
     },
-    [setSelectedNode],
+    [setSelectedNode]
   );
 
   // Allow dropping node templates dragged from the NodeSidebar.
@@ -598,7 +598,7 @@ export function WorkflowCanvas() {
       // Blank action (no actionType, e.g. Delay) gets an empty label so the
       // action picker shows; configured nodes keep their label.
       const hasConfig = Boolean(
-        payload.config.actionType || payload.config.triggerType,
+        payload.config.actionType || payload.config.triggerType
       );
       const newNode: WorkflowNode = {
         id: nanoid(),
@@ -627,7 +627,7 @@ export function WorkflowCanvas() {
       setActiveTab,
       setHasUnsavedChanges,
       triggerAutosave,
-    ],
+    ]
   );
 
   return (
@@ -678,10 +678,10 @@ export function WorkflowCanvas() {
           nodesDraggable={!isGenerating}
           nodeTypes={nodeTypes}
           onConnect={isGenerating ? undefined : onConnect}
-          onDragOver={isGenerating ? undefined : onDragOver}
-          onDrop={isGenerating ? undefined : onDrop}
           onConnectEnd={isGenerating ? undefined : onConnectEnd}
           onConnectStart={isGenerating ? undefined : onConnectStart}
+          onDragOver={isGenerating ? undefined : onDragOver}
+          onDrop={isGenerating ? undefined : onDrop}
           onEdgeContextMenu={isGenerating ? undefined : onEdgeContextMenu}
           onEdgesChange={isGenerating ? undefined : onEdgesChange}
           onNodeClick={isGenerating ? undefined : onNodeClick}

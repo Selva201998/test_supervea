@@ -10,14 +10,14 @@ import { cn } from "@/lib/utils";
 const ANIMATION_DELAY_MS = 100;
 const ANIMATION_DURATION_MS = 300;
 
-type BannerProps = {
-    message: string;
+interface BannerProps {
+    className?: string;
     ctaText?: string;
     ctaUrl?: string;
-    className?: string;
-    dismissible?: boolean;
     defaultVisible?: boolean;
-};
+    dismissible?: boolean;
+    message: string;
+}
 
 const Banner = ({ message, ctaText, ctaUrl, className, dismissible = true, defaultVisible = true }: BannerProps) => {
     const [isVisible, setIsVisible] = useState(defaultVisible);

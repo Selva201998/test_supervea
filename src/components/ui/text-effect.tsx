@@ -10,27 +10,27 @@ export type PerType = "word" | "char" | "line";
 
 const BASE_DURATION = 0.3;
 
-export type TextEffectProps = {
-    children: string;
-    per?: PerType;
+export interface TextEffectProps {
     as?: keyof React.JSX.IntrinsicElements;
+    children: string;
+    className?: string;
+    containerTransition?: Transition;
+    delay?: number;
+    onAnimationCompleteAction?: () => void;
+    onAnimationStartAction?: () => void;
+    per?: PerType;
+    preset?: PresetType;
+    segmentTransition?: Transition;
+    segmentWrapperClassName?: string;
+    speedReveal?: number;
+    speedSegment?: number;
+    style?: React.CSSProperties;
+    trigger?: boolean;
     variants?: {
         container?: Variants;
         item?: Variants;
     };
-    className?: string;
-    preset?: PresetType;
-    delay?: number;
-    speedReveal?: number;
-    speedSegment?: number;
-    trigger?: boolean;
-    onAnimationCompleteAction?: () => void;
-    onAnimationStartAction?: () => void;
-    segmentWrapperClassName?: string;
-    containerTransition?: Transition;
-    segmentTransition?: Transition;
-    style?: React.CSSProperties;
-};
+}
 
 const defaultStaggerTimes: Record<PerType, number> = {
     char: 0.03,
@@ -262,7 +262,7 @@ export function TextEffect({
                     style={style}
                     variants={computedVariants.container}
                 >
-                    {per !== "line" ? <span className="sr-only">{children}</span> : null}
+                    {per === "line" ? null : <span className="sr-only">{children}</span>}
                     {segments.map((segment, index) => (
                         <AnimationComponent
                             key={`${per}-${index}-${segment}`}

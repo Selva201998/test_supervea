@@ -7,19 +7,19 @@ import {
 } from "@/lib/db/integrations";
 import type { IntegrationConfig } from "@/lib/types/integration";
 
-export type GetIntegrationResponse = {
+export interface GetIntegrationResponse {
+  config: IntegrationConfig;
+  createdAt: string;
   id: string;
   name: string;
   type: string;
-  config: IntegrationConfig;
-  createdAt: string;
   updatedAt: string;
-};
+}
 
-export type UpdateIntegrationRequest = {
-  name?: string;
+export interface UpdateIntegrationRequest {
   config?: IntegrationConfig;
-};
+  name?: string;
+}
 
 /**
  * GET /api/integrations/[integrationId]

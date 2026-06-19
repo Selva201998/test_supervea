@@ -81,12 +81,12 @@ function isValidIdentifier(str: string): boolean {
   return VALID_IDENTIFIER_REGEX.test(str);
 }
 
-type PluginConfig = {
-  integrationName: string;
-  integrationDescription: string;
-  actionName: string;
+interface PluginConfig {
   actionDescription: string;
-};
+  actionName: string;
+  integrationDescription: string;
+  integrationName: string;
+}
 
 /**
  * Replace all placeholders in content

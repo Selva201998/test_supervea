@@ -1,118 +1,295 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<title>Supervea — Work Summary</title>
-<style>
-  @page { size: A4; margin: 18mm 16mm; }
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         color: #1a1a1a; line-height: 1.5; font-size: 12px; margin: 0; }
-  h1 { font-size: 26px; margin: 0 0 2px; letter-spacing: -0.5px; }
-  h2 { font-size: 16px; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #16a34a; color: #14532d; }
-  h3 { font-size: 13px; margin: 14px 0 4px; color: #166534; }
-  .sub { color: #666; font-size: 12px; margin: 0 0 4px; }
-  .badge { display:inline-block; background:#dcfce7; color:#15803d; font-weight:600;
-           font-size:10px; padding:2px 8px; border-radius:99px; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 11px; }
-  th, td { text-align: left; padding: 6px 8px; border: 1px solid #e5e7eb; vertical-align: top; }
-  th { background: #f0fdf4; color: #14532d; }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 10.5px; }
-  ul { margin: 4px 0 8px; padding-left: 18px; }
-  li { margin: 2px 0; }
-  .ok { color: #15803d; font-weight: 600; }
-  .warn { color: #b45309; font-weight: 600; }
-  .note { background:#f9fafb; border-left:3px solid #16a34a; padding:8px 12px; margin:10px 0; font-size:11px; }
-  .foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #e5e7eb; color:#888; font-size:10px; }
-</style>
-</head>
-<body>
-  <h1>Supervea — Workflow Builder: Work Summary</h1>
-  <p class="sub">Intent-to-Execution Workflow Platform · Implementation status &amp; deliverables</p>
-  <p><span class="badge">PROTOTYPE + LAYER&nbsp;1 BACKEND · RUNNING</span></p>
+    <head>
+        <meta charset="utf-8">
+        <title>Supervea — Work Summary</title>
+        <style>
+        @page {
+            size: A4;
+            margin: 18mm 16mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+        h1 {
+            margin: 0 0 2px;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+        }
+        h2 {
+            padding-bottom: 4px;
+            margin: 22px 0 8px;
+            font-size: 16px;
+            color: #14532d;
+            border-bottom: 2px solid #16a34a;
+        }
+        h3 {
+            margin: 14px 0 4px;
+            font-size: 13px;
+            color: #166534;
+        }
+        .sub {
+            margin: 0 0 4px;
+            font-size: 12px;
+            color: #666;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #15803d;
+            background: #dcfce7;
+            border-radius: 99px;
+        }
+        table {
+            width: 100%;
+            margin: 8px 0;
+            font-size: 11px;
+            border-collapse: collapse;
+        }
+        th,
+        td {
+            padding: 6px 8px;
+            vertical-align: top;
+            text-align: left;
+            border: 1px solid #e5e7eb;
+        }
+        th {
+            color: #14532d;
+            background: #f0fdf4;
+        }
+        code {
+            padding: 1px 5px;
+            font-size: 10.5px;
+            background: #f3f4f6;
+            border-radius: 4px;
+        }
+        ul {
+            padding-left: 18px;
+            margin: 4px 0 8px;
+        }
+        li {
+            margin: 2px 0;
+        }
+        .ok {
+            font-weight: 600;
+            color: #15803d;
+        }
+        .warn {
+            font-weight: 600;
+            color: #b45309;
+        }
+        .note {
+            padding: 8px 12px;
+            margin: 10px 0;
+            font-size: 11px;
+            background: #f9fafb;
+            border-left: 3px solid #16a34a;
+        }
+        .foot {
+            padding-top: 8px;
+            margin-top: 22px;
+            font-size: 10px;
+            color: #888;
+            border-top: 1px solid #e5e7eb;
+        }
+        </style>
+    </head>
+    <body>
+        <h1>Supervea — Workflow Builder: Work Summary</h1>
+        <p class="sub">Intent-to-Execution Workflow Platform · Implementation status &amp; deliverables</p>
+        <p><span class="badge">PROTOTYPE + LAYER&nbsp;1 BACKEND · RUNNING</span></p>
 
-  <h2>1. Executive Overview</h2>
-  <p>Supervea lets users describe an operational outcome in plain language and turns it into a
-  runnable workflow. Two things were delivered in parallel:</p>
-  <table>
-    <tr><th>Track</th><th>What it is</th><th>Status</th></tr>
-    <tr><td><b>Product demo</b> (the "WOW")</td><td>Plain language → workflow appears → run. Visual builder + Instant/Policy pages.</td><td class="ok">Working</td></tr>
-    <tr><td><b>L1 governed backend</b> (the blueprint)</td><td>AI classifies intent only; a deterministic engine builds &amp; validates the workflow from an approved catalog.</td><td class="ok">Working (Layer 1)</td></tr>
-  </table>
+        <h2>1. Executive Overview</h2>
+        <p>
+            Supervea lets users describe an operational outcome in plain language and turns it into a runnable workflow.
+            Two things were delivered in parallel:
+        </p>
+        <table>
+            <tr>
+                <th>Track</th>
+                <th>What it is</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td><b>Product demo</b> (the "WOW")</td>
+                <td>Plain language → workflow appears → run. Visual builder + Instant/Policy pages.</td>
+                <td class="ok">Working</td>
+            </tr>
+            <tr>
+                <td><b>L1 governed backend</b> (the blueprint)</td>
+                <td>
+                    AI classifies intent only; a deterministic engine builds &amp; validates the workflow from an
+                    approved catalog.
+                </td>
+                <td class="ok">Working (Layer 1)</td>
+            </tr>
+        </table>
 
-  <h2>2. What Was Built</h2>
+        <h2>2. What Was Built</h2>
 
-  <h3>2.1 Visual Workflow Builder (apps/workflow-builder · port 3001)</h3>
-  <ul>
-    <li>Integrated a production-grade visual builder (React Flow canvas, code-gen, run history) as a dedicated app.</li>
-    <li>Backed by Neon Postgres + authentication; persists real workflows and executions.</li>
-    <li>Drag-and-drop node palette (Triggers / Actions / Logic), Properties / Code / Runs panels.</li>
-  </ul>
+        <h3>2.1 Visual Workflow Builder (apps/workflow-builder · port 3001)</h3>
+        <ul>
+            <li>
+                Integrated a production-grade visual builder (React Flow canvas, code-gen, run history) as a dedicated
+                app.
+            </li>
+            <li>Backed by Neon Postgres + authentication; persists real workflows and executions.</li>
+            <li>Drag-and-drop node palette (Triggers / Actions / Logic), Properties / Code / Runs panels.</li>
+        </ul>
 
-  <h3>2.2 AI generation (free, no credit card)</h3>
-  <ul>
-    <li>Wired AI workflow generation to <b>OpenRouter</b> (free tier model), so "describe → workflow" works at $0.</li>
-    <li>In-workflow "AI Model" nodes run through the same provider; the Vercel-only dependency was removed.</li>
-  </ul>
+        <h3>2.2 AI generation (free, no credit card)</h3>
+        <ul>
+            <li>
+                Wired AI workflow generation to <b>OpenRouter</b> (free tier model), so "describe → workflow" works at
+                $0.
+            </li>
+            <li>In-workflow "AI Model" nodes run through the same provider; the Vercel-only dependency was removed.</li>
+        </ul>
 
-  <h3>2.3 Supervea branding &amp; theming</h3>
-  <ul>
-    <li>Full <b>Attio-style dark theme</b> + a polished <b>light theme</b>, with an always-visible light/dark toggle.</li>
-    <li>Rebranded end-to-end to Supervea: header/logo, metadata, titles; removed all Vercel chrome (Deploy / GitHub buttons, sparkles).</li>
-    <li>Renamed the AI integration label "AI Gateway" → <b>"Supervea&nbsp;AI"</b>; rounded, framed canvas layout.</li>
-  </ul>
+        <h3>2.3 Supervea branding &amp; theming</h3>
+        <ul>
+            <li>
+                Full <b>Attio-style dark theme</b> + a polished <b>light theme</b>, with an always-visible light/dark
+                toggle.
+            </li>
+            <li>
+                Rebranded end-to-end to Supervea: header/logo, metadata, titles; removed all Vercel chrome (Deploy /
+                GitHub buttons, sparkles).
+            </li>
+            <li>
+                Renamed the AI integration label "AI Gateway" → <b>"Supervea&nbsp;AI"</b>; rounded, framed canvas
+                layout.
+            </li>
+        </ul>
 
-  <h3>2.4 Main-app workflow surfaces</h3>
-  <ul>
-    <li><b>Instant Workflow</b> page — describe a task, watch a step-by-step plan stream in, then Activate.</li>
-    <li><b>Policy-Governed Workflows</b> page (new) — security/compliance framing; generates an 8-node governed flow.</li>
-    <li>Shared <code>WorkflowStudio</code> component (DRY), polished step cards, "Try Instant / Policy" CTAs on the features page.</li>
-  </ul>
+        <h3>2.4 Main-app workflow surfaces</h3>
+        <ul>
+            <li><b>Instant Workflow</b> page — describe a task, watch a step-by-step plan stream in, then Activate.</li>
+            <li>
+                <b>Policy-Governed Workflows</b>
+                page (new) — security/compliance framing; generates an 8-node governed flow.
+            </li>
+            <li>
+                Shared <code>WorkflowStudio</code> component (DRY), polished step cards, "Try Instant / Policy" CTAs on
+                the features page.
+            </li>
+        </ul>
 
-  <h3>2.5 L1 Intent-to-Execution backend <span class="badge">BLUEPRINT-ALIGNED</span></h3>
-  <p>Implements the core architecture from the technical blueprint (SB-ITE-001-V3) — the principle that
-  <b>AI never designs the workflow; it only classifies intent</b>:</p>
-  <table>
-    <tr><th>Component</th><th>Role</th></tr>
-    <tr><td>Workflow Catalog</td><td>Registry of approved workflows (AC-03 Invoice Compliance, POL-01 Policy Review, LG-01 Lead Qualification).</td></tr>
-    <tr><td>Template Registry</td><td>Versioned, deterministic graph topologies.</td></tr>
-    <tr><td>Deterministic Graph Builder</td><td>Injects parameters into templates; never invents structure.</td></tr>
-    <tr><td>Validation Engine</td><td>Blocks cycles, orphans, bad references, and ungoverned adapters.</td></tr>
-    <tr><td>Intent Classifier</td><td>The only AI step — maps text → workflow id + parameters.</td></tr>
-    <tr><td>Execution Engine</td><td>Topological run + structured rule evaluation + governed adapters.</td></tr>
-    <tr><td>API</td><td><code>POST /api/v3/use-cases/compile</code> · <code>POST /api/v3/use-cases/execute</code></td></tr>
-  </table>
+        <h3>2.5 L1 Intent-to-Execution backend <span class="badge">BLUEPRINT-ALIGNED</span></h3>
+        <p>
+            Implements the core architecture from the technical blueprint (SB-ITE-001-V3) — the principle that
+            <b>AI never designs the workflow; it only classifies intent</b>:
+        </p>
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Role</th>
+            </tr>
+            <tr>
+                <td>Workflow Catalog</td>
+                <td>
+                    Registry of approved workflows (AC-03 Invoice Compliance, POL-01 Policy Review, LG-01 Lead
+                    Qualification).
+                </td>
+            </tr>
+            <tr>
+                <td>Template Registry</td>
+                <td>Versioned, deterministic graph topologies.</td>
+            </tr>
+            <tr>
+                <td>Deterministic Graph Builder</td>
+                <td>Injects parameters into templates; never invents structure.</td>
+            </tr>
+            <tr>
+                <td>Validation Engine</td>
+                <td>Blocks cycles, orphans, bad references, and ungoverned adapters.</td>
+            </tr>
+            <tr>
+                <td>Intent Classifier</td>
+                <td>The only AI step — maps text → workflow id + parameters.</td>
+            </tr>
+            <tr>
+                <td>Execution Engine</td>
+                <td>Topological run + structured rule evaluation + governed adapters.</td>
+            </tr>
+            <tr>
+                <td>API</td>
+                <td><code>POST /api/v3/use-cases/compile</code> · <code>POST /api/v3/use-cases/execute</code></td>
+            </tr>
+        </table>
 
-  <h3>2.6 AI Abstraction Layer</h3>
-  <ul>
-    <li>A single <code>getModel()</code> module routes every AI call to one provider, chosen by one env var.</li>
-    <li>Supports <b>OpenRouter · Vercel Gateway · OpenAI · Anthropic · Gemini</b> (OpenRouter live; others one install away).</li>
-  </ul>
+        <h3>2.6 AI Abstraction Layer</h3>
+        <ul>
+            <li>
+                A single <code>getModel()</code> module routes every AI call to one provider, chosen by one env var.
+            </li>
+            <li>
+                Supports <b>OpenRouter · Vercel Gateway · OpenAI · Anthropic · Gemini</b> (OpenRouter live; others one
+                install away).
+            </li>
+        </ul>
 
-  <h2>3. Verification (all passing)</h2>
-  <table>
-    <tr><th>Check</th><th>Result</th></tr>
-    <tr><td>L1 compile (intent → validated deterministic graph)</td><td class="ok">HTTP 201</td></tr>
-    <tr><td>L1 execute (run with audit trail)</td><td class="ok">HTTP 200</td></tr>
-    <tr><td>Governance blocks an invalid graph (cycle + bad adapter)</td><td class="ok">HTTP 422 (blocked)</td></tr>
-    <tr><td>Frontend pages (landing, features, Instant, Policy, builder)</td><td class="ok">HTTP 200</td></tr>
-    <tr><td>TypeScript type-check</td><td class="ok">Clean (exit 0)</td></tr>
-  </table>
+        <h2>3. Verification (all passing)</h2>
+        <table>
+            <tr>
+                <th>Check</th>
+                <th>Result</th>
+            </tr>
+            <tr>
+                <td>L1 compile (intent → validated deterministic graph)</td>
+                <td class="ok">HTTP 201</td>
+            </tr>
+            <tr>
+                <td>L1 execute (run with audit trail)</td>
+                <td class="ok">HTTP 200</td>
+            </tr>
+            <tr>
+                <td>Governance blocks an invalid graph (cycle + bad adapter)</td>
+                <td class="ok">HTTP 422 (blocked)</td>
+            </tr>
+            <tr>
+                <td>Frontend pages (landing, features, Instant, Policy, builder)</td>
+                <td class="ok">HTTP 200</td>
+            </tr>
+            <tr>
+                <td>TypeScript type-check</td>
+                <td class="ok">Clean (exit 0)</td>
+            </tr>
+        </table>
 
-  <h2>4. Honest Scope — Built vs. Designed</h2>
-  <p><span class="ok">Built &amp; running:</span> the demo experience + Layer&nbsp;1 (deterministic compile, validate, execute), AI abstraction layer, theming/branding.</p>
-  <p><span class="warn">Designed, not yet built (next phases):</span></p>
-  <ul>
-    <li>Postgres persistence of catalog/execution records as system-of-record (currently in-memory + the builder's own store).</li>
-    <li>Real adapter integrations (Slack/Notion/SAP/etc. are governed mocks today).</li>
-    <li>RBAC/ABAC + multi-tenant isolation, Approval Engine, full audit/replay store.</li>
-    <li>Layer&nbsp;2 (capability composition) and Layer&nbsp;3 (AI recommendations).</li>
-  </ul>
+        <h2>4. Honest Scope — Built vs. Designed</h2>
+        <p>
+            <span class="ok">Built &amp; running:</span>
+            the demo experience + Layer&nbsp;1 (deterministic compile, validate, execute), AI abstraction layer,
+            theming/branding.
+        </p>
+        <p><span class="warn">Designed, not yet built (next phases):</span></p>
+        <ul>
+            <li>
+                Postgres persistence of catalog/execution records as system-of-record (currently in-memory + the
+                builder's own store).
+            </li>
+            <li>Real adapter integrations (Slack/Notion/SAP/etc. are governed mocks today).</li>
+            <li>RBAC/ABAC + multi-tenant isolation, Approval Engine, full audit/replay store.</li>
+            <li>Layer&nbsp;2 (capability composition) and Layer&nbsp;3 (AI recommendations).</li>
+        </ul>
 
-  <div class="note"><b>Bottom line:</b> Supervea has a working "intent → execution" demo plus a real, governed Layer&nbsp;1
-  engine that embodies the blueprint's core principle — AI-assisted, never AI-controlled. The remaining layers are
-  a clear, scoped roadmap rather than unknowns.</div>
+        <div class="note">
+            <b>Bottom line:</b>
+            Supervea has a working "intent → execution" demo plus a real, governed Layer&nbsp;1 engine that embodies the
+            blueprint's core principle — AI-assisted, never AI-controlled. The remaining layers are a clear, scoped
+            roadmap rather than unknowns.
+        </div>
 
-  <div class="foot">Private &amp; Confidential — Supervea. Generated implementation summary.</div>
-</body>
+        <div class="foot">Private &amp; Confidential — Supervea. Generated implementation summary.</div>
+    </body>
 </html>

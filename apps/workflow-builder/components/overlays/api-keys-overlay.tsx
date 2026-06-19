@@ -11,18 +11,18 @@ import { ConfirmOverlay } from "./confirm-overlay";
 import { Overlay } from "./overlay";
 import { useOverlay } from "./overlay-provider";
 
-type ApiKey = {
-  id: string;
-  name: string | null;
-  keyPrefix: string;
+interface ApiKey {
   createdAt: string;
-  lastUsedAt: string | null;
+  id: string;
   key?: string;
-};
+  keyPrefix: string;
+  lastUsedAt: string | null;
+  name: string | null;
+}
 
-type ApiKeysOverlayProps = {
+interface ApiKeysOverlayProps {
   overlayId: string;
-};
+}
 
 /**
  * Overlay for creating a new API key.

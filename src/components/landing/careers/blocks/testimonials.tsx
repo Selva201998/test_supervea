@@ -58,37 +58,23 @@ const testimonials = [
 import Image from "next/image";
 import Container from "@/components/common/container";
 
-const TestimonialsSection = () => {
-    return (
-        <section className="overflow-hidden border-b bg-background">
-            <div className="mx-auto max-w-6xl border-r border-l px-6 py-6 lg:px-10 lg:py-8">
-                <p className="mb-6 font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">
-                    From the team
-                </p>
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                    <Container animation="fadeUp" delay={0.4}>
-                        <TestimonialCard {...testimonials[0]} />
-                    </Container>
-                    <Container animation="fadeUp" delay={0.6}>
-                        <TestimonialCard {...testimonials[1]} />
-                    </Container>
-                </div>
+const TestimonialsSection = () => (
+    <section className="overflow-hidden border-b bg-background">
+        <div className="mx-auto max-w-6xl border-r border-l px-6 py-6 lg:px-10 lg:py-8">
+            <p className="mb-6 font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">From the team</p>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <Container animation="fadeUp" delay={0.4}>
+                    <TestimonialCard {...testimonials[0]} />
+                </Container>
+                <Container animation="fadeUp" delay={0.6}>
+                    <TestimonialCard {...testimonials[1]} />
+                </Container>
             </div>
-        </section>
-    );
-};
+        </div>
+    </section>
+);
 
-const TestimonialCard = ({
-    text,
-    image,
-    name,
-    role,
-}: {
-    text: string;
-    image: string;
-    name: string;
-    role: string;
-}) => (
+const TestimonialCard = ({ text, image, name, role }: { text: string; image: string; name: string; role: string }) => (
     <figure className="flex h-full flex-col justify-between rounded-xl border bg-gradient-to-b from-muted/20 to-background p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-sm">
         <blockquote>
             <p className="text-foreground leading-relaxed">&ldquo;{text}&rdquo;</p>

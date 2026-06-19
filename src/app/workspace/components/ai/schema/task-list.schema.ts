@@ -1,13 +1,13 @@
-export type TaskItem = {
-  id: string;
-  title: string;
-  completed: boolean;
-  source: "user" | "ai";
-};
+export interface TaskItem {
+    completed: boolean;
+    id: string;
+    source: "user" | "ai";
+    title: string;
+}
 
-export type TaskListData = {
-  title?: string;
-  tasks: TaskItem[];
-};
+export interface TaskListData {
+    tasks: TaskItem[];
+    title?: string;
+}
 
 export type TaskListBlock = UIBlockBase<"task_list", TaskListData>;

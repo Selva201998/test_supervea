@@ -5,8 +5,8 @@ import {
   Eraser,
   Eye,
   EyeOff,
-  FileImage,
   FileCode,
+  FileImage,
   GitBranch,
   Link2,
   Mail,
@@ -37,6 +37,7 @@ import { integrationsAtom } from "@/lib/integrations-store";
 import type { IntegrationType } from "@/lib/types/integration";
 import { generateWorkflowCode } from "@/lib/workflow-codegen";
 import {
+  aiPromptDraftAtom,
   clearNodeStatusesAtom,
   currentWorkflowIdAtom,
   currentWorkflowNameAtom,
@@ -44,7 +45,6 @@ import {
   deleteNodeAtom,
   deleteSelectedItemsAtom,
   edgesAtom,
-  aiPromptDraftAtom,
   isGeneratingAtom,
   isWorkflowOwnerAtom,
   newlyCreatedNodeIdAtom,
@@ -58,8 +58,8 @@ import {
   updateNodeDataAtom,
 } from "@/lib/workflow-store";
 import { findActionById } from "@/plugins";
-import { ShareWorkflowOverlay } from "../overlays/share-workflow-overlay";
 import { useOverlay } from "../overlays/overlay-provider";
+import { ShareWorkflowOverlay } from "../overlays/share-workflow-overlay";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { ActionConfig } from "./config/action-config";
 import { ActionGrid } from "./config/action-grid";
@@ -138,7 +138,7 @@ const WORKFLOW_LEGEND = [
   { label: "Database", icon: Database, className: "text-sky-600" },
 ] as const;
 
-type CustomerExperienceOverviewPanelProps = {
+interface CustomerExperienceOverviewPanelProps {
   currentWorkflowId: string | null;
   currentWorkflowName: string;
   isOwner: boolean;
@@ -148,7 +148,7 @@ type CustomerExperienceOverviewPanelProps = {
   onOpenShare: () => void;
   onUsePrompt: (prompt: string) => void;
   onWorkflowNameChange: (newName: string) => void;
-};
+}
 
 function CustomerExperienceOverviewPanel({
   currentWorkflowId,
@@ -219,7 +219,7 @@ function CustomerExperienceOverviewPanel({
         <ol className="space-y-2">
           {CUSTOMER_EXPERIENCE_STEPS.map((step) => (
             <li className="flex gap-2" key={step.number}>
-              <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-slate-950 font-semibold text-white text-[10px] dark:bg-white dark:text-slate-950">
+              <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-slate-950 font-semibold text-[10px] text-white dark:bg-white dark:text-slate-950">
                 {step.number}
               </span>
               <div className="min-w-0">
@@ -458,7 +458,7 @@ export const PanelInner = () => {
   const [isGenerating] = useAtom(isGeneratingAtom);
   const [currentWorkflowId] = useAtom(currentWorkflowIdAtom);
   const [currentWorkflowName, setCurrentWorkflowName] = useAtom(
-    currentWorkflowNameAtom,
+    currentWorkflowNameAtom
   );
   const isOwner = useAtomValue(isWorkflowOwnerAtom);
   const updateNodeData = useSetAtom(updateNodeDataAtom);
@@ -472,7 +472,7 @@ export const PanelInner = () => {
   const setPendingIntegrationNodes = useSetAtom(pendingIntegrationNodesAtom);
   const { open: openOverlay } = useOverlay();
   const [newlyCreatedNodeId, setNewlyCreatedNodeId] = useAtom(
-    newlyCreatedNodeIdAtom,
+    newlyCreatedNodeIdAtom
   );
   const [showDeleteNodeAlert, setShowDeleteNodeAlert] = useState(false);
   const [showDeleteEdgeAlert, setShowDeleteEdgeAlert] = useState(false);
@@ -481,7 +481,7 @@ export const PanelInner = () => {
   const [activeTab, setActiveTab] = useAtom(propertiesPanelActiveTabAtom);
   const refreshRunsRef = useRef<(() => Promise<void>) | null>(null);
   const autoSelectAbortControllersRef = useRef<Record<string, AbortController>>(
-    {},
+    {}
   );
   const selectedNode = nodes.find((node) => node.id === selectedNodeId);
   const selectedEdge = edges.find((edge) => edge.id === selectedEdgeId);
@@ -541,7 +541,7 @@ export const PanelInner = () => {
 
     // Check if current integration still exists
     const integrationExists = globalIntegrations.some(
-      (i) => i.id === currentIntegrationId,
+      (i) => i.id === currentIntegrationId
     );
 
     if (integrationExists) {
@@ -550,7 +550,7 @@ export const PanelInner = () => {
 
     // Current integration was deleted - find a replacement
     const availableIntegrations = globalIntegrations.filter(
-      (i) => i.type === integrationType,
+      (i) => i.type === integrationType
     );
 
     if (availableIntegrations.length === 1) {
@@ -611,7 +611,7 @@ export const PanelInner = () => {
     openOverlay(
       ShareWorkflowOverlay,
       { workflowName: currentWorkflowName },
-      { size: "wide" },
+      { size: "wide" }
     );
   };
 
@@ -681,7 +681,7 @@ export const PanelInner = () => {
       nodeId: string,
       actionType: string,
       currentConfig: Record<string, unknown>,
-      abortSignal: AbortSignal,
+      abortSignal: AbortSignal
     ) => {
       // Get integration type - check plugin registry first, then system actions
       const action = findActionById(actionType);
@@ -731,7 +731,7 @@ export const PanelInner = () => {
         }
       }
     },
-    [updateNodeData, setPendingIntegrationNodes],
+    [updateNodeData, setPendingIntegrationNodes]
   );
 
   const handleUpdateConfig = (key: string, value: string) => {
@@ -760,13 +760,13 @@ export const PanelInner = () => {
 
         // Add to pending set before starting async check
         setPendingIntegrationNodes((prev: Set<string>) =>
-          new Set(prev).add(selectedNode.id),
+          new Set(prev).add(selectedNode.id)
         );
         autoSelectIntegration(
           selectedNode.id,
           value,
           newConfig,
-          newController.signal,
+          newController.signal
         );
       }
     }

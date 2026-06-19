@@ -8,15 +8,15 @@ import { cn } from "@/lib/utils";
 const MAGIC_NUMBER = 0.1;
 
 export interface AnimatedGridPatternProps extends ComponentPropsWithoutRef<"svg"> {
-    width?: number;
+    duration?: number;
     height?: number;
+    maxOpacity?: number;
+    numSquares?: number;
+    repeatDelay?: number;
+    strokeDasharray?: number;
+    width?: number;
     x?: number;
     y?: number;
-    strokeDasharray?: number;
-    numSquares?: number;
-    maxOpacity?: number;
-    duration?: number;
-    repeatDelay?: number;
 }
 
 export function AnimatedGridPattern({

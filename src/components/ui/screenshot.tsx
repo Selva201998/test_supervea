@@ -6,14 +6,14 @@ import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
-type ScreenshotProps = {
-    srcLight: string;
-    srcDark?: string;
+interface ScreenshotProps {
     alt: string;
-    width: number;
-    height: number;
     className?: string;
-};
+    height: number;
+    srcDark?: string;
+    srcLight: string;
+    width: number;
+}
 
 export default function Screenshot({ srcLight, srcDark, alt, width, height, className }: ScreenshotProps) {
     const { resolvedTheme } = useTheme();

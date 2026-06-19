@@ -3,13 +3,13 @@ import { motion } from "motion/react";
 import React, { type JSX, useMemo } from "react";
 import { cn } from "@/lib/utils";
 
-export type TextShimmerProps = {
-    children: string;
+export interface TextShimmerProps {
     as?: React.ElementType;
+    children: string;
     className?: string;
     duration?: number;
     spread?: number;
-};
+}
 
 function TextShimmerComponent({
     children,
@@ -20,9 +20,7 @@ function TextShimmerComponent({
 }: TextShimmerProps) {
     const MotionComponent = motion.create(Component as keyof JSX.IntrinsicElements);
 
-    const dynamicSpread = useMemo(() => {
-        return children.length * spread;
-    }, [children, spread]);
+    const dynamicSpread = useMemo(() => children.length * spread, [children, spread]);
 
     return (
         <MotionComponent

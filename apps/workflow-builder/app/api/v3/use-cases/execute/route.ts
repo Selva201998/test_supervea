@@ -10,8 +10,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { classifyIntent } from "@/lib/intent/classifier";
-import { buildUseCase } from "@/lib/intent/graph-builder";
 import { executePipeline } from "@/lib/intent/execution";
+import { buildUseCase } from "@/lib/intent/graph-builder";
 import { compiledGraphSchema } from "@/lib/intent/types";
 import { validateCompiledGraph } from "@/lib/intent/validation";
 
@@ -64,7 +64,10 @@ export async function POST(req: Request) {
     return NextResponse.json(result, { status: 200 });
   } catch (e) {
     return NextResponse.json(
-      { status: "ERROR", error: e instanceof Error ? e.message : "execution failed" },
+      {
+        status: "ERROR",
+        error: e instanceof Error ? e.message : "execution failed",
+      },
       { status: 500 }
     );
   }

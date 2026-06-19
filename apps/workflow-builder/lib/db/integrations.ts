@@ -108,16 +108,16 @@ function decryptConfig(encryptedConfig: string): Record<string, unknown> {
   }
 }
 
-export type DecryptedIntegration = {
+export interface DecryptedIntegration {
+  config: IntegrationConfig;
+  createdAt: Date;
   id: string;
-  userId: string;
+  isManaged: boolean | null;
   name: string;
   type: IntegrationType;
-  config: IntegrationConfig;
-  isManaged: boolean | null;
-  createdAt: Date;
   updatedAt: Date;
-};
+  userId: string;
+}
 
 /**
  * Get all integrations for a user, optionally filtered by type
@@ -278,13 +278,13 @@ export async function deleteIntegration(
 /**
  * Workflow node structure for validation
  */
-type WorkflowNodeForValidation = {
+interface WorkflowNodeForValidation {
   data?: {
     config?: {
       integrationId?: string;
     };
   };
-};
+}
 
 /**
  * Extract all integration IDs from workflow nodes

@@ -75,25 +75,23 @@ const IntegrationCard = ({
     className?: string;
     position?: "left-top" | "left-middle" | "left-bottom" | "right-top" | "right-middle" | "right-bottom";
     isCenter?: boolean;
-}) => {
-    return (
-        <div className={cn("relative flex size-12 rounded-xl border bg-background dark:bg-transparent", className)}>
-            <div className={cn("relative z-2 m-auto size-fit *:size-6", isCenter && "*:size-8")}>{children}</div>
-            {position && !isCenter && (
-                <div
-                    className={cn(
-                        "absolute z-1 h-px bg-linear-to-r to-muted-foreground/25",
-                        position === "left-top" && "top-1/2 left-full w-[130px] origin-left rotate-[25deg]",
-                        position === "left-middle" && "top-1/2 left-full w-[120px] origin-left",
-                        position === "left-bottom" && "top-1/2 left-full w-[130px] origin-left rotate-[-25deg]",
-                        position === "right-top" &&
-                            "top-1/2 right-full w-[130px] origin-right rotate-[-25deg] bg-linear-to-l",
-                        position === "right-middle" && "top-1/2 right-full w-[120px] origin-right bg-linear-to-l",
-                        position === "right-bottom" &&
-                            "top-1/2 right-full w-[130px] origin-right rotate-[25deg] bg-linear-to-l"
-                    )}
-                />
-            )}
-        </div>
-    );
-};
+}) => (
+    <div className={cn("relative flex size-12 rounded-xl border bg-background dark:bg-transparent", className)}>
+        <div className={cn("relative z-2 m-auto size-fit *:size-6", isCenter && "*:size-8")}>{children}</div>
+        {position && !isCenter && (
+            <div
+                className={cn(
+                    "absolute z-1 h-px bg-linear-to-r to-muted-foreground/25",
+                    position === "left-top" && "top-1/2 left-full w-[130px] origin-left rotate-[25deg]",
+                    position === "left-middle" && "top-1/2 left-full w-[120px] origin-left",
+                    position === "left-bottom" && "top-1/2 left-full w-[130px] origin-left rotate-[-25deg]",
+                    position === "right-top" &&
+                        "top-1/2 right-full w-[130px] origin-right rotate-[-25deg] bg-linear-to-l",
+                    position === "right-middle" && "top-1/2 right-full w-[120px] origin-right bg-linear-to-l",
+                    position === "right-bottom" &&
+                        "top-1/2 right-full w-[130px] origin-right rotate-[25deg] bg-linear-to-l"
+                )}
+            />
+        )}
+    </div>
+);

@@ -81,13 +81,13 @@ async function createVercelApiKey(
   return { token: newKey.apiKeyString, id: newKey.apiKey?.id };
 }
 
-type SaveIntegrationParams = {
-  userId: string;
+interface SaveIntegrationParams {
   apiKey: string;
   apiKeyId: string;
   teamId: string;
   teamName: string;
-};
+  userId: string;
+}
 
 /**
  * Save managed integration in database

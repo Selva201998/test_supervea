@@ -5,15 +5,15 @@ import { api } from "./api-client";
 
 export type WorkflowNodeType = "trigger" | "action" | "add";
 
-export type WorkflowNodeData = {
-  label: string;
-  description?: string;
-  type: WorkflowNodeType;
+export interface WorkflowNodeData {
   config?: Record<string, unknown>;
-  status?: "idle" | "running" | "success" | "error";
+  description?: string;
   enabled?: boolean; // Whether the step is enabled (defaults to true)
+  label: string;
   onClick?: () => void; // For the "add" node type
-};
+  status?: "idle" | "running" | "success" | "error";
+  type: WorkflowNodeType;
+}
 
 export type WorkflowNode = Node<WorkflowNodeData>;
 export type WorkflowEdge = Edge;
@@ -60,13 +60,13 @@ export const newlyCreatedNodeIdAtom = atom<string | null>(null);
 export const triggerExecuteAtom = atom(false);
 
 // Execution log entry type for storing run outputs per node
-export type ExecutionLogEntry = {
+export interface ExecutionLogEntry {
   nodeId: string;
   nodeName: string;
   nodeType: string;
-  status: "pending" | "running" | "success" | "error";
   output?: unknown;
-};
+  status: "pending" | "running" | "success" | "error";
+}
 
 // Map of nodeId -> execution log entry for the currently selected execution
 export const executionLogsAtom = atom<Record<string, ExecutionLogEntry>>({});
@@ -503,10 +503,10 @@ export const hasUnsavedChangesAtom = atom(false);
 export const workflowNotFoundAtom = atom(false);
 
 // Undo/Redo state
-type HistoryState = {
-  nodes: WorkflowNode[];
+interface HistoryState {
   edges: WorkflowEdge[];
-};
+  nodes: WorkflowNode[];
+}
 
 const historyAtom = atom<HistoryState[]>([]);
 const futureAtom = atom<HistoryState[]>([]);

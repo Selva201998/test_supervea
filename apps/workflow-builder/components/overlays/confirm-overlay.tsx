@@ -6,25 +6,25 @@ import { Overlay } from "./overlay";
 import { useOverlay } from "./overlay-provider";
 import type { OverlayAction, OverlayActionVariant } from "./types";
 
-type ConfirmOverlayProps = {
-  overlayId: string;
-  /** Title of the confirmation dialog */
-  title?: string;
-  /** Description/message to display */
-  message: string;
-  /** Text for the confirm button */
-  confirmLabel?: string;
+interface ConfirmOverlayProps {
   /** Text for the cancel button */
   cancelLabel?: string;
+  /** Text for the confirm button */
+  confirmLabel?: string;
   /** Variant for the confirm button */
   confirmVariant?: OverlayActionVariant;
   /** Whether the action is destructive (shows warning icon) */
   destructive?: boolean;
-  /** Callback when confirmed */
-  onConfirm: () => void | Promise<void>;
+  /** Description/message to display */
+  message: string;
   /** Callback when cancelled */
   onCancel?: () => void;
-};
+  /** Callback when confirmed */
+  onConfirm: () => void | Promise<void>;
+  overlayId: string;
+  /** Title of the confirmation dialog */
+  title?: string;
+}
 
 /**
  * A reusable confirmation overlay.

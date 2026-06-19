@@ -2,11 +2,11 @@
 import type { LucideIcon } from "lucide-react";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 
-type BENEFIT = {
+interface BENEFIT {
+    description: string;
     icon: string;
     title: string;
-    description: string;
-};
+}
 
 import {
     Activity,
@@ -105,7 +105,7 @@ export default function KeyBenifits({ BENEFITS = [] }: { BENEFITS?: BENEFIT[] })
             <div className="relative">
                 <div
                     aria-hidden
-                    className="-z-10 absolute inset-0 size-full [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--color-background)_75%)]"
+                    className="absolute inset-0 -z-10 size-full [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--color-background)_75%)]"
                 />
 
                 <div className="mx-auto max-w-7xl px-6">
@@ -115,8 +115,8 @@ export default function KeyBenifits({ BENEFITS = [] }: { BENEFITS?: BENEFIT[] })
                                 Your Supervea Advantage
                             </h2>
                             <p className="mt-2 text-muted-foreground">
-                                Intelligent workflow improvements that reduce operational friction and improve
-                                execution across your tools, teams, and systems.
+                                Intelligent workflow improvements that reduce operational friction and improve execution
+                                across your tools, teams, and systems.
                             </p>
                         </div>
 

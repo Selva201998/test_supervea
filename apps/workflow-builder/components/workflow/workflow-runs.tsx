@@ -31,35 +31,35 @@ import { findActionById } from "@/plugins";
 import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";
 
-type ExecutionLog = {
+interface ExecutionLog {
+  completedAt: Date | null;
+  duration: string | null;
+  error: string | null;
   id: string;
+  input?: unknown;
   nodeId: string;
   nodeName: string;
   nodeType: string;
-  status: "pending" | "running" | "success" | "error";
-  startedAt: Date;
-  completedAt: Date | null;
-  duration: string | null;
-  input?: unknown;
   output?: unknown;
-  error: string | null;
-};
-
-type WorkflowExecution = {
-  id: string;
-  workflowId: string;
-  status: "pending" | "running" | "success" | "error" | "cancelled";
   startedAt: Date;
+  status: "pending" | "running" | "success" | "error";
+}
+
+interface WorkflowExecution {
   completedAt: Date | null;
   duration: string | null;
   error: string | null;
-};
+  id: string;
+  startedAt: Date;
+  status: "pending" | "running" | "success" | "error" | "cancelled";
+  workflowId: string;
+}
 
-type WorkflowRunsProps = {
+interface WorkflowRunsProps {
   isActive?: boolean;
   onRefreshRef?: React.MutableRefObject<(() => Promise<void>) | null>;
   onStartRun?: (executionId: string) => void;
-};
+}
 
 // Helper to get the output display config for a node type
 function getOutputConfig(nodeType: string): OutputDisplayConfig | undefined {
@@ -281,7 +281,7 @@ function OutputDisplay({
 
   // Get the effective built-in config (plugin config if not component, else auto-generated)
   const effectiveBuiltInConfig =
-    pluginConfig?.type !== "component" ? pluginConfig : builtInConfig;
+    pluginConfig?.type === "component" ? builtInConfig : pluginConfig;
 
   // Get display value for built-in types (image/video/url)
   const displayValue = effectiveBuiltInConfig

@@ -1,36 +1,33 @@
 "use client";
 
-type TaskForm = {
-  title: string;
-  priority: "low" | "medium" | "high";
-  date: string;
-  time: string;
-};
+interface TaskForm {
+    date: string;
+    priority: "low" | "medium" | "high";
+    time: string;
+    title: string;
+}
 
-type Props = {
-  templates: TaskForm[];
-  onSelectTemplate: (template: TaskForm) => void;
-};
+interface Props {
+    onSelectTemplate: (template: TaskForm) => void;
+    templates: TaskForm[];
+}
 
-export default function TaskHistorySidebar({
-  templates,
-  onSelectTemplate,
-}: Props) {
-  return (
-    <aside className="w-full lg:w-72 border-r bg-white h-full">
-      <div className="px-4 py-4 font-semibold border-b">Task History</div>
+export default function TaskHistorySidebar({ templates, onSelectTemplate }: Props) {
+    return (
+        <aside className="h-full w-full border-r bg-white lg:w-72">
+            <div className="border-b px-4 py-4 font-semibold">Task History</div>
 
-      <div className="p-3 space-y-2">
-        {templates.map((template) => (
-          <button
-            key={template.title}
-            onClick={() => onSelectTemplate(template)}
-            className="w-full text-left p-3 bg-gray-100 rounded-lg hover:bg-gray-200 transition"
-          >
-            {template.title}
-          </button>
-        ))}
-      </div>
-    </aside>
-  );
+            <div className="space-y-2 p-3">
+                {templates.map((template) => (
+                    <button
+                        className="w-full rounded-lg bg-gray-100 p-3 text-left transition hover:bg-gray-200"
+                        key={template.title}
+                        onClick={() => onSelectTemplate(template)}
+                    >
+                        {template.title}
+                    </button>
+                ))}
+            </div>
+        </aside>
+    );
 }

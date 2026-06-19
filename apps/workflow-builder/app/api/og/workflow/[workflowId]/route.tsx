@@ -3,29 +3,29 @@ import { ImageResponse } from "@vercel/og";
 export const runtime = "edge";
 
 // Node and edge types for the workflow
-type WorkflowNode = {
-  id: string;
-  position: { x: number; y: number };
+interface WorkflowNode {
   data: {
     type: "trigger" | "action" | "add";
     label?: string;
   };
-};
+  id: string;
+  position: { x: number; y: number };
+}
 
-type WorkflowEdge = {
+interface WorkflowEdge {
   id: string;
   source: string;
   target: string;
-};
+}
 
-type WorkflowResponse = {
+interface WorkflowResponse {
+  edges: WorkflowEdge[];
   id: string;
+  isOwner?: boolean;
   name: string;
   nodes: WorkflowNode[];
-  edges: WorkflowEdge[];
   visibility: "private" | "public";
-  isOwner?: boolean;
-};
+}
 
 // Calculate bounds and scale to fit in viewport
 function calculateViewport(

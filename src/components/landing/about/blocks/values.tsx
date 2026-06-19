@@ -81,33 +81,31 @@ const transitionVariants = {
     },
 };
 
-const Values = () => {
-    return (
-        <section className="border-b">
-            <div className="relative mx-auto max-w-6xl border-r border-l px-6 py-6 lg:px-10 lg:py-8">
-                <h2 className="mb-8 font-bold text-3xl lg:text-4xl">What we Value.</h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {VALUES.map((benefit) => {
-                        const IconComponent = getIconComponent(benefit.icon);
-                        return (
-                            <AnimatedGroup
-                                as="div"
-                                className={gridItemClass}
-                                key={benefit.title}
-                                variants={transitionVariants as Variants}
-                            >
-                                <div className="flex items-center gap-2">
-                                    {IconComponent && <IconComponent className="size-4 text-foreground" />}
-                                    <h3 className="font-medium text-foreground text-sm">{benefit.title}</h3>
-                                </div>
-                                <p className="text-muted-foreground text-sm">{benefit.description}</p>
-                            </AnimatedGroup>
-                        );
-                    })}
-                </div>
+const Values = () => (
+    <section className="border-b">
+        <div className="relative mx-auto max-w-6xl border-r border-l px-6 py-6 lg:px-10 lg:py-8">
+            <h2 className="mb-8 font-bold text-3xl lg:text-4xl">What we Value.</h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {VALUES.map((benefit) => {
+                    const IconComponent = getIconComponent(benefit.icon);
+                    return (
+                        <AnimatedGroup
+                            as="div"
+                            className={gridItemClass}
+                            key={benefit.title}
+                            variants={transitionVariants as Variants}
+                        >
+                            <div className="flex items-center gap-2">
+                                {IconComponent && <IconComponent className="size-4 text-foreground" />}
+                                <h3 className="font-medium text-foreground text-sm">{benefit.title}</h3>
+                            </div>
+                            <p className="text-muted-foreground text-sm">{benefit.description}</p>
+                        </AnimatedGroup>
+                    );
+                })}
             </div>
-        </section>
-    );
-};
+        </div>
+    </section>
+);
 
 export default Values;

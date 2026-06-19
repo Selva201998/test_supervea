@@ -14,13 +14,13 @@
 import { generateObject } from "ai";
 import { getModel, isAiConfigured } from "@/lib/ai/provider";
 import { WORKFLOW_CATALOG } from "./catalog";
-import { intentExtractionSchema, type IntentExtraction } from "./types";
+import { type IntentExtraction, intentExtractionSchema } from "./types";
 
 /** Pull a "$5,000" / "5000" style threshold out of free text. */
 function extractThreshold(text: string): number | undefined {
   const match = text.match(/\$?\s?(\d[\d,]*)(?:\s?(k|thousand))?/i);
   if (!match) {
-    return undefined;
+    return;
   }
   let n = Number(match[1].replace(/,/g, ""));
   if (match[2]) {
@@ -50,7 +50,8 @@ export function classifyDeterministic(userIntent: string): IntentExtraction {
   }
 
   const threshold = extractThreshold(userIntent);
-  const confidence = best.score === 0 ? 0.4 : Math.min(0.95, 0.6 + best.score * 0.1);
+  const confidence =
+    best.score === 0 ? 0.4 : Math.min(0.95, 0.6 + best.score * 0.1);
 
   return {
     target_workflow: best.id,

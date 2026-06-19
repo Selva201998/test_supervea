@@ -5,7 +5,13 @@ import { auth } from "@/lib/auth";
 import { generateAIActionPrompts } from "@/plugins";
 
 // Simple type for operations
-type Operation = {
+interface Operation {
+  description?: string;
+  edge?: unknown;
+  edgeId?: string;
+  name?: string;
+  node?: unknown;
+  nodeId?: string;
   op:
     | "setName"
     | "setDescription"
@@ -14,17 +20,11 @@ type Operation = {
     | "removeNode"
     | "removeEdge"
     | "updateNode";
-  name?: string;
-  description?: string;
-  node?: unknown;
-  edge?: unknown;
-  nodeId?: string;
-  edgeId?: string;
   updates?: {
     position?: { x: number; y: number };
     data?: unknown;
   };
-};
+}
 
 function encodeMessage(encoder: TextEncoder, message: object): Uint8Array {
   return encoder.encode(`${JSON.stringify(message)}\n`);

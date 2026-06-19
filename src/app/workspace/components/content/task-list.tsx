@@ -1,27 +1,25 @@
 // app/workspace/components/content/task-list.tsx
 "use client";
 
-type Task = {
-  id: string;
-  title: string;
-  done: boolean;
-};
+interface Task {
+    done: boolean;
+    id: string;
+    title: string;
+}
 
 export default function TaskList({ tasks }: { tasks: Task[] }) {
-  return (
-    <div className="rounded-lg border bg-white p-4 col-span-2">
-      <h3 className="font-medium mb-3">Tasks</h3>
+    return (
+        <div className="col-span-2 rounded-lg border bg-white p-4">
+            <h3 className="mb-3 font-medium">Tasks</h3>
 
-      <ul className="space-y-2">
-        {tasks.map((task) => (
-          <li key={task.id} className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={task.done} readOnly />
-            <span className={task.done ? "line-through text-gray-400" : ""}>
-              {task.title}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+            <ul className="space-y-2">
+                {tasks.map((task) => (
+                    <li className="flex items-center gap-2 text-sm" key={task.id}>
+                        <input checked={task.done} readOnly type="checkbox" />
+                        <span className={task.done ? "text-gray-400 line-through" : ""}>{task.title}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
 }

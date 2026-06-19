@@ -10,10 +10,10 @@ import {
   withStepLogging,
 } from "./step-handler";
 
-type TriggerResult = {
-  success: true;
+interface TriggerResult {
   data: Record<string, unknown>;
-};
+  success: true;
+}
 
 export type TriggerInput = StepInput & {
   triggerData: Record<string, unknown>;

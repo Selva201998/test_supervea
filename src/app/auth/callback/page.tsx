@@ -1,26 +1,26 @@
 "use client";
 
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { supabase } from "@/lib/supabase/client";
 
 export default function AuthCallbackPage() {
-  const router = useRouter();
+    const router = useRouter();
 
-  useEffect(() => {
-    const handleCallback = async () => {
-      // Important: this exchanges the ?code for a session
-      await supabase.auth.getSession();
+    useEffect(() => {
+        const handleCallback = async () => {
+            // Important: this exchanges the ?code for a session
+            await supabase.auth.getSession();
 
-      router.replace("/workspace");
-    };
+            router.replace("/workspace");
+        };
 
-    handleCallback();
-  }, [router]);
+        handleCallback();
+    }, [router]);
 
-  return (
-    <div className="flex h-screen items-center justify-center">
-      <p>Signing you in…</p>
-    </div>
-  );
+    return (
+        <div className="flex h-screen items-center justify-center">
+            <p>Signing you in…</p>
+        </div>
+    );
 }

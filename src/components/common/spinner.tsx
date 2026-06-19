@@ -36,45 +36,43 @@ const ConcentricLoader = ({ className }: SpinnerVariantProps) => (
     </div>
 );
 
-const Ellipsis = ({ size = 24, ...props }: SpinnerVariantProps) => {
-    return (
-        <svg height={size} viewBox="0 0 24 24" width={size} xmlns="http://www.w3.org/2000/svg" {...props}>
-            <title>Loading...</title>
-            <circle cx="4" cy="12" fill="currentColor" r="2">
-                <animate
-                    attributeName="cy"
-                    begin="0;ellipsis3.end+0.25s"
-                    calcMode="spline"
-                    dur="0.6s"
-                    id="ellipsis1"
-                    keySplines=".33,.66,.66,1;.33,0,.66,.33"
-                    values="12;6;12"
-                />
-            </circle>
-            <circle cx="12" cy="12" fill="currentColor" r="2">
-                <animate
-                    attributeName="cy"
-                    begin="ellipsis1.begin+0.1s"
-                    calcMode="spline"
-                    dur="0.6s"
-                    keySplines=".33,.66,.66,1;.33,0,.66,.33"
-                    values="12;6;12"
-                />
-            </circle>
-            <circle cx="20" cy="12" fill="currentColor" r="2">
-                <animate
-                    attributeName="cy"
-                    begin="ellipsis1.begin+0.2s"
-                    calcMode="spline"
-                    dur="0.6s"
-                    id="ellipsis3"
-                    keySplines=".33,.66,.66,1;.33,0,.66,.33"
-                    values="12;6;12"
-                />
-            </circle>
-        </svg>
-    );
-};
+const Ellipsis = ({ size = 24, ...props }: SpinnerVariantProps) => (
+    <svg height={size} viewBox="0 0 24 24" width={size} xmlns="http://www.w3.org/2000/svg" {...props}>
+        <title>Loading...</title>
+        <circle cx="4" cy="12" fill="currentColor" r="2">
+            <animate
+                attributeName="cy"
+                begin="0;ellipsis3.end+0.25s"
+                calcMode="spline"
+                dur="0.6s"
+                id="ellipsis1"
+                keySplines=".33,.66,.66,1;.33,0,.66,.33"
+                values="12;6;12"
+            />
+        </circle>
+        <circle cx="12" cy="12" fill="currentColor" r="2">
+            <animate
+                attributeName="cy"
+                begin="ellipsis1.begin+0.1s"
+                calcMode="spline"
+                dur="0.6s"
+                keySplines=".33,.66,.66,1;.33,0,.66,.33"
+                values="12;6;12"
+            />
+        </circle>
+        <circle cx="20" cy="12" fill="currentColor" r="2">
+            <animate
+                attributeName="cy"
+                begin="ellipsis1.begin+0.2s"
+                calcMode="spline"
+                dur="0.6s"
+                id="ellipsis3"
+                keySplines=".33,.66,.66,1;.33,0,.66,.33"
+                values="12;6;12"
+            />
+        </circle>
+    </svg>
+);
 
 const Ellipsis2 = ({ className }: SpinnerVariantProps) => (
     <div className={cn("flex h-4 items-center justify-center space-x-1", className)}>
@@ -208,24 +206,22 @@ const Infinite = ({ size = 24, ...props }: SpinnerVariantProps) => (
     </svg>
 );
 
-const Tadpole = ({ ...props }: SpinnerVariantProps) => {
-    return (
-        <div className="w-6 text-primary">
-            <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
-                <title>Loading...</title>
-                <path d="M12,23a9.63,9.63,0,0,1-8-9.5,9.51,9.51,0,0,1,6.79-9.1A1.66,1.66,0,0,0,12,2.81h0a1.67,1.67,0,0,0-1.94-1.64A11,11,0,0,0,12,23Z">
-                    <animateTransform
-                        attributeName="transform"
-                        dur="0.75s"
-                        repeatCount="indefinite"
-                        type="rotate"
-                        values="0 12 12;360 12 12"
-                    />
-                </path>
-            </svg>
-        </div>
-    );
-};
+const Tadpole = ({ ...props }: SpinnerVariantProps) => (
+    <div className="w-6 text-primary">
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
+            <title>Loading...</title>
+            <path d="M12,23a9.63,9.63,0,0,1-8-9.5,9.51,9.51,0,0,1,6.79-9.1A1.66,1.66,0,0,0,12,2.81h0a1.67,1.67,0,0,0-1.94-1.64A11,11,0,0,0,12,23Z">
+                <animateTransform
+                    attributeName="transform"
+                    dur="0.75s"
+                    repeatCount="indefinite"
+                    type="rotate"
+                    values="0 12 12;360 12 12"
+                />
+            </path>
+        </svg>
+    </div>
+);
 
 export type SpinnerProps = LucideProps & {
     variant?:

@@ -6,23 +6,23 @@
 import type { IntegrationConfig, IntegrationType } from "./types/integration";
 import type { WorkflowEdge, WorkflowNode } from "./workflow-store";
 
-type ApiErrorBody = {
-  error?: string;
+interface ApiErrorBody {
   details?: string;
+  error?: string;
   message?: string;
-};
+}
 
 // Workflow data types
 export type WorkflowVisibility = "private" | "public";
 
-export type WorkflowData = {
+export interface WorkflowData {
+  description?: string;
+  edges: WorkflowEdge[];
   id?: string;
   name?: string;
-  description?: string;
   nodes: WorkflowNode[];
-  edges: WorkflowEdge[];
   visibility?: WorkflowVisibility;
-};
+}
 
 export type SavedWorkflow = WorkflowData & {
   id: string;
@@ -71,8 +71,8 @@ async function apiCall<T>(endpoint: string, options?: RequestInit): Promise<T> {
 
 // AI API
 
-type StreamMessage = {
-  type: "operation" | "complete" | "error";
+interface StreamMessage {
+  error?: string;
   operation?: {
     op:
       | "setName"
@@ -93,13 +93,13 @@ type StreamMessage = {
       data?: unknown;
     };
   };
-  error?: string;
-};
+  type: "operation" | "complete" | "error";
+}
 
-type StreamState = {
+interface StreamState {
   buffer: string;
   currentData: WorkflowData;
-};
+}
 
 type OperationHandler = (
   op: StreamMessage["operation"],
@@ -330,46 +330,46 @@ export const aiApi = {
   },
 };
 
-export type Integration = {
+export interface Integration {
+  createdAt: string;
   id: string;
+  isManaged?: boolean;
   name: string;
   type: IntegrationType;
-  isManaged?: boolean;
-  createdAt: string;
   updatedAt: string;
-};
+}
 
 export type IntegrationWithConfig = Integration & {
   config: IntegrationConfig;
 };
 
 // AI Gateway types
-export type AiGatewayStatusResponse = {
+export interface AiGatewayStatusResponse {
   enabled: boolean;
-  signedIn: boolean;
+  hasManagedKey: boolean;
   isVercelUser: boolean;
-  hasManagedKey: boolean;
   managedIntegrationId?: string;
-};
+  signedIn: boolean;
+}
 
-export type AiGatewayConsentResponse = {
-  success: boolean;
-  hasManagedKey: boolean;
-  managedIntegrationId?: string;
+export interface AiGatewayConsentResponse {
   error?: string;
-};
+  hasManagedKey: boolean;
+  managedIntegrationId?: string;
+  success: boolean;
+}
 
-export type VercelTeam = {
+export interface VercelTeam {
+  avatar?: string;
   id: string;
+  isPersonal: boolean;
   name: string;
   slug: string;
-  avatar?: string;
-  isPersonal: boolean;
-};
+}
 
-export type AiGatewayTeamsResponse = {
+export interface AiGatewayTeamsResponse {
   teams: VercelTeam[];
-};
+}
 
 // Integration API
 export const integrationApi = {

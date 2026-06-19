@@ -9,39 +9,39 @@ import Signup from "@/components/landing/signup/signup";
 import { LoginModalProvider } from "@/context/login-modal-context";
 
 const Layout = ({ children }: { children: ReactNode }) => {
-  let content = (
-    <LoginModalProvider>
-      {/* Show only on mobile */}
-      <div className="lg:hidden">
-        <HeaderMobile />
-      </div>
+    let content = (
+        <LoginModalProvider>
+            {/* Show only on mobile */}
+            <div className="lg:hidden">
+                <HeaderMobile />
+            </div>
 
-      {/* Show only on desktop */}
-      <div className="hidden lg:block">
-        <Header />
-      </div>
+            {/* Show only on desktop */}
+            <div className="hidden lg:block">
+                <Header />
+            </div>
 
-      <Login />
-      <Signup />
-      {children}
-      <Footer />
-    </LoginModalProvider>
-  );
+            <Login />
+            <Signup />
+            {children}
+            <Footer />
+        </LoginModalProvider>
+    );
 
-  if (process.env.AUTUMN_SECRET_KEY) {
-    content = <AutumnProvider>{content}</AutumnProvider>;
-  }
+    if (process.env.AUTUMN_SECRET_KEY) {
+        content = <AutumnProvider>{content}</AutumnProvider>;
+    }
 
-  return (
-    <>
-      <Banner
-        ctaText="Learn More"
-        ctaUrl="https://supervea.com/features"
-        message="🎉 Welcome to Supervea! Get started with our platform today."
-      />
-      {content}
-    </>
-  );
+    return (
+        <>
+            <Banner
+                ctaText="Learn More"
+                ctaUrl="https://supervea.com/features"
+                message="🎉 Welcome to Supervea! Get started with our platform today."
+            />
+            {content}
+        </>
+    );
 };
 
 export default Layout;

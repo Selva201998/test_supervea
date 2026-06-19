@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import useMeasure from "react-use-measure";
 import { cn } from "@/lib/utils";
 
-export type InfiniteSliderProps = {
+export interface InfiniteSliderProps {
     children: React.ReactNode;
+    className?: string;
+    direction?: "horizontal" | "vertical";
     gap?: number;
+    reverse?: boolean;
     speed?: number;
     speedOnHover?: number;
-    direction?: "horizontal" | "vertical";
-    reverse?: boolean;
-    className?: string;
-};
+}
 
 export function InfiniteSlider({
     children,

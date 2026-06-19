@@ -13,21 +13,21 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-export type SchemaField = {
+export interface SchemaField {
+  description?: string;
+  fields?: SchemaField[];
   id?: string;
+  itemType?: "string" | "number" | "boolean" | "object";
   name: string;
   type: "string" | "number" | "boolean" | "array" | "object";
-  itemType?: "string" | "number" | "boolean" | "object";
-  fields?: SchemaField[];
-  description?: string;
-};
+}
 
-type SchemaBuilderProps = {
-  schema: SchemaField[];
-  onChange: (schema: SchemaField[]) => void;
+interface SchemaBuilderProps {
   disabled?: boolean;
   level?: number;
-};
+  onChange: (schema: SchemaField[]) => void;
+  schema: SchemaField[];
+}
 
 export function SchemaBuilder({
   schema,

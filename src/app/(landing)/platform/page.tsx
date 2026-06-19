@@ -28,13 +28,13 @@ const transitionVariants = {
     },
 };
 
-type Persona = {
-    title: string;
-    tagline: string;
+interface Persona {
     description: string;
     href: string;
     illustration?: React.ReactNode;
-};
+    tagline: string;
+    title: string;
+}
 
 const FEATURED_PERSONAS: Persona[] = [
     {
@@ -94,8 +94,8 @@ export default function PlatformPage() {
                             Agentic AI By Your Side
                         </h1>
                         <p className="mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
-                            Supervea is your intelligent partner that automates scheduling, coordination, and admin
-                            work — helping you focus on what truly moves the needle.
+                            Supervea is your intelligent partner that automates scheduling, coordination, and admin work
+                            — helping you focus on what truly moves the needle.
                         </p>
                     </AnimatedGroup>
                 </div>
@@ -117,11 +117,7 @@ export default function PlatformPage() {
 
                     <div className="space-y-16 md:space-y-24">
                         {FEATURED_PERSONAS.map((persona, index) => (
-                            <FeaturedPersonaRow
-                                key={persona.title}
-                                persona={persona}
-                                reverse={index % 2 === 1}
-                            />
+                            <FeaturedPersonaRow key={persona.title} persona={persona} reverse={index % 2 === 1} />
                         ))}
                     </div>
 
@@ -136,52 +132,40 @@ export default function PlatformPage() {
     );
 }
 
-const FeaturedPersonaRow = ({ persona, reverse }: { persona: Persona; reverse: boolean }) => {
-    return (
-        <article className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-            <div
-                className={cn(
-                    "relative overflow-hidden rounded-xl border bg-gradient-to-b from-muted/30 to-background",
-                    reverse && "md:order-2"
-                )}
-            >
-                {persona.illustration}
+const FeaturedPersonaRow = ({ persona, reverse }: { persona: Persona; reverse: boolean }) => (
+    <article className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+        <div
+            className={cn(
+                "relative overflow-hidden rounded-xl border bg-gradient-to-b from-muted/30 to-background",
+                reverse && "md:order-2"
+            )}
+        >
+            {persona.illustration}
+        </div>
+        <div className={cn("flex flex-col", reverse && "md:order-1")}>
+            <p className="mb-3 font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">{persona.title}</p>
+            <h3 className="font-semibold text-2xl text-foreground tracking-tight md:text-3xl">{persona.tagline}</h3>
+            <p className="mt-4 text-muted-foreground leading-relaxed">{persona.description}</p>
+            <div className="mt-6">
+                <Link href={persona.href}>
+                    <Button type="button" variant="outline">
+                        Learn more
+                    </Button>
+                </Link>
             </div>
-            <div className={cn("flex flex-col", reverse && "md:order-1")}>
-                <p className="mb-3 font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">
-                    {persona.title}
-                </p>
-                <h3 className="font-semibold text-2xl text-foreground tracking-tight md:text-3xl">
-                    {persona.tagline}
-                </h3>
-                <p className="mt-4 text-muted-foreground leading-relaxed">{persona.description}</p>
-                <div className="mt-6">
-                    <Link href={persona.href}>
-                        <Button type="button" variant="outline">
-                            Learn more
-                        </Button>
-                    </Link>
-                </div>
-            </div>
-        </article>
-    );
-};
+        </div>
+    </article>
+);
 
-const CompactPersonaCard = ({ persona }: { persona: Persona }) => {
-    return (
-        <article className="group flex flex-col rounded-xl border bg-gradient-to-b from-muted/20 to-background p-8 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-sm">
-            <h3 className="font-semibold text-foreground text-xl tracking-tight">{persona.title}</h3>
-            <p className="mt-2 font-medium text-foreground/80">{persona.tagline}</p>
-            <p className="mt-3 text-muted-foreground text-sm leading-relaxed">{persona.description}</p>
-            <Link className="mt-auto pt-6" href={persona.href}>
-                <Button
-                    className="px-0 text-foreground hover:bg-transparent hover:underline"
-                    type="button"
-                    variant="ghost"
-                >
-                    Learn more →
-                </Button>
-            </Link>
-        </article>
-    );
-};
+const CompactPersonaCard = ({ persona }: { persona: Persona }) => (
+    <article className="group flex flex-col rounded-xl border bg-gradient-to-b from-muted/20 to-background p-8 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-sm">
+        <h3 className="font-semibold text-foreground text-xl tracking-tight">{persona.title}</h3>
+        <p className="mt-2 font-medium text-foreground/80">{persona.tagline}</p>
+        <p className="mt-3 text-muted-foreground text-sm leading-relaxed">{persona.description}</p>
+        <Link className="mt-auto pt-6" href={persona.href}>
+            <Button className="px-0 text-foreground hover:bg-transparent hover:underline" type="button" variant="ghost">
+                Learn more →
+            </Button>
+        </Link>
+    </article>
+);

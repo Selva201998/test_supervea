@@ -28,7 +28,7 @@ function readThreshold(params: Record<string, unknown>): number | undefined {
     const n = Number(candidate.replace(/[^0-9.]/g, ""));
     return Number.isNaN(n) ? undefined : n;
   }
-  return undefined;
+  return;
 }
 
 export function buildUseCase(

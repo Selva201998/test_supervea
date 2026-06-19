@@ -4,13 +4,13 @@ import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type ContainerProps = {
+interface ContainerProps {
+    animation?: "fadeUp" | "fadeDown" | "fadeLeft" | "fadeRight" | "scaleUp" | "blurIn";
     children: ReactNode;
     className?: string;
-    animation?: "fadeUp" | "fadeDown" | "fadeLeft" | "fadeRight" | "scaleUp" | "blurIn";
     delay?: number;
     words?: boolean;
-};
+}
 
 const ANIMATION_DURATION = 0.3;
 const ANIMATION_DELAY = 0.2;
