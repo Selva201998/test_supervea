@@ -46,13 +46,31 @@ export default function HeroSection() {
     <MaxWidthWrapper className="border-r border-l pt-4 pb-8 lg:pt-2 lg:pb-20">
       <section className="flex flex-col items-center text-center">
         {/* 1. THE BADGE - Clean, No Focus, Dot-to-Arrow Style */}
+
+        <Link
+          href="/gateway"
+          className="group relative flex items-center justify-center gap-4 sm:gap-2 w-1xl max-w-6xl mx-auto rounded-[30px] text-card-foreground shadow-sm font-mono  h-full border border-border bg-gradient-to-b from-muted/50 to-background px-4 py-2 mb-10 transition-all duration-300
+          hover:scale-[1.02] hover:shadow-2xl"
+        >
+          <div className="shrink-0 rounded-full bg-[#0A0A0A] px-2 py-0 text-sm tracking-wide text-white shadow-lg">
+            NEW
+          </div>
+
+          <div className="">
+            <div className="text-sm sm:text-base text-left">
+              Supervea Gateway: Reduce AI/Workflow costs by up to 65% with ~25ms
+              latency
+            </div>
+          </div>
+        </Link>
+
         <AnimatedGroup
           variants={transitionVariants as Variants}
           className="flex w-full justify-center"
         >
           <Link
             className="group mx-auto mb-6 flex w-fit items-center rounded-full border border-black/5 bg-transparent p-1 pl-4 pr-1 transition-all hover:bg-black/[0.02]"
-            href="#link"
+            href="/workflows"
           >
             <span className="font-mono text-xs md:text-sm  tracking-tight">
               AI Workflow Intelligence Platform
