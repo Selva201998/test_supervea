@@ -17,7 +17,7 @@ export default function TaskHistorySidebar({
   onSelectTemplate,
 }: Props) {
   return (
-    <aside className="w-72 border-r bg-white">
+    <aside className="w-full lg:w-72 border-r bg-white h-full">
       <div className="px-4 py-4 font-semibold border-b">Task History</div>
 
       <div className="p-3 space-y-2">
@@ -25,7 +25,7 @@ export default function TaskHistorySidebar({
           <button
             key={template.title}
             onClick={() => onSelectTemplate(template)}
-            className="w-full text-left p-2 bg-gray-100 rounded hover:bg-gray-200"
+            className="w-full text-left p-3 bg-gray-100 rounded-lg hover:bg-gray-200 transition"
           >
             {template.title}
           </button>
