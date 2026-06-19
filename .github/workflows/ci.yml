@@ -34,7 +34,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v3
         with:
-          version: latest
+          version: 10
 
       # 4. Cache pnpm store (use pnpm path from $HOME)
       - name: Cache pnpm store
